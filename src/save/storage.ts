@@ -1,4 +1,5 @@
 import { SAVE_SLOT_COUNT, STORAGE_KEY, ACTIVE_SLOT_KEY, type GameSave, type SlotSummary } from '../types'
+import { defaultRoomForChapter, isRoomId } from '../data/rooms'
 
 export interface KeyValueStore {
   getItem(key: string): string | null
@@ -20,7 +21,7 @@ export function loadAllSaves(store: KeyValueStore = defaultStore()): (GameSave |
     for (let i = 0; i < SAVE_SLOT_COUNT; i += 1) {
       const entry = parsed[i]
       if (entry && typeof entry === 'object' && (entry as GameSave).version === 1) {
-        slots[i] = entry as GameSave
+        slots[i] = normalizeSave(entry as GameSave)
       }
     }
   } catch {
@@ -76,4 +77,9 @@ export function firstEmptySlot(store: KeyValueStore = defaultStore()): number | 
 
 export function cloneSave(save: GameSave): GameSave {
   return JSON.parse(JSON.stringify(save)) as GameSave
+}
+
+export function normalizeSave(save: GameSave): GameSave {
+  const room = typeof save.room === 'string' && isRoomId(save.room) ? save.room : defaultRoomForChapter(save.chapter)
+  return { ...save, room }
 }

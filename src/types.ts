@@ -35,7 +35,15 @@ export type ItemId =
   | 'trophy3'
   | 'championshipCup'
 
-export type RoomId = 'garage' | 'paint' | 'arena' | 'podium'
+export type RoomId =
+  | 'garage'
+  | 'locker'
+  | 'paint'
+  | 'dyno'
+  | 'sharkBay'
+  | 'arena'
+  | 'hall'
+  | 'podium'
 export type Chapter = 1 | 2 | 3 | 4
 export type TrackId = 'rookie' | 'turbo' | 'stunt' | 'championship'
 export type Verb = 'look' | 'talk' | 'grab' | 'use'

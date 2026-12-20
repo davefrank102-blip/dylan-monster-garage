@@ -143,7 +143,7 @@ export default function App() {
     if (!save) return
     bumpActivity()
     playSfx('tap')
-    if (id === 'playerSpot') {
+    if (id === 'playerSpot' || id.startsWith('playerSpot')) {
       setEditingRacer(true)
       setScreen('creator')
       void say('player', `I am ${save.racer.name}!`)

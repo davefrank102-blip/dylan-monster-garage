@@ -4,12 +4,19 @@ import type {
   DialogueChoice,
   GameSave,
   ItemId,
+  RoomId,
   SpeechEvent,
   TalkieState,
   TrackId,
   Verb,
 } from '../types'
-import { ITEM_LABELS } from '../data/rooms'
+import {
+  EXIT_DESTINATIONS,
+  ITEM_LABELS,
+  ROOM_ANNOUNCEMENTS,
+  ROOM_CHAPTER,
+  hotspotById,
+} from '../data/rooms'
 
 function say(speaker: SpeechEvent['speaker'], text: string): SpeechEvent {
   return { speaker, text }
@@ -39,6 +46,22 @@ function result(
   return { save, speech, ...extra }
 }
 
+function isSparky(hotspotId: string): boolean {
+  return hotspotId === 'sparky' || hotspotId.startsWith('sparky')
+}
+
+function isViper(hotspotId: string): boolean {
+  return hotspotId === 'viper' || hotspotId.startsWith('viper')
+}
+
+function isZiggy(hotspotId: string): boolean {
+  return hotspotId === 'ziggy' || hotspotId.startsWith('ziggy')
+}
+
+function isPlayer(hotspotId: string): boolean {
+  return hotspotId === 'playerSpot' || hotspotId.startsWith('playerSpot')
+}
+
 const SPARKY_CHOICES: DialogueChoice[] = [
   { id: 'hint', icon: 'star', spoken: 'Can you give me a clue?' },
   { id: 'race', icon: 'helmet', spoken: 'I am ready to race!' },
@@ -47,6 +70,19 @@ const SPARKY_CHOICES: DialogueChoice[] = [
 
 export function lookHotspot(save: GameSave, hotspotId: string): AdventureResult {
   return interact(save, 'look', hotspotId)
+}
+
+export function travel(saveIn: GameSave, hotspotId: string): AdventureResult {
+  const save = cloneSave(saveIn)
+  const dest = EXIT_DESTINATIONS[hotspotId]
+  if (!dest) {
+    return result(save, [say('narrator', 'That door is not open yet.')])
+  }
+  if (ROOM_CHAPTER[dest] > save.chapter) {
+    return result(save, [say('sparky', 'Not yet! Finish this chapter first.')])
+  }
+  save.room = dest
+  return result(save, [say('narrator', ROOM_ANNOUNCEMENTS[dest])], { sfx: 'tap' })
 }
 
 export function interact(
@@ -59,36 +95,64 @@ export function interact(
   const name = save.racer.name
   const f = save.flags
 
+  if (EXIT_DESTINATIONS[hotspotId]) {
+    return travel(saveIn, hotspotId)
+  }
+
   const spokenLook: Record<string, string> = {
     toolbox: 'A shiny red toolbox! Something fun might be hiding inside.',
     workbench: 'A busy workbench full of tools and gears.',
-    wrench: f.foundWrench ? 'The workbench is tidy now.' : 'A shiny wrench is sitting on the workbench!',
+    workbenchLocker: 'The Parts Locker workbench is covered with shiny tools.',
+    wrench: f.foundWrench ? 'The locker floor is tidy now.' : 'A shiny wrench is sitting on the locker floor!',
     horn: f.foundHorn ? 'The toolbox is open.' : 'A bright honk horn is peeking out of the toolbox!',
-    windup: f.foundWindup ? 'The floor by the dino is clear.' : 'A little wind-up key is glittering by the dino\'s tail!',
+    windup: f.foundWindup ? 'The workbench is clear.' : 'A little wind-up key is glittering on the tool workbench!',
     dino: f.wokeDino ? 'The robo-dino is awake and smiling. The gate is open!' : 'A sleepy robo-dino is snoring in front of the track gate.',
     gate: f.wokeDino ? 'The glowing track gate is open. Time to race!' : 'The track gate is locked while the robo-dino sleeps.',
     sparky: 'Chief Sparky, the warm garage boss with the orange cap.',
+    sparkyPaint: 'Chief Sparky is checking the paint bay.',
+    sparkyDyno: 'Chief Sparky is watching the dyno gauges.',
+    sparkyBay: 'Chief Sparky is waiting on the Shark Bay paddock.',
+    sparkyHall: 'Chief Sparky is smiling in the Hall of Champions.',
+    sparkyPodium: 'Chief Sparky is cheering from the podium.',
     bolt: 'Bolt the Pit-Bot, a goofy helper who loves jokes.',
     playerSpot: `That is you, ${name}, ready to race!`,
+    playerSpotLocker: `That is you, ${name}, ready to race!`,
+    playerSpotPaint: `That is you, ${name}, ready to race!`,
+    playerSpotDyno: `That is you, ${name}, ready to race!`,
+    playerSpotBay: `That is you, ${name}, ready to race!`,
+    playerSpotHall: `That is you, ${name}, ready to race!`,
     paintCans: 'Rainbow paint cans, ready for a super paint job!',
     bolts: f.matchedBolts ? 'The engine bolts are all matched. Nice tune-up!' : 'Colorful bolts and matching sockets. Red, blue, and yellow!',
     engine: f.installedTurbo ? 'The engine is purring with a shiny turbo!' : 'The race engine is waiting for a turbo charger.',
     lift: 'The customizer lift. Your sleek supercar can get a new look here!',
     truck: 'A giant monster truck. It looks like it borrowed something...',
-    turbo: f.foundTurbo ? 'The turbo is already in your bag or on the engine.' : 'A turbo charger is hiding behind the monster truck tire!',
-    sparkyPaint: 'Chief Sparky is checking the paint bay.',
+    turbo: f.foundTurbo ? 'The turbo is already in your bag or on the engine.' : 'A turbo charger is waiting on the dyno floor after the speed test!',
+    speedDial: 'A giant speed-dial console. The needle wants to go zoom!',
+    turbine: 'The wind-tunnel turbine is glowing and spinning with warm air.',
     ziggy: 'Ziggy, a speedy friendly rival who always says good race!',
+    ziggyDyno: 'Ziggy is watching the dyno test and cheering.',
     console: f.fixedGear ? 'The pit console is fixed and humming.' : 'The pit console is missing a golden gear.',
-    gear: f.foundGear ? 'The console is waiting for its gear.' : 'A loose golden gear is sitting on the pit console!',
+    gear: f.foundGear ? 'The paddock floor is clear.' : 'A loose golden gear is sitting on the Shark Bay deck!',
     trex: f.fixedGear ? 'The mechanical T-Rex is calm and waving!' : 'The mechanical T-Rex is chomping because a gear is loose!',
     shark: 'A giant mechanical shark is circling the glowing track.',
-    map: f.foundMap ? 'You already found the shortcut map.' : 'Something papery is tucked by the railing...',
-    sparkyArena: 'Chief Sparky is watching the stunt arena.',
-    viperArena: 'Viper Vance, the flashy champ with star sunglasses.',
+    sharkArch: 'The giant Shark Arch grins over the wooden paddock.',
+    map: f.foundMap ? 'You already found the shortcut map.' : 'A papery shortcut map is sitting on the paddock deck!',
+    trophyCaseLeft: 'Classic supercars and gold cups shine in the left trophy cases.',
+    trophyCaseRight: 'More champion cars sparkle in the right trophy cases.',
+    banner: 'The Championship Banner hangs under the ceiling loops.',
     trophyStand: 'The golden championship podium, ready for a winner!',
     pieces: f.assembledCup ? 'The Championship Cup is shining!' : 'Three trophy pieces are waiting to snap together.',
-    sparkyPodium: 'Chief Sparky is cheering from the podium.',
-    viper: 'Viper Vance is ready for the big championship race.',
+    viper: 'Viper Vance, the flashy champ with star sunglasses.',
+    viperBay: 'Viper Vance is posing on the Shark Bay paddock.',
+    viperHall: 'Viper Vance is waiting in the Hall of Champions.',
+    exitLocker: 'A glowing arrow points to the Parts and Tool Locker.',
+    exitGarage: 'A glowing arrow points back to the Garage Floor.',
+    exitDyno: 'A glowing arrow points to the Turbo Dyno and Wind Tunnel.',
+    exitPaint: 'A glowing arrow points back to the Paint and Turbo Bay.',
+    exitArena: 'A glowing arrow points to the Stunt Arena Overlook.',
+    exitBay: 'A glowing arrow points back to Shark Bay Paddock.',
+    exitPodium: 'The glowing center archway leads to the Championship Podium.',
+    exitHall: 'A glowing arrow points back to the Hall of Champions.',
   }
 
   if (verb === 'look') {
@@ -111,10 +175,10 @@ function talkTo(save: GameSave, hotspotId: string): AdventureResult {
   const name = save.racer.name
   const f = save.flags
 
-  if (hotspotId === 'sparky' || hotspotId === 'sparkyPaint' || hotspotId === 'sparkyArena' || hotspotId === 'sparkyPodium') {
+  if (isSparky(hotspotId)) {
     f.metSparky = true
     if (save.chapter === 1 && !f.metBolt) {
-      const line = `Welcome to the Monster Garage, ${name}! I am Chief Sparky. Bolt lost his wrench. Can you help?`
+      const line = `Welcome to the Monster Garage, ${name}! I am Chief Sparky. Bolt is in the Parts Locker and lost his wrench. Can you help?`
       return result(save, [say('sparky', line)], { talkie: talkie('sparky', line, SPARKY_CHOICES) })
     }
     if (save.chapter === 1 && f.gotTrackKey && !f.race1Done) {
@@ -127,8 +191,18 @@ function talkTo(save: GameSave, hotspotId: string): AdventureResult {
         ]),
       })
     }
+    if (save.chapter === 3 && f.fixedGear && f.foundMap && !f.race3Done) {
+      const line = `The arena is ready, ${name}! Let\'s race the Monster Stunt Arena!`
+      return result(save, [say('sparky', line)], {
+        talkie: talkie('sparky', line, [
+          { id: 'race', icon: 'helmet', spoken: 'Let\'s race!' },
+          { id: 'hint', icon: 'star', spoken: 'Any tips?' },
+          { id: 'car', icon: 'car', spoken: 'Show me my car!' },
+        ]),
+      })
+    }
     if (save.chapter === 4 && f.assembledCup && !f.race4Done) {
-      const line = `The cup is ready, ${name}! Talk to Viper and race for the championship!`
+      const line = `The cup is ready, ${name}! Step through the archway, talk to Viper, and race for the championship!`
       return result(save, [say('sparky', line)], { talkie: talkie('sparky', line, SPARKY_CHOICES) })
     }
     if (f.champion) {
@@ -142,7 +216,7 @@ function talkTo(save: GameSave, hotspotId: string): AdventureResult {
   if (hotspotId === 'bolt') {
     f.metBolt = true
     if (!f.returnedWrench) {
-      const line = 'Beep boop! I lost my wrench! It was on the workbench... I think. Can you find it?'
+      const line = 'Beep boop! I lost my wrench! It was in the Parts Locker... I think. Can you find it?'
       return result(save, [say('bolt', line)], {
         talkie: talkie('bolt', line, [
           { id: 'help', icon: 'wrench', spoken: 'I will find your wrench!' },
@@ -164,7 +238,7 @@ function talkTo(save: GameSave, hotspotId: string): AdventureResult {
     return result(save, [say('narrator', line)])
   }
 
-  if (hotspotId === 'ziggy') {
+  if (isZiggy(hotspotId)) {
     if (save.chapter >= 2 && f.installedTurbo && !f.race2Done) {
       const line = `Hey ${name}! Race me in the Turbo Tunnel? Good race either way!`
       return result(save, [say('ziggy', line)], {
@@ -179,7 +253,7 @@ function talkTo(save: GameSave, hotspotId: string): AdventureResult {
     return result(save, [say('ziggy', line)], { talkie: talkie('ziggy', line) })
   }
 
-  if (hotspotId === 'viper' || hotspotId === 'viperArena') {
+  if (isViper(hotspotId)) {
     if (save.chapter === 4 && f.assembledCup && !f.race4Done) {
       const line = `So you made it, ${name}. I am Viper Vance, the champ. Show me your best race!`
       return result(save, [say('viper', line)], {
@@ -208,8 +282,15 @@ function talkTo(save: GameSave, hotspotId: string): AdventureResult {
     return result(save, [say('narrator', line)], { sfx: 'chomp' })
   }
 
-  if (hotspotId === 'shark') {
+  if (hotspotId === 'shark' || hotspotId === 'sharkArch') {
     const line = 'The shark splashes and grins. It looks playful, not scary!'
+    return result(save, [say('narrator', line)])
+  }
+
+  if (hotspotId === 'turbine' || hotspotId === 'speedDial') {
+    const line = hotspotId === 'turbine'
+      ? 'Whoosh! The wind tunnel hums like a giant friendly fan.'
+      : 'The speed dial wiggles and says, "Let\'s test that turbo!"'
     return result(save, [say('narrator', line)])
   }
 
@@ -220,7 +301,7 @@ function grab(save: GameSave, hotspotId: string): AdventureResult {
   const f = save.flags
   const name = save.racer.name
 
-  if (hotspotId === 'wrench' && save.chapter === 1 && !f.foundWrench) {
+  if ((hotspotId === 'wrench' || hotspotId === 'workbenchLocker') && save.chapter === 1 && !f.foundWrench) {
     f.foundWrench = true
     addItem(save, 'wrench')
     const line = 'You found Bolt\'s wrench! Give it back to Bolt.'
@@ -233,12 +314,10 @@ function grab(save: GameSave, hotspotId: string): AdventureResult {
     return result(save, [say('player', 'You grabbed the honk horn! Honk honk!')], { sfx: 'horn' })
   }
 
-  if ((hotspotId === 'windup' || hotspotId === 'dino') && save.chapter === 1 && !f.foundWindup && !f.wokeDino) {
-    if (hotspotId === 'windup') {
-      f.foundWindup = true
-      addItem(save, 'windupKey')
-      return result(save, [say('player', 'You found the wind-up key!')], { sfx: 'sparkle' })
-    }
+  if ((hotspotId === 'windup' || hotspotId === 'workbenchLocker') && save.chapter === 1 && !f.foundWindup && !f.wokeDino) {
+    f.foundWindup = true
+    addItem(save, 'windupKey')
+    return result(save, [say('player', 'You found the wind-up key!')], { sfx: 'sparkle' })
   }
 
   if (hotspotId === 'gate' && f.wokeDino && !f.gotTrackKey) {
@@ -250,7 +329,7 @@ function grab(save: GameSave, hotspotId: string): AdventureResult {
   if (hotspotId === 'turbo' && save.chapter === 2 && f.matchedBolts && !f.foundTurbo) {
     f.foundTurbo = true
     addItem(save, 'turboCharger')
-    return result(save, [say('player', 'You found the turbo charger the monster truck borrowed!')], { sfx: 'sparkle' })
+    return result(save, [say('player', 'You found the turbo charger after the dyno test!')], { sfx: 'sparkle' })
   }
 
   if (hotspotId === 'gear' && save.chapter === 3 && !f.foundGear) {
@@ -270,11 +349,7 @@ function grab(save: GameSave, hotspotId: string): AdventureResult {
     return grab(save, 'horn')
   }
 
-  if (hotspotId === 'workbench' && save.chapter === 1 && !f.foundWrench) {
-    return grab(save, 'wrench')
-  }
-
-  const label = ITEM_LABELS[(hotspotId as ItemId)] ?? 'that'
+  const label = ITEM_LABELS[(hotspotId as ItemId)] ?? hotspotById(hotspotId)?.label ?? 'that'
   return result(save, [say('narrator', `You cannot grab ${label} right now. Try looking or talking!`)])
 }
 
@@ -282,7 +357,7 @@ function applyItemUse(save: GameSave, hotspotId: string, selectedItem: ItemId | 
   const f = save.flags
   const name = save.racer.name
 
-  if (hotspotId === 'lift' || hotspotId === 'playerSpot') {
+  if (hotspotId === 'lift' || isPlayer(hotspotId)) {
     f.openedCustomizer = true
     return result(save, [say('sparky', 'Welcome to the supercar customizer! Pick colors, flames, and wheels!')], {
       open: 'customizer',
@@ -318,6 +393,10 @@ function applyItemUse(save: GameSave, hotspotId: string, selectedItem: ItemId | 
     return result(save, [say('sparky', 'Match each bolt to the same color socket!')], { open: 'puzzle', puzzleId: 'bolts' })
   }
 
+  if ((hotspotId === 'speedDial' || hotspotId === 'turbine') && save.chapter === 2 && f.matchedBolts && !f.foundTurbo) {
+    return grab(save, 'turbo')
+  }
+
   if (hotspotId === 'engine' && (selectedItem === 'turboCharger' || has(save, 'turboCharger')) && !f.installedTurbo) {
     f.installedTurbo = true
     save.upgrades.turbo = true
@@ -331,14 +410,22 @@ function applyItemUse(save: GameSave, hotspotId: string, selectedItem: ItemId | 
     return result(save, [say('sparky', 'The golden gear clicks in. The T-Rex is happy again!')], { sfx: 'clank' })
   }
 
-  if ((hotspotId === 'pieces' || hotspotId === 'trophyStand') && save.chapter === 4 && !f.assembledCup) {
+  if ((hotspotId === 'console' || hotspotId === 'trex') && f.fixedGear && f.foundMap && !f.race3Done) {
+    return result(save, [say('announcer', `Stunt Arena! Ready, ${name}?`)], { open: 'race', raceTrack: 'stunt' })
+  }
+
+  if ((hotspotId === 'pieces' || hotspotId === 'trophyStand' || hotspotId === 'banner') && save.chapter === 4 && !f.assembledCup) {
     return result(save, [say('sparky', 'Tap the three trophy pieces to snap the cup together!')], {
       open: 'puzzle',
       puzzleId: 'trophy',
     })
   }
 
-  if (hotspotId === 'sparky' || hotspotId === 'sparkyPaint' || hotspotId === 'sparkyArena' || hotspotId === 'ziggy' || hotspotId === 'viper') {
+  if (hotspotId === 'trophyStand' && f.assembledCup && !f.race4Done) {
+    return talkTo(save, 'viper')
+  }
+
+  if (isSparky(hotspotId) || isZiggy(hotspotId) || isViper(hotspotId) || hotspotId === 'bolt') {
     return talkTo(save, hotspotId)
   }
 
@@ -394,7 +481,7 @@ export function completePuzzle(saveIn: GameSave, puzzleId: 'bolts' | 'trophy'): 
     save.upgrades.sparkleSpeed = true
     addItem(save, 'redBolt')
     removeItem(save, 'redBolt')
-    return result(save, [say('sparky', 'Perfect match! Sparkle speed unlocked! Now find the borrowed turbo.')], {
+    return result(save, [say('sparky', 'Perfect match! Sparkle speed unlocked! Now test the turbo in the Dyno Tunnel.')], {
       sfx: 'sparkle',
     })
   }
@@ -424,17 +511,19 @@ export function completeRace(saveIn: GameSave, track: TrackId): AdventureResult 
     save.flags.race2Done = true
     save.trophyPieces = 2
     save.chapter = 3
-    save.room = 'arena'
+    save.room = 'sharkBay'
     addItem(save, 'trophy2')
-    return result(save, [say('ziggy', `Good race, ${name}! Trophy piece two!`)], { sfx: 'cheer' })
+    return result(save, [say('ziggy', `Good race, ${name}! Trophy piece two! Welcome to Shark Bay!`)], { sfx: 'cheer' })
   }
   if (track === 'stunt') {
     save.flags.race3Done = true
     save.trophyPieces = 3
     save.chapter = 4
-    save.room = 'podium'
+    save.room = 'hall'
     addItem(save, 'trophy3')
-    return result(save, [say('announcer', `Amazing stunts, ${name}! Trophy piece three!`)], { sfx: 'cheer' })
+    return result(save, [say('announcer', `Amazing stunts, ${name}! Trophy piece three! Welcome to the Hall of Champions!`)], {
+      sfx: 'cheer',
+    })
   }
   save.flags.race4Done = true
   save.flags.champion = true
@@ -455,8 +544,12 @@ export function chapterLabel(chapter: number): string {
     case 2:
       return 'Paint and Turbo Bay'
     case 3:
-      return 'Dino and Shark Stunt Arena'
+      return 'Shark Bay Stunt Arena'
     default:
       return 'Monster Garage Championship'
   }
+}
+
+export function roomForHotspot(hotspotId: string): RoomId | null {
+  return hotspotById(hotspotId)?.room ?? EXIT_DESTINATIONS[hotspotId] ?? null
 }
