@@ -104,7 +104,7 @@ export function interact(
     return grab(save, hotspotId)
   }
 
-  return useOn(save, hotspotId, selectedItem ?? null)
+  return applyItemUse(save, hotspotId, selectedItem ?? null)
 }
 
 function talkTo(save: GameSave, hotspotId: string): AdventureResult {
@@ -278,7 +278,7 @@ function grab(save: GameSave, hotspotId: string): AdventureResult {
   return result(save, [say('narrator', `You cannot grab ${label} right now. Try looking or talking!`)])
 }
 
-function useOn(save: GameSave, hotspotId: string, selectedItem: ItemId | null): AdventureResult {
+function applyItemUse(save: GameSave, hotspotId: string, selectedItem: ItemId | null): AdventureResult {
   const f = save.flags
   const name = save.racer.name
 

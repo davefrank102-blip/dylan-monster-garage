@@ -1,26 +1,36 @@
 import { useEffect, useRef, useState } from 'react'
 import type { GameSave, TrackId } from '../types'
 import type { RaceInput, RaceState } from '../game/raceLogic'
+import { TRACKS, racePlace } from '../game/raceLogic'
 import { startRaceEngine, type RaceEngineHandle } from '../render/raceEngine'
 import { startEngine, stopEngine, setEnginePitch } from '../audio/sfx'
+import { spriteUrl } from '../data/sprites'
+import { JumpIcon, MuteIcon, RepeatIcon } from './AudioIcons'
 
 interface Props {
   save: GameSave
   track: TrackId
+  muted: boolean
   onCallout: (text: string) => void
   onSfx: (name: string) => void
+  onRepeat: () => void
+  onMute: () => void
   onFinish: (state: RaceState) => void
 }
 
-export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
+export function RaceView({ save, track, muted, onCallout, onSfx, onRepeat, onMute, onFinish }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const engineRef = useRef<RaceEngineHandle | null>(null)
   const calloutRef = useRef(onCallout)
   const sfxRef = useRef(onSfx)
   const [race, setRace] = useState<RaceState | null>(null)
+  const [boosting, setBoosting] = useState(false)
   const finishedRef = useRef(false)
-  calloutRef.current = onCallout
-  sfxRef.current = onSfx
+
+  useEffect(() => {
+    calloutRef.current = onCallout
+    sfxRef.current = onSfx
+  }, [onCallout, onSfx])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -38,18 +48,7 @@ export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
       },
       (state) => {
         setEnginePitch(state.player.speed)
-        setRace((prev) => {
-          if (
-            !prev ||
-            prev.finished !== state.finished ||
-            prev.started !== state.started ||
-            prev.lap !== state.lap ||
-            prev.stars !== state.stars
-          ) {
-            return state
-          }
-          return prev
-        })
+        setRace(state)
       },
       (kind, state) => {
         if (kind === 'countdown') calloutRef.current(String(Math.max(1, Math.ceil(state.countdown))))
@@ -69,6 +68,7 @@ export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
         if (kind === 'finish' && !finishedRef.current) {
           finishedRef.current = true
           sfxRef.current('cheer')
+          sfxRef.current('fireworks')
           calloutRef.current(state.lastCallout)
           setRace(state)
         }
@@ -82,6 +82,7 @@ export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
       if (e.key === ' ' || e.key === 'Spacebar') {
         e.preventDefault()
         engine.setInput({ turbo: true })
+        setBoosting(true)
         sfxRef.current('turbo')
       }
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') engine.setInput({ jump: true })
@@ -89,7 +90,10 @@ export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
     const up = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') engine.setInput({ left: false })
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') engine.setInput({ right: false })
-      if (e.key === ' ' || e.key === 'Spacebar') engine.setInput({ turbo: false })
+      if (e.key === ' ' || e.key === 'Spacebar') {
+        engine.setInput({ turbo: false })
+        setBoosting(false)
+      }
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') engine.setInput({ jump: false })
     }
     window.addEventListener('keydown', down)
@@ -108,9 +112,39 @@ export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
     )
   }
 
+  const info = TRACKS[track]
+  const progress = race ? Math.min(1, race.player.z / (info.length * info.laps)) : 0
+
   return (
-    <div className="race-view" data-testid="race-view">
+    <div className={`race-view ${boosting ? 'boosting' : ''}`} data-testid="race-view">
       <canvas ref={canvasRef} data-testid="race-canvas" />
+      <div className="speed-lines" aria-hidden="true" />
+      <div className="race-hud" data-testid="race-hud">
+        <div className="place-badge">{race ? `${racePlace(race)}${racePlace(race) === 1 ? 'st' : racePlace(race) === 2 ? 'nd' : 'rd'}` : '1st'}</div>
+        <div className="hud-panel">
+          <div className="hud-track">{info.name}</div>
+          <div>Lap {race?.lap ?? 1}/{race?.laps ?? info.laps}</div>
+          <div className="progress-bar"><span style={{ width: `${progress * 100}%` }} /></div>
+          <div className="turbo-meter"><span style={{ width: `${(race?.boost ?? 0.35) * 100}%` }} /></div>
+          <div>Stars {race?.stars ?? 0}</div>
+        </div>
+        <div className="hud-audio">
+          <button type="button" className="verb mini" data-testid="race-repeat" onClick={onRepeat} aria-label="Repeat">
+            <RepeatIcon />
+          </button>
+          <button type="button" className="verb mini" data-testid="race-mute" onClick={onMute} aria-label="Mute">
+            <MuteIcon muted={muted} />
+          </button>
+        </div>
+      </div>
+      {!race?.started && (
+        <div className="race-countdown" data-testid="race-countdown">
+          {Math.max(1, Math.ceil(race?.countdown ?? 3))}
+        </div>
+      )}
+      {race?.finished && (
+        <div className="race-finish-banner">{race.playerWon ? 'YOU WIN!' : 'GOOD RACE!'}</div>
+      )}
       <div className="race-controls">
         <button
           type="button"
@@ -138,11 +172,15 @@ export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
           data-testid="race-turbo"
           onPointerDown={() => {
             hold({ turbo: true }, true)
+            setBoosting(true)
             sfxRef.current('turbo')
           }}
-          onPointerUp={() => hold({ turbo: true }, false)}
+          onPointerUp={() => {
+            hold({ turbo: true }, false)
+            setBoosting(false)
+          }}
         >
-          🔥
+          <img src={spriteUrl('item-turbo.webp')} alt="Flame Turbo" />
         </button>
         <button
           type="button"
@@ -151,7 +189,7 @@ export function RaceView({ save, track, onCallout, onSfx, onFinish }: Props) {
           onPointerDown={() => hold({ jump: true }, true)}
           onPointerUp={() => hold({ jump: true }, false)}
         >
-          ⬆
+          <JumpIcon />
         </button>
       </div>
       {race?.finished && (

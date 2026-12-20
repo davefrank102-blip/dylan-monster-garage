@@ -9,7 +9,8 @@ import {
   SKIN_TONES,
   VISOR_COLORS,
 } from '../game/defaults'
-import { RacerBody, RacerPortrait } from '../render/RacerArt'
+import { RacerPortrait } from '../render/RacerArt'
+import { PainterlyRacer } from '../render/PainterlyRacer'
 
 interface Props {
   initial: RacerAppearance
@@ -30,7 +31,7 @@ export function RacerCreator({ initial, onSpeak, onDone, onCancel }: Props) {
     <div className="creator" data-testid="racer-creator">
       <div className="creator-preview">
         <RacerPortrait racer={racer} size={200} showHelmet />
-        <RacerBody racer={racer} height={200} />
+        <PainterlyRacer racer={racer} height={210} />
         <div className="preview-name">{racer.name || 'Racer'}</div>
       </div>
       <div className="creator-form">

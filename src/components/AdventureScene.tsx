@@ -1,17 +1,37 @@
 import { useMemo } from 'react'
 import type { GameSave, Verb } from '../types'
 import { ROOM_BACKGROUNDS, assetUrl, hotspotsFor } from '../data/rooms'
-import { RacerBody } from '../render/RacerArt'
-import { SuperCar } from '../render/CarArt'
+import { CHAR_SPRITES, HOTSPOT_PROPS, spriteUrl } from '../data/sprites'
+import { PainterlyRacer } from '../render/PainterlyRacer'
 
 interface Props {
   save: GameSave
   verb: Verb
   highlight: string | null
+  pickup: string | null
   onHotspot: (id: string) => void
 }
 
-export function AdventureScene({ save, verb, highlight, onHotspot }: Props) {
+function Actor({
+  src,
+  alt,
+  className,
+  hint,
+}: {
+  src: string
+  alt: string
+  className: string
+  hint?: boolean
+}) {
+  return (
+    <div className={`actor painted-actor ${className} ${hint ? 'hint-glow' : ''}`}>
+      <span className="contact-shadow" />
+      <img src={src} alt={alt} />
+    </div>
+  )
+}
+
+export function AdventureScene({ save, verb, highlight, pickup, onHotspot }: Props) {
   const spots = useMemo(() => hotspotsFor(save.room), [save.room])
   const showWrench = save.room === 'garage' && !save.flags.foundWrench
   const showHorn = save.room === 'garage' && !save.flags.foundHorn
@@ -19,6 +39,7 @@ export function AdventureScene({ save, verb, highlight, onHotspot }: Props) {
   const showTurbo = save.room === 'paint' && save.flags.matchedBolts && !save.flags.foundTurbo
   const showGear = save.room === 'arena' && !save.flags.foundGear
   const showMap = save.room === 'arena' && save.flags.fixedGear && !save.flags.foundMap
+  const showKey = save.room === 'garage' && save.flags.wokeDino && !save.flags.gotTrackKey
 
   return (
     <div className="adventure" data-testid="adventure-scene">
@@ -28,59 +49,92 @@ export function AdventureScene({ save, verb, highlight, onHotspot }: Props) {
       </div>
       {save.room === 'garage' && (
         <>
-          <div className="actor sparky-actor">
-            <img src={assetUrl('art/portrait-sparky.webp')} alt="Chief Sparky" />
+          <Actor src={spriteUrl(CHAR_SPRITES.sparky)} alt="Chief Sparky" className="sparky-actor" hint={highlight === 'sparky'} />
+          <Actor src={spriteUrl(CHAR_SPRITES.bolt)} alt="Bolt" className="bolt-actor" hint={highlight === 'bolt'} />
+          <div className={`actor player-actor painted-actor ${highlight === 'playerSpot' ? 'hint-glow' : ''}`}>
+            <span className="contact-shadow" />
+            <PainterlyRacer racer={save.racer} height={230} />
           </div>
-          <div className="actor bolt-actor">
-            <img src={assetUrl('art/portrait-bolt.webp')} alt="Bolt" />
-          </div>
-          <div className="actor player-actor">
-            <RacerBody racer={save.racer} height={150} />
-          </div>
-          <div className="car-on-floor">
-            <SuperCar car={save.car} upgrades={save.upgrades} width={220} />
-          </div>
-          {save.flags.wokeDino && <div className="dino-awake">😊</div>}
+          <Actor
+            src={spriteUrl(CHAR_SPRITES.dino)}
+            alt="Robo-dino"
+            className={`dino-actor ${save.flags.wokeDino ? 'awake' : 'asleep'}`}
+            hint={highlight === 'dino'}
+          />
         </>
       )}
       {save.room === 'paint' && (
         <>
-          <div className="actor sparky-paint">
-            <img src={assetUrl('art/portrait-sparky.webp')} alt="Chief Sparky" />
-          </div>
-          <div className="actor ziggy-actor">
-            <img src={assetUrl('art/portrait-ziggy.webp')} alt="Ziggy" />
-          </div>
-          <div className="car-on-lift">
-            <SuperCar car={save.car} upgrades={save.upgrades} width={240} />
+          <Actor src={spriteUrl(CHAR_SPRITES.sparky)} alt="Chief Sparky" className="sparky-paint" hint={highlight === 'sparkyPaint'} />
+          <Actor src={spriteUrl(CHAR_SPRITES.ziggy)} alt="Ziggy" className="ziggy-actor" hint={highlight === 'ziggy'} />
+          <div className="prop-sprite paint-cans-prop">
+            <span className="contact-shadow" />
+            <img src={spriteUrl('item-paint-cans.webp')} alt="Paint cans" />
           </div>
         </>
       )}
       {save.room === 'arena' && (
         <>
-          <div className="actor sparky-arena">
-            <img src={assetUrl('art/portrait-sparky.webp')} alt="Chief Sparky" />
-          </div>
-          <div className="actor viper-arena">
-            <img src={assetUrl('art/portrait-viper.webp')} alt="Viper Vance" />
-          </div>
+          <Actor src={spriteUrl(CHAR_SPRITES.sparky)} alt="Chief Sparky" className="sparky-arena" hint={highlight === 'sparkyArena'} />
+          <Actor src={spriteUrl(CHAR_SPRITES.viper)} alt="Viper Vance" className="viper-arena" hint={highlight === 'viperArena'} />
         </>
       )}
       {save.room === 'podium' && (
         <>
-          <div className="actor sparky-podium">
-            <img src={assetUrl('art/portrait-sparky.webp')} alt="Chief Sparky" />
+          <Actor src={spriteUrl(CHAR_SPRITES.sparky)} alt="Chief Sparky" className="sparky-podium" hint={highlight === 'sparkyPodium'} />
+          <Actor src={spriteUrl(CHAR_SPRITES.viper)} alt="Viper Vance" className="viper-podium" hint={highlight === 'viper'} />
+          <div className={`actor player-podium painted-actor ${highlight === 'playerSpot' ? 'hint-glow' : ''}`}>
+            <span className="contact-shadow" />
+            <PainterlyRacer racer={save.racer} height={220} />
           </div>
-          <div className="actor viper-podium">
-            <img src={assetUrl('art/portrait-viper.webp')} alt="Viper Vance" />
-          </div>
-          <div className="actor player-podium">
-            <RacerBody racer={save.racer} height={160} />
-          </div>
-          <div className="car-podium">
-            <SuperCar car={save.car} upgrades={save.upgrades} width={200} />
+          <div className="prop-sprite trophy-prop">
+            <img src={spriteUrl(save.flags.assembledCup ? 'item-cup.webp' : 'item-trophy-piece.webp')} alt="Trophy" />
           </div>
         </>
+      )}
+      {showWrench && (
+        <div className={`prop-sprite wrench-prop ${highlight === 'wrench' ? 'hint-glow' : ''}`}>
+          <span className="contact-shadow" />
+          <img src={spriteUrl(HOTSPOT_PROPS.wrench)} alt="Wrench" />
+        </div>
+      )}
+      {showHorn && (
+        <div className={`prop-sprite horn-prop ${highlight === 'horn' ? 'hint-glow' : ''}`}>
+          <span className="contact-shadow" />
+          <img src={spriteUrl(HOTSPOT_PROPS.horn)} alt="Horn" />
+        </div>
+      )}
+      {showWindup && (
+        <div className={`prop-sprite windup-prop ${highlight === 'windup' ? 'hint-glow' : ''}`}>
+          <span className="contact-shadow" />
+          <img src={spriteUrl(HOTSPOT_PROPS.windup)} alt="Wind-up key" />
+        </div>
+      )}
+      {showKey && (
+        <div className={`prop-sprite key-prop ${highlight === 'gate' ? 'hint-glow' : ''}`}>
+          <img src={spriteUrl(HOTSPOT_PROPS.gate)} alt="Track key" />
+        </div>
+      )}
+      {showTurbo && (
+        <div className={`prop-sprite turbo-prop ${highlight === 'turbo' ? 'hint-glow' : ''}`}>
+          <span className="contact-shadow" />
+          <img src={spriteUrl(HOTSPOT_PROPS.turbo)} alt="Turbo" />
+        </div>
+      )}
+      {showGear && (
+        <div className={`prop-sprite gear-prop ${highlight === 'gear' ? 'hint-glow' : ''}`}>
+          <span className="contact-shadow" />
+          <img src={spriteUrl(HOTSPOT_PROPS.gear)} alt="Golden gear" />
+        </div>
+      )}
+      {showMap && (
+        <div className={`prop-sprite map-prop ${highlight === 'map' ? 'hint-glow' : ''}`}>
+          <span className="contact-shadow" />
+          <img src={spriteUrl(HOTSPOT_PROPS.map)} alt="Shortcut map" />
+        </div>
+      )}
+      {pickup && (
+        <img className="pickup-fly" src={pickup} alt="" />
       )}
       {spots.map((spot) => {
         if (spot.id === 'wrench' && !showWrench) return null

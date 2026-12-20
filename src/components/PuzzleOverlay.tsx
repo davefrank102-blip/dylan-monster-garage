@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { spriteUrl } from '../data/sprites'
 
 interface Props {
   kind: 'bolts' | 'trophy'
@@ -36,10 +37,11 @@ export function PuzzleOverlay({ kind, onSpeak, onComplete, onClose }: Props) {
                 if (next.length === 3) onComplete()
               }}
             >
-              🏆
+              <img src={spriteUrl('item-trophy-piece.webp')} alt={`Trophy piece ${n}`} />
             </button>
           ))}
         </div>
+        {snapped.length === 3 && <img className="cup-complete" src={spriteUrl('item-cup.webp')} alt="Championship Cup" />}
         <button type="button" className="big-btn" onClick={onClose}>
           Back
         </button>
@@ -56,7 +58,7 @@ export function PuzzleOverlay({ kind, onSpeak, onComplete, onClose }: Props) {
             key={b.id}
             type="button"
             className={`bolt ${picked === b.id ? 'on' : ''}`}
-            style={{ background: b.color }}
+            style={{ background: `radial-gradient(circle at 30% 30%, #fff8, ${b.color})` }}
             data-testid={`bolt-${b.id}`}
             disabled={filled.includes(b.id)}
             onClick={() => {
