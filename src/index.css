@@ -1,0 +1,307 @@
+:root {
+  color-scheme: dark;
+  --bg: #120904;
+  --panel: #2a1a12;
+  --gold: #e0b000;
+  --orange: #ff7a18;
+  --ink: #f7efe4;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell, .play-shell, .title-screen, .adventure, .race-view, .podium {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.title-bg, .room-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,6,4,0.35), rgba(10,6,4,0.78));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  gap: 10px;
+}
+
+.game-title {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 4vw, 42px);
+  text-shadow: 0 3px 0 #000, 0 0 18px #ff7a18;
+  text-align: center;
+}
+.game-subtitle { margin: 0; opacity: 0.9; }
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr));
+  gap: 12px;
+  width: min(1100px, 100%);
+  margin-top: 8px;
+}
+
+.slot-card, .modal-card, .talkie-frame, .customizer-panel, .puzzle, .creator-form {
+  background: linear-gradient(#3a2414, #24140c);
+  border: 4px solid #8a6230;
+  box-shadow: inset 0 0 0 2px #e0b000, 0 8px 24px rgba(0,0,0,0.45);
+  border-radius: 12px;
+}
+
+.slot-card {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 240px;
+}
+.slot-index, .slot-meta, .empty-racer { font-size: 14px; }
+.slot-name { font-weight: 800; font-size: 18px; }
+.slot-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+.big-btn, .chip, .race-btn, .verb, .choice-btn {
+  border: 3px solid #e0b000;
+  background: #1f6bff;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 800;
+}
+.big-btn.danger { background: #a32020; }
+.chip { background: #3a2414; }
+.chip.on, .verb.on, .swatch.on, .inv-slot.on { outline: 3px solid #ffe566; }
+
+.mute-btn { margin-top: auto; }
+
+.modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: grid;
+  place-items: center;
+}
+.modal-card { padding: 20px; }
+
+.creator, .customizer {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 12px;
+  padding: 12px;
+  background: radial-gradient(circle at top, #3a1848, #120904);
+}
+.creator-preview, .customizer-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.creator-form, .customizer-panel { padding: 12px; overflow: auto; }
+.name-row { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.name-row input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #e0b000;
+  background: #120904;
+  color: white;
+}
+.swatch-group { margin: 10px 0; }
+.swatches, .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+}
+
+.adventure { background: #000; }
+.hotspot {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.hotspot .sparkle {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(255, 210, 80, 0);
+  animation: sparkle 1.8s ease-in-out infinite;
+}
+.hotspot:hover .sparkle, .hotspot.hint .sparkle {
+  box-shadow: 0 0 18px 8px rgba(255, 210, 80, 0.85);
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.7; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.08); }
+}
+
+.actor, .car-on-floor, .car-on-lift, .car-podium, .dino-awake {
+  position: absolute;
+  pointer-events: none;
+}
+.actor img { width: 92px; height: 92px; object-fit: cover; border: 3px solid #e0b000; border-radius: 8px; }
+.sparky-actor { left: 38%; top: 50%; }
+.bolt-actor { left: 24%; top: 52%; }
+.player-actor { left: 48%; top: 50%; }
+.car-on-floor { left: 8%; top: 70%; }
+.sparky-paint { left: 16%; top: 54%; }
+.ziggy-actor { left: 48%; top: 52%; }
+.car-on-lift { left: 34%; top: 58%; }
+.sparky-arena { left: 42%; top: 60%; }
+.viper-arena { left: 54%; top: 58%; }
+.sparky-podium { left: 16%; top: 52%; }
+.viper-podium { left: 70%; top: 52%; }
+.player-podium { left: 44%; top: 48%; }
+.car-podium { left: 38%; top: 68%; }
+.dino-awake { left: 68%; top: 48%; font-size: 42px; }
+
+.chapter-chip, .hud-toggles {
+  position: absolute;
+  z-index: 4;
+}
+.chapter-chip {
+  top: 10px;
+  left: 10px;
+  background: rgba(0,0,0,0.55);
+  border: 2px solid #e0b000;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.hud-toggles { top: 10px; right: 10px; display: flex; gap: 8px; }
+
+.verb-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+  background: linear-gradient(#4a3018, #1a0d08);
+  border-top: 4px solid #e0b000;
+  z-index: 6;
+  overflow-x: auto;
+}
+.verb { width: 58px; height: 58px; padding: 0; background: #243044; }
+.verb-icon { font-size: 28px; }
+.inventory { display: flex; gap: 6px; margin-left: auto; }
+.inv-slot {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  border: 3px solid #8a6230;
+  background: #120904;
+  font-size: 24px;
+}
+
+.talkie {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.talkie-frame { padding: 10px; display: flex; gap: 12px; align-items: center; max-width: min(720px, 92vw); }
+.npc-portrait { width: 160px; height: 160px; object-fit: cover; border: 6px solid #e0b000; border-radius: 8px; }
+.npc-portrait.talking, .racer-portrait.talking .mouth { animation: talk 0.25s infinite alternate; }
+@keyframes talk { from { transform: scaleY(1); } to { transform: scaleY(1.15); } }
+.talkie-line { margin: 0; font-size: 18px; }
+.talkie-choices { display: flex; gap: 12px; }
+.choice-btn { width: 84px; height: 84px; font-size: 36px; background: #3a2414; }
+.talkie-close { position: absolute; right: -8px; top: -8px; }
+
+.customizer, .puzzle {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #120904;
+}
+.puzzle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; }
+.bolt-row, .trophy-row { display: flex; gap: 16px; }
+.bolt, .socket, .trophy-piece {
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  border: 4px solid #fff;
+  font-size: 36px;
+}
+.socket { background: #120904; }
+
+.race-view { background: #000; }
+.race-view canvas { width: 100%; height: 100%; display: block; }
+.race-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.race-btn { width: 76px; height: 76px; font-size: 32px; background: #243044; }
+.race-btn.turbo { background: #a33b00; }
+.race-continue { position: absolute; left: 50%; bottom: 100px; transform: translateX(-50%); }
+
+.podium-hero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.25);
+}
+.confetti span {
+  position: absolute;
+  top: -10px;
+  width: 10px;
+  height: 16px;
+  background: #ff7a18;
+  animation: fall 2.4s linear infinite;
+}
+.confetti span:nth-child(3n) { background: #1f6bff; }
+.confetti span:nth-child(3n+1) { background: #ffe566; }
+@keyframes fall { to { transform: translateY(110vh) rotate(240deg); } }
+
+.racer-portrait.framed { filter: drop-shadow(0 6px 0 rgba(0,0,0,0.4)); }
+
+@media (max-width: 900px) {
+  .slot-grid { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+  .creator, .customizer { grid-template-columns: 1fr; }
+  .talkie-frame { flex-direction: column; }
+  .verb { width: 48px; height: 48px; }
+}
+
+@media (max-width: 600px) {
+  .slot-grid { grid-template-columns: 1fr 1fr; }
+  .game-title { font-size: 22px; }
+  .actor img { width: 64px; height: 64px; }
+}
