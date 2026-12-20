@@ -2,8 +2,7 @@ import { useMemo } from 'react'
 import type { GameSave, Verb } from '../types'
 import { ROOM_BACKGROUNDS, assetUrl, hotspotsFor } from '../data/rooms'
 import { CHAR_SPRITES, HOTSPOT_PROPS, spriteUrl } from '../data/sprites'
-import { RacerBody } from '../render/RacerArt'
-import { SuperCar } from '../render/CarArt'
+import { PainterlyRacer } from '../render/PainterlyRacer'
 
 interface Props {
   save: GameSave
@@ -54,7 +53,7 @@ export function AdventureScene({ save, verb, highlight, pickup, onHotspot }: Pro
           <Actor src={spriteUrl(CHAR_SPRITES.bolt)} alt="Bolt" className="bolt-actor" hint={highlight === 'bolt'} />
           <div className={`actor player-actor painted-actor ${highlight === 'playerSpot' ? 'hint-glow' : ''}`}>
             <span className="contact-shadow" />
-            <RacerBody racer={save.racer} height={188} />
+            <PainterlyRacer racer={save.racer} height={230} />
           </div>
           <Actor
             src={spriteUrl(CHAR_SPRITES.dino)}
@@ -62,10 +61,6 @@ export function AdventureScene({ save, verb, highlight, pickup, onHotspot }: Pro
             className={`dino-actor ${save.flags.wokeDino ? 'awake' : 'asleep'}`}
             hint={highlight === 'dino'}
           />
-          <div className="car-on-floor">
-            <span className="contact-shadow wide" />
-            <SuperCar car={save.car} upgrades={save.upgrades} width={210} />
-          </div>
         </>
       )}
       {save.room === 'paint' && (
@@ -75,10 +70,6 @@ export function AdventureScene({ save, verb, highlight, pickup, onHotspot }: Pro
           <div className="prop-sprite paint-cans-prop">
             <span className="contact-shadow" />
             <img src={spriteUrl('item-paint-cans.webp')} alt="Paint cans" />
-          </div>
-          <div className="car-on-lift">
-            <span className="contact-shadow wide" />
-            <SuperCar car={save.car} upgrades={save.upgrades} width={230} />
           </div>
         </>
       )}
@@ -94,14 +85,10 @@ export function AdventureScene({ save, verb, highlight, pickup, onHotspot }: Pro
           <Actor src={spriteUrl(CHAR_SPRITES.viper)} alt="Viper Vance" className="viper-podium" hint={highlight === 'viper'} />
           <div className={`actor player-podium painted-actor ${highlight === 'playerSpot' ? 'hint-glow' : ''}`}>
             <span className="contact-shadow" />
-            <RacerBody racer={save.racer} height={176} />
+            <PainterlyRacer racer={save.racer} height={220} />
           </div>
           <div className="prop-sprite trophy-prop">
             <img src={spriteUrl(save.flags.assembledCup ? 'item-cup.webp' : 'item-trophy-piece.webp')} alt="Trophy" />
-          </div>
-          <div className="car-podium">
-            <span className="contact-shadow wide" />
-            <SuperCar car={save.car} upgrades={save.upgrades} width={200} />
           </div>
         </>
       )}

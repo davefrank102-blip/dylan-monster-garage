@@ -1,6 +1,7 @@
 import type { ItemId, Verb } from '../types'
 import { ITEM_LABELS } from '../data/rooms'
 import { ITEM_SPRITES, VERB_SPRITES, spriteUrl } from '../data/sprites'
+import { MuteIcon } from './AudioIcons'
 
 interface Props {
   verb: Verb
@@ -51,7 +52,7 @@ export function VerbBar({
         <img src={spriteUrl(VERB_SPRITES.save)} alt="" />
       </button>
       <button type="button" className={`verb ${muted ? 'muted' : ''}`} data-testid="verb-mute" onClick={onMute} aria-label="Mute">
-        <img src={spriteUrl(VERB_SPRITES.mute)} alt="" />
+        <MuteIcon muted={muted} />
       </button>
       <div className="inventory" data-testid="inventory">
         {Array.from({ length: 6 }).map((_, i) => {

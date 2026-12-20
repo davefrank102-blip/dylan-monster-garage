@@ -5,6 +5,7 @@ import { TRACKS, racePlace } from '../game/raceLogic'
 import { startRaceEngine, type RaceEngineHandle } from '../render/raceEngine'
 import { startEngine, stopEngine, setEnginePitch } from '../audio/sfx'
 import { spriteUrl } from '../data/sprites'
+import { JumpIcon, MuteIcon, RepeatIcon } from './AudioIcons'
 
 interface Props {
   save: GameSave
@@ -128,12 +129,11 @@ export function RaceView({ save, track, muted, onCallout, onSfx, onRepeat, onMut
           <div>Stars {race?.stars ?? 0}</div>
         </div>
         <div className="hud-audio">
-          <button type="button" className="verb mini" data-testid="race-mute" onClick={onMute} aria-label="Mute">
-            <img src={spriteUrl('icon-speaker.webp')} alt="" />
-            {muted ? <span className="mute-slash" /> : null}
-          </button>
           <button type="button" className="verb mini" data-testid="race-repeat" onClick={onRepeat} aria-label="Repeat">
-            <img src={spriteUrl('icon-speaker.webp')} alt="" />
+            <RepeatIcon />
+          </button>
+          <button type="button" className="verb mini" data-testid="race-mute" onClick={onMute} aria-label="Mute">
+            <MuteIcon muted={muted} />
           </button>
         </div>
       </div>
@@ -189,7 +189,7 @@ export function RaceView({ save, track, muted, onCallout, onSfx, onRepeat, onMut
           onPointerDown={() => hold({ jump: true }, true)}
           onPointerUp={() => hold({ jump: true }, false)}
         >
-          JUMP
+          <JumpIcon />
         </button>
       </div>
       {race?.finished && (

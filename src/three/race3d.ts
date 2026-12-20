@@ -59,18 +59,22 @@ export function startRaceEngine(
   renderer.shadowMap.enabled = true
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.42
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color('#1a1030')
-  scene.fog = new THREE.Fog('#1a1030', 55, 190)
+  scene.background = new THREE.Color('#7ec8ff')
+  scene.fog = new THREE.Fog('#ffd27a', 90, 240)
 
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 280)
-  scene.add(new THREE.HemisphereLight('#ffd7a8', '#2a1840', 1.05))
-  scene.add(new THREE.AmbientLight('#ffcc88', 0.35))
-  const sun = new THREE.DirectionalLight('#fff1d0', 1.8)
-  sun.position.set(20, 40, 10)
+  scene.add(new THREE.HemisphereLight('#c8e8ff', '#ffcc77', 1.7))
+  scene.add(new THREE.AmbientLight('#fff1c8', 0.55))
+  const sun = new THREE.DirectionalLight('#fff6d8', 2.8)
+  sun.position.set(24, 46, 12)
   sun.castShadow = true
   scene.add(sun)
+  const rim = new THREE.DirectionalLight('#ffd27a', 1.35)
+  rim.position.set(-18, 12, -22)
+  scene.add(rim)
   scene.add(createArena())
 
   const layout = createTrackLayout(config.track)
@@ -248,15 +252,15 @@ export function startRaceEngine(
     const carForward = carBack.clone().negate()
     const camPos = playerCar.group.position
       .clone()
-      .add(carBack.multiplyScalar(5.6))
-      .add(carUp.clone().multiplyScalar(1.7 + jumpY * 0.25))
+      .add(carBack.multiplyScalar(8.6))
+      .add(carUp.clone().multiplyScalar(3.15 + jumpY * 0.25))
     if (camera.position.distanceTo(camPos) > 14) camera.position.copy(camPos)
     else camera.position.lerp(camPos, 0.2)
     camera.up.copy(carUp)
     const lookAt = playerCar.group.position
       .clone()
-      .add(carForward.multiplyScalar(8.5))
-      .add(carUp.clone().multiplyScalar(0.4))
+      .add(carForward.multiplyScalar(10))
+      .add(carUp.clone().multiplyScalar(0.55))
     camera.lookAt(lookAt)
     fovKick = Math.max(0, fovKick - dt * 18)
     camera.fov = 62 + fovKick + (boosting ? 6 : 0)

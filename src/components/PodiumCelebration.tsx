@@ -1,6 +1,7 @@
 import type { GameSave } from '../types'
 import { assetUrl } from '../data/rooms'
-import { RacerBody, RacerPortrait } from '../render/RacerArt'
+import { RacerPortrait } from '../render/RacerArt'
+import { PainterlyRacer } from '../render/PainterlyRacer'
 import { SuperCar } from '../render/CarArt'
 import { spriteUrl } from '../data/sprites'
 
@@ -22,7 +23,7 @@ export function PodiumCelebration({ save, onDone }: Props) {
         <RacerPortrait racer={save.racer} size={160} showHelmet />
         <div className="painted-actor">
           <span className="contact-shadow" />
-          <RacerBody racer={save.racer} height={180} />
+          <PainterlyRacer racer={save.racer} height={190} />
         </div>
         <img className="podium-cup" src={spriteUrl('item-cup.webp')} alt="Championship Cup" />
         <SuperCar car={save.car} upgrades={save.upgrades} width={240} />

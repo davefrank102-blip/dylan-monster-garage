@@ -4,7 +4,7 @@ import { assetUrl } from '../data/rooms'
 import { chapterLabel } from '../game/adventure'
 import { RacerPortrait } from '../render/RacerArt'
 import { SuperCar } from '../render/CarArt'
-import { spriteUrl } from '../data/sprites'
+import { MuteIcon } from './AudioIcons'
 
 interface Props {
   slots: SlotSummary[]
@@ -72,7 +72,7 @@ export function TitleScreen({ slots, muted, onContinue, onNew, onDelete, onToggl
           ))}
         </div>
         <button type="button" className="mute-btn verb" data-testid="mute-toggle" onClick={onToggleMute} aria-label={muted ? 'Sound off' : 'Sound on'}>
-          <img src={spriteUrl('icon-speaker.webp')} alt="" />
+          <MuteIcon muted={muted} />
         </button>
       </div>
       {confirm != null && (

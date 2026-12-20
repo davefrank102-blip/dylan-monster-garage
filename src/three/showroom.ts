@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import type { CarCustomization, Upgrades } from '../types'
 import { EMPTY_UPGRADES } from '../game/defaults'
+import { assetUrl } from '../data/rooms'
 import { createSupercar3D, type Supercar3D } from './supercar'
 import { disposeScene } from './dispose'
 
@@ -11,50 +12,59 @@ export interface ShowroomHandle {
 }
 
 export function startShowroom(canvas: HTMLCanvasElement, car: CarCustomization, upgrades: Upgrades = EMPTY_UPGRADES): ShowroomHandle {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false })
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
   renderer.shadowMap.enabled = true
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.45
+  renderer.setClearColor(0x000000, 0)
 
   const scene = new THREE.Scene()
-  scene.background = new THREE.Color('#140c08')
-  scene.fog = new THREE.Fog('#140c08', 10, 28)
+  const loader = new THREE.TextureLoader()
+  loader.load(assetUrl('art/bg-paint-turbo-bay.webp'), (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace
+    scene.background = tex
+  })
 
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80)
-  camera.position.set(4.2, 1.7, -3.6)
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80)
+  camera.position.set(4.6, 1.85, 5.4)
 
-  scene.add(new THREE.AmbientLight('#ffd7a8', 0.75))
-  const key = new THREE.SpotLight('#fff1d0', 70, 30, 0.55, 0.35, 1)
-  key.position.set(4, 8, 3)
+  scene.add(new THREE.HemisphereLight('#fff1d0', '#6a4a28', 1.35))
+  scene.add(new THREE.AmbientLight('#ffe6b8', 0.55))
+  const key = new THREE.DirectionalLight('#fff4d6', 2.6)
+  key.position.set(5, 9, 4)
   key.castShadow = true
   scene.add(key)
-  const rim = new THREE.PointLight('#ff7a18', 18, 16)
-  rim.position.set(-4, 3, -2)
-  scene.add(rim)
-  const fill = new THREE.PointLight('#7ad7ff', 10, 14)
-  fill.position.set(2, 2, -4)
+  const fill = new THREE.DirectionalLight('#9ad8ff', 1.15)
+  fill.position.set(-6, 3, 2)
   scene.add(fill)
+  const rim = new THREE.DirectionalLight('#ffb15a', 1.4)
+  rim.position.set(-2, 4, -6)
+  scene.add(rim)
+  const spark = new THREE.PointLight('#ffe566', 18, 12)
+  spark.position.set(0, 3.2, 0)
+  scene.add(spark)
 
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(6.5, 48),
-    new THREE.MeshStandardMaterial({ color: '#2a1a12', metalness: 0.4, roughness: 0.45 }),
+    new THREE.MeshStandardMaterial({ color: '#c9a24a', metalness: 0.82, roughness: 0.22 }),
   )
   floor.rotation.x = -Math.PI / 2
   floor.receiveShadow = true
   scene.add(floor)
 
   const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(2.4, 0.08, 10, 48),
-    new THREE.MeshStandardMaterial({ color: '#e0b000', emissive: '#e0b000', emissiveIntensity: 0.45, metalness: 0.8, roughness: 0.25 }),
+    new THREE.TorusGeometry(2.55, 0.1, 12, 56),
+    new THREE.MeshStandardMaterial({ color: '#ffe08a', emissive: '#e0b000', emissiveIntensity: 0.85, metalness: 0.9, roughness: 0.18 }),
   )
   ring.rotation.x = Math.PI / 2
-  ring.position.y = 0.04
+  ring.position.y = 0.05
   scene.add(ring)
 
   const turntable = new THREE.Group()
   scene.add(turntable)
-  let supercar: Supercar3D = createSupercar3D(car, upgrades)
+  const supercar: Supercar3D = createSupercar3D(car, upgrades)
   turntable.add(supercar.group)
 
   const sparkles = new THREE.Points(
@@ -68,7 +78,7 @@ export function startShowroom(canvas: HTMLCanvasElement, car: CarCustomization, 
 
   let dragging = false
   let lastX = 0
-  let yaw = 0.6
+  let yaw = 0.85
   let auto = true
   let raf = 0
   let running = true
@@ -112,10 +122,10 @@ export function startShowroom(canvas: HTMLCanvasElement, car: CarCustomization, 
   const tick = () => {
     if (!running) return
     const t = clock.getElapsedTime()
-    if (auto) yaw += 0.008
+    if (auto) yaw += 0.007
     turntable.rotation.y = yaw
     supercar.update(currentCar, currentUpgrades, t, false, 8)
-    camera.lookAt(0, 0.42, 0)
+    camera.lookAt(0, 0.48, 0)
     if (sparkleLife > 0) {
       sparkleLife -= 0.03
       const mat = sparkles.material as THREE.PointsMaterial

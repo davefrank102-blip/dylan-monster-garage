@@ -51,7 +51,7 @@ function makeWheel(kind: CarCustomization['wheels']): THREE.Group {
   const wheel = new THREE.Group()
   const rubber = new THREE.Mesh(
     new THREE.CylinderGeometry(0.33, 0.33, 0.22, 20),
-    new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.72, metalness: 0.08 }),
+    new THREE.MeshStandardMaterial({ color: '#2a2a2a', roughness: 0.55, metalness: 0.18 }),
   )
   rubber.rotation.z = Math.PI / 2
   wheel.add(rubber)

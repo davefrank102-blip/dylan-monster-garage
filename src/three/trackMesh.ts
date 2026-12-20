@@ -8,15 +8,23 @@ function laneTexture(): THREE.CanvasTexture {
   canvas.height = 512
   const ctx = canvas.getContext('2d')
   if (ctx) {
-    ctx.fillStyle = '#3a2a22'
+    ctx.fillStyle = '#FF6B00'
     ctx.fillRect(0, 0, 256, 512)
-    ctx.fillStyle = '#4a382c'
+    ctx.fillStyle = '#FF8811'
     for (let y = 0; y < 512; y += 32) ctx.fillRect(0, y, 256, 16)
-    ctx.fillStyle = '#f4f1ea'
-    ctx.fillRect(120, 0, 16, 512)
-    ctx.fillStyle = '#ffd21f'
-    ctx.fillRect(18, 0, 10, 512)
-    ctx.fillRect(228, 0, 10, 512)
+    ctx.fillStyle = '#fff6d2'
+    for (let y = 8; y < 512; y += 36) {
+      ctx.beginPath()
+      ctx.moveTo(128, y)
+      ctx.lineTo(146, y + 16)
+      ctx.lineTo(128, y + 12)
+      ctx.lineTo(110, y + 16)
+      ctx.closePath()
+      ctx.fill()
+    }
+    ctx.fillStyle = '#ffe566'
+    ctx.fillRect(16, 0, 12, 512)
+    ctx.fillRect(228, 0, 12, 512)
   }
   const tex = new THREE.CanvasTexture(canvas)
   tex.wrapS = THREE.RepeatWrapping
@@ -60,7 +68,14 @@ export function createTrackMesh(layout: TrackLayout): THREE.Group {
   laneGeo.computeVertexNormals()
   const lane = new THREE.Mesh(
     laneGeo,
-    new THREE.MeshStandardMaterial({ map: laneTexture(), metalness: 0.15, roughness: 0.55 }),
+    new THREE.MeshStandardMaterial({
+      map: laneTexture(),
+      color: '#FF8811',
+      emissive: '#FF6B00',
+      emissiveIntensity: 0.28,
+      metalness: 0.22,
+      roughness: 0.38,
+    }),
   )
   lane.receiveShadow = true
   group.add(lane)
@@ -85,11 +100,11 @@ export function createTrackMesh(layout: TrackLayout): THREE.Group {
     return new THREE.Mesh(
       geo,
       new THREE.MeshStandardMaterial({
-        color: '#ff7a18',
-        emissive: '#ff7a18',
-        emissiveIntensity: 0.95,
-        metalness: 0.35,
-        roughness: 0.28,
+        color: '#ffb703',
+        emissive: '#ff9a1a',
+        emissiveIntensity: 1.15,
+        metalness: 0.55,
+        roughness: 0.18,
       }),
     )
   }
