@@ -1,5 +1,6 @@
 import type { RacerAppearance, TalkieState } from '../types'
 import { assetUrl } from '../data/rooms'
+import { CHOICE_SPRITES, spriteUrl } from '../data/sprites'
 import { RacerPortrait } from '../render/RacerArt'
 
 interface Props {
@@ -16,17 +17,6 @@ const PORTRAITS: Record<string, string> = {
   ziggy: 'art/portrait-ziggy.webp',
   viper: 'art/portrait-viper.webp',
   announcer: 'art/portrait-sparky.webp',
-}
-
-const CHOICE_GLYPH: Record<string, string> = {
-  turbo: '🌀',
-  helmet: '⛑️',
-  trophy: '🏆',
-  wrench: '🔧',
-  car: '🏎️',
-  star: '⭐',
-  dino: '🦕',
-  map: '🗺️',
 }
 
 export function TalkieDialog({ talkie, racer, talking, onChoice, onClose }: Props) {
@@ -52,7 +42,7 @@ export function TalkieDialog({ talkie, racer, talking, onChoice, onClose }: Prop
               aria-label={choice.spoken}
               onClick={() => onChoice(choice.id)}
             >
-              {CHOICE_GLYPH[choice.icon]}
+              <img src={spriteUrl(CHOICE_SPRITES[choice.icon] ?? 'icon-look.webp')} alt="" />
             </button>
           ))}
         </div>

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { CarCustomization } from '../types'
 import { BODY_COLORS, PATTERNS, RACE_NUMBERS, SPOILERS, WHEELS } from '../game/defaults'
-import { SuperCar } from '../render/CarArt'
+import { CarShowroom } from './CarShowroom'
+import { liveryKey } from '../three/livery'
 
 interface Props {
   car: CarCustomization
@@ -24,8 +25,8 @@ export function Customizer({ car, onSpeak, onChange, onClose }: Props) {
   return (
     <div className="customizer" data-testid="customizer">
       <div className="customizer-preview">
-        <SuperCar car={draft} width={340} />
-        <SuperCar car={draft} width={220} view="rear" />
+        <CarShowroom car={draft} burstKey={liveryKey(draft)} />
+        <p className="showroom-hint">Drag to spin your supercar</p>
       </div>
       <div className="customizer-panel">
         <h2>Supercar Customizer</h2>

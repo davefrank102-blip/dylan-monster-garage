@@ -12,6 +12,7 @@ import { nextHint } from './game/hints'
 import { deleteSlot, listSlots, loadSlot, saveSlot } from './save/storage'
 import { playSfx, setSfxMuted, unlockAudio } from './audio/sfx'
 import { repeatLast, setSpeechMuted, speak } from './audio/speech'
+import { ITEM_SPRITES, spriteUrl } from './data/sprites'
 import { TitleScreen } from './components/TitleScreen'
 import { RacerCreator } from './components/RacerCreator'
 import { AdventureScene } from './components/AdventureScene'
@@ -37,6 +38,7 @@ export default function App() {
   const [raceTrack, setRaceTrack] = useState<TrackId | null>(null)
   const [muted, setMuted] = useState(false)
   const [editingRacer, setEditingRacer] = useState(false)
+  const [pickup, setPickup] = useState<string | null>(null)
   const idleRef = useRef(0)
   const randomTaps = useRef(0)
   const audioReady = useRef(false)
@@ -109,6 +111,13 @@ export default function App() {
   }
 
   const handleResult = (result: ReturnType<typeof interact>) => {
+    if (save && result.save.inventory.length > save.inventory.length) {
+      const gained = result.save.inventory.find((item) => !save.inventory.includes(item))
+      if (gained) {
+        setPickup(spriteUrl(ITEM_SPRITES[gained]))
+        window.setTimeout(() => setPickup(null), 700)
+      }
+    }
     persist(result.save)
     if (result.sfx) playSfx(result.sfx)
     const first = result.speech[0]
@@ -234,7 +243,7 @@ export default function App() {
 
       {save && (screen === 'adventure' || screen === 'customizer' || screen === 'puzzle') && (
         <div className="play-shell">
-          <AdventureScene save={save} verb={verb} highlight={highlight} onHotspot={onHotspot} />
+          <AdventureScene save={save} verb={verb} highlight={highlight} pickup={pickup} onHotspot={onHotspot} />
           <div className="hud-toggles">
             <button
               type="button"
@@ -323,8 +332,11 @@ export default function App() {
         <RaceView
           save={save}
           track={raceTrack}
+          muted={muted}
           onCallout={(text) => void say('announcer', text)}
           onSfx={playSfx}
+          onRepeat={() => void repeatLast()}
+          onMute={() => applyMute(!muted)}
           onFinish={() => {
             handleResult(completeRace(save, raceTrack))
             setRaceTrack(null)

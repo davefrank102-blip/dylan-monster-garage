@@ -27,3 +27,5 @@ The production build uses `base: '/dylan-monster-garage/'` for GitHub Pages. Pus
 ## Art
 
 Hand-painted SVGA room backgrounds and talkie portraits live in `public/art/`.
+Hand-painted verb icons, inventory props, and full-body character sprites live in `public/art/sprites/`.
+The supercar customizer and championship races use a Three.js WebGL engine.
