@@ -35,7 +35,16 @@ describe('multi-slot save system', () => {
     const loaded = loadSlot(1, store)
     expect(loaded?.racer.name).toBe('Maya')
     expect(loaded?.chapter).toBe(1)
+    expect(loaded?.room).toBe('garage')
     expect(listSlots(store)[1].empty).toBe(false)
+  })
+
+  it('keeps older four-room saves loadable', () => {
+    const save = createNewSave(0, DYLAN_PRESET)
+    save.chapter = 3
+    save.room = 'arena'
+    saveSlot(save, store)
+    expect(loadSlot(0, store)?.room).toBe('arena')
   })
 
   it('keeps slots independent and can delete one', () => {

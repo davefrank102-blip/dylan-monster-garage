@@ -71,7 +71,7 @@ export function TitleScreen({ slots, muted, onContinue, onNew, onDelete, onToggl
             </div>
           ))}
         </div>
-        <button type="button" className="mute-btn verb" data-testid="mute-toggle" onClick={onToggleMute} aria-label={muted ? 'Sound off' : 'Sound on'}>
+        <button type="button" className="mute-btn" data-testid="mute-toggle" onClick={onToggleMute} aria-label={muted ? 'Sound off' : 'Sound on'}>
           <MuteIcon muted={muted} />
         </button>
       </div>
