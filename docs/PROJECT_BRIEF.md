@@ -4,7 +4,7 @@
 - **Live Game (GitHub Pages):** https://davefrank102-blip.github.io/dylan-monster-garage/
 - **Created:** December 20, 2026
 - **Last Updated:** December 22, 2026
-- **Stack:** Vite, React, TypeScript, Three.js (WebGL 3D customizer & racing), Web Speech API (voiceovers), Web Audio API (SFX), Vitest, GitHub Actions → GitHub Pages
+- **Stack:** Vite, React, TypeScript, Three.js (WebGL 3D customizer & racing), recorded voiceovers (made with the open Kokoro model, see `tools/voice`), Web Audio API (SFX), Vitest, GitHub Actions → GitHub Pages
 
 ---
 
@@ -43,47 +43,50 @@
 ### Eight-Room & UI Refinement Release (Dec 22, 2026 — 11:22 AM ET)
 - Approved merging PR #3 and deploying the updated 8-room adventure, cleaner UI, and overlap fixes to GitHub Pages.
 
+### Full Redesign: "The Missing Cup" (Dec 22, 2026)
+- "It's too basic. The background art is good, but the gameplay is bad and the animated characters need a massive update."
+- "Feel free to redesign it all, including the story structure. It should be as well paced as a 90s adventure game."
+- Sections 2 and 3 below describe the redesign. The earlier design is in the git history.
+
 ---
 
 ## 2. Game Design & Story Structure
 
+### Design rules
+- **One tap does the obvious thing.** No verb icons to pick first.
+- **Everything is spoken**, in lines a five-year-old can follow. Pictures carry every choice.
+- **Nobody gets stuck.** Sparky's face button says the next step and lights the way; after a quiet spell he offers.
+- **Nobody loses.** Mini-games cannot be failed. Easy races can always be won. A pause-menu switch turns on challenge races.
+- **The mystery plays fair.** Three clues (a three-toed footprint, a bite mark, gold glitter) point to the answer before the reveal.
+
 ### Cast
-- **Custom Player Racer (default preset: Dylan Frank)** — customizable name, skin tone, hair, jacket, and racing helmet/appearance.
-- **Chief "Sparky" Sparks** — warm Chief Mechanic mentor with a bushy white mustache and cap; gives spoken hints if the player gets stuck.
-- **Bolt** — goofy, clanking Pit-Bot helper.
-- **Ziggy** — friendly rival racer.
-- **Viper Vance** — flashy reigning champion in a gold car.
+- **The player's racer** (Dylan Frank by default): painted, animated, fully customizable.
+- **Chief Sparky**: warm mentor, and the hint button.
+- **Bolt**: joke-telling robot. **Ziggy**: friendly speedster. **Big Tiny**: the grumpy monster truck.
+- **Viper Vance**: flashy champion and red herring. His secret is a teddy bear called Mister Snuggles.
+- **Rex**: the sleepy robo-dino who sleepwalks, collects shiny things, and never won anything of his own.
 
-### Chapters & 8 Connected Rooms (2 per Chapter)
-Every chapter connects two distinct painted rooms via glowing doorway arrows and spoken room-entry announcements:
-1. **Chapter 1 — Rookie Day:** `Garage Floor` ↔ `Parts & Tool Locker`
-   - Meet Sparky and Bolt, find the wrench and wind-up key, wake the sleepy robo-dino gate, and run the **Rookie Loop** race.
-2. **Chapter 2 — Paint & Turbo Bay:** `Paint & Turbo Bay` ↔ `Turbo Dyno & Wind Tunnel`
-   - Customize the sleek 3D supercar in the Paint Bay, collect and test the turbo part in the Dyno Tunnel, and race Ziggy on the **Turbo Tunnel** track.
-3. **Chapter 3 — Dino & Shark Stunt Arena:** `Shark Bay Paddock` ↔ `Stunt Arena Overlook`
-   - Explore the open Shark Bay deck with Sparky and Viper, grab the Golden Gear and Shortcut Map, head up to the sprite-free Stunt Arena Overlook, and race the **Monster Stunt Arena**.
-4. **Chapter 4 — Monster Garage Championship:** `Hall of Champions` ↔ `Championship Podium`
-   - Explore the Hall of Champions trophy gallery, step through the center archway to the Championship Podium, race Viper Vance in the **Championship Finale**, and celebrate on the fireworks podium.
+### The four acts
+1. **The Missing Cup.** The Cup vanishes on race day. Find Bolt's wrench, fit a wheel, design the car, wind up Rex, then race the **Rookie Loop**.
+2. **The Turbo Trail.** Mix paint for Big Tiny, free the wind tunnel, charge the turbo, then race Ziggy through the **Turbo Tunnel**.
+3. **The Midnight Dino.** At night, clear Viper's name, trade with the shark, fix the big machine, and discover Rex sleepwalking with the last piece. **Chase and wake him.**
+4. **Race Day.** Mend the Cup, cheer Viper up, drill the pit crew, and win **The Championship**. Rex gets a medal of his own.
 
-### Core Mechanics
-- **Zero-Reading Adventure UI:** Icon-only verb bar (Look, Talk, Grab, Use/Fix, Repeat, Mute, Save) + visual inventory slots + gentle Sparky hints after idle time.
-- **Full Voiceover ("Talkie") System:** Web Speech API voices every room intro, hotspot, dialogue line, and race announcer callout, paired with Web Audio SFX and a Repeat button.
-- **3D Supercar Customizer:** Three.js rotating turntable showroom with live paint color, pattern/flames, racing number, spoiler, and wheel options.
-- **3D Hot Wheels Racing (Three.js):** Bright neon-orange extruded 3D tracks, 360° loops, boost pads, stunt jump ramps, rival 3D supercars, animated hazards, auto-accelerate by default, desktop keyboard + mobile touch controls, and a "Never-Fail Fun" / Challenge toggle.
-- **Save System:** 4-slot `localStorage` save/load with auto-save and backward compatibility for older room IDs.
+After the ending, every room and race stays open.
+
+### Mini-games
+Toolbox dig, wheel fitting, winding Rex, color mixing, turbo charging, shark timing, gear fitting, Cup jigsaw, pit-crew memory.
 
 ---
 
 ## 3. Art & Asset Inventory (`public/art/`)
 
-- **9 Painted 1990s Sierra SVGA Backgrounds (1280×720 WebP):**
-  - `bg-title.webp`
-  - `bg-garage-floor.webp`, `bg-parts-locker.webp`
-  - `bg-paint-turbo-bay.webp`, `bg-dyno-test-tunnel.webp`
-  - `bg-shark-bay-dock.webp`, `bg-stunt-arena.webp`
-  - `bg-champions-hall.webp`, `bg-championship-podium.webp`
-- **5 Painted Character Portraits (`public/art/portrait-*.webp`):** Dylan, Sparky, Bolt, Ziggy, Viper.
-- **21 Transparent-Cutout Painted Sprites (`public/art/sprites/`):** 7 medallion verb/UI icons, 9 interactive props/items, and 5 full-body character sprites (Sparky, Bolt, Ziggy, Viper, Robo-Dino).
+- **Painted backgrounds**: the original nine, plus `bg-garage-open.webp` (the garage with Rex up and about). The game animates them live: the turbine spins, flags sway, machines breathe, night falls.
+- **Rigs (`rigs/`)**: each character cut into moving parts, with recolor masks for the player's racer. Built by `tools/art`.
+- **Items (`items/`, `sprites/`)**: inventory, props and mini-game pieces.
+- **Portraits**: used in dialogue and on trackside posters.
+- **Voices**: every line is a recording in `public/voice`, with its own voice for each character. The mouths follow the sound. After changing dialogue, run the two scripts in `tools/voice` (a test fails if a line has no recording). The browser's built-in speech is only a fallback.
+- **Music and effects**: synthesized in code, so there are no music files.
 
 ---
 
