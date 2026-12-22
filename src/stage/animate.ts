@@ -2,7 +2,7 @@ import type { PuppetPose } from './gl'
 import { hairAlpha, type RigId } from './rigs'
 
 export type Act = 'idle' | 'walk' | 'cheer' | 'wave' | 'grab' | 'think' | 'sad' | 'sleep' | 'surprise' | 'giggle' | 'dance' | 'point' | 'yawn'
-export interface Mood { act: Act; /** seconds since act began */ at: number; talking: boolean; turn: number; seed: number; /** hero hides a hand etc. */ broken?: boolean; asleep?: boolean; hair?: string; stride: number }
+export interface Mood { act: Act; /** seconds since act began */ at: number; talking: boolean; /** how loud the recording is right now, 0 to 1; missing when there is none */ level?: number | null; turn: number; seed: number; /** hero hides a hand etc. */ broken?: boolean; asleep?: boolean; hair?: string; stride: number }
 
 const { sin, cos, max, min, abs, PI } = Math
 const ease = (t: number) => { const x = max(0, min(1, t)); return x * x * (3 - 2 * x) }
@@ -14,11 +14,11 @@ export function poseFor(id: RigId, m: Mood, t: number): PuppetPose {
   const add = (k: string, v: PuppetPose['bones'][string]) => { const o = B[k] ?? {}; B[k] = { r: (o.r ?? 0) + (v.r ?? 0), x: (o.x ?? 0) + (v.x ?? 0), y: (o.y ?? 0) + (v.y ?? 0), sx: (o.sx ?? 1) * (v.sx ?? 1), sy: (o.sy ?? 1) * (v.sy ?? 1) } }
   const br = sin(t * 1.9 + s * 3)
   const bt = (t + s * 1.7) % 3.7; let blink = bt < 0.16 ? sin((bt / 0.16) * PI) : 0; if ((t + s * 5) % 11 < 0.3 && (t + s * 5) % 11 > 0.17) blink = max(blink, 0.9)
-  const syl = m.talking ? 0.5 + 0.5 * sin(t * 17 + sin(t * 5.3 + s) * 2.2) : 0
-  let mouth = m.talking ? syl * 1.5 - 0.75 : -0.12, turn = m.turn
+  const L = m.talking ? m.level : null, syl = m.talking ? L ?? 0.5 + 0.5 * sin(t * 17 + sin(t * 5.3 + s) * 2.2) : 0
+  let mouth = L != null ? L * 1.2 - 0.38 + sin(t * 9 + s) * 0.12 * L : m.talking ? syl * 1.5 - 0.75 : -0.12, turn = m.turn
   // breathing and weight shift
   add('chest', { sy: 1 + br * 0.008, sx: 1 - br * 0.004 }); add('head', { r: sin(t * 0.8 + s) * 0.025, y: br * 1.4 }); add('hips', { x: sin(t * 0.55 + s) * 2.2 })
-  if (m.talking) { add('head', { r: sin(t * 3.1 + s) * 0.045, y: -abs(sin(t * 6.2)) * 3 }); add('chest', { r: sin(t * 2.2 + s) * 0.012 }); turn += sin(t * 1.7) * 0.15 }
+  if (m.talking) { add('head', { r: sin(t * 3.1 + s) * 0.045, y: L != null ? -L * 5 : -abs(sin(t * 6.2)) * 3 }); add('chest', { r: sin(t * 2.2 + s) * 0.012 }); turn += sin(t * 1.7) * 0.15 }
 
   const isKid = id === 'hero' || id === 'ziggy'
   let up = id === 'ziggy' ? 1 : 0 // Ziggy's painted thumbs-up is his resting pose

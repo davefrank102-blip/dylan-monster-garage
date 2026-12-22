@@ -4,7 +4,7 @@ import { startRaceView, type RaceHandle } from '../race/view'
 import { RACES, type Event, type RaceState } from '../race/sim'
 import { assetUrl } from '../data/assets'
 import { engine, playMusic, playSfx, startEngine, stopEngine } from '../audio/audio'
-import { speak } from '../audio/speech'
+import { preload, speak } from '../audio/speech'
 import { HeroFace } from '../stage/HeroView'
 import { Icon } from './Icon'
 
@@ -16,15 +16,15 @@ export function Race({ save, track, onDone, onQuit }: { save: GameSave; track: T
   const ref = useRef<HTMLCanvasElement>(null), h = useRef<RaceHandle>(null), R = RACES[track], quiet = useRef(0), [again, setAgain] = useState(0), [err, setErr] = useState(false)
   const [ui, setUi] = useState({ place: R.rivals.length + 1, lap: 1, stars: 0, energy: 0.4, air: false, count: 3, started: false, done: false, won: false, me: 0, them: [] as number[], turbo: false, hits: 0 }), [pop, setPop] = useState<{ t: string; k: number } | null>(null), [held, setHeld] = useState(0), [paused, setPaused] = useState(false)
   useEffect(() => {
-    const call = (t: string, gap = 0) => { const n = performance.now(); if (n < quiet.current) return; quiet.current = n + gap; void speak('announcer', t) }, first = save.racer.name.split(' ')[0]; let k = 0, tick = 0
+    const call = (t: string, gap = 0) => { const n = performance.now(); if (n < quiet.current) return; quiet.current = n + gap; void speak('announcer', t) }; let k = 0, tick = 0
     const flash = (t: string) => setPop({ t, k: ++k })
     const on = (e: Event, d: number | undefined, s: RaceState) => {
       if (e === 'count') { playSfx('count'); quiet.current = 0; call(String(d)) } if (e === 'go') { playSfx('go'); quiet.current = 0; call('Go!', 1500); flash('GO!') } if (e === 'star') playSfx('star'); if (e === 'boost') { playSfx('turbo'); flash('ZOOM!') } if (e === 'turbo') { playSfx('turbo'); flash('TURBO!'); call(pick(['Turbo!', 'Whoosh!', 'So fast!']), 3000) } if (e === 'empty') playSfx('wrong')
       if (e === 'jump') playSfx('boing'); if (e === 'trick') { playSfx('sparkle'); flash('WOW!'); call(pick(['Awesome trick!', 'What a flip!', 'Wow!']), 3500) } if (e === 'land') playSfx('bump'); if (e === 'spin') { playSfx('crash'); call(pick(['Whoopsie!', 'Spin around!', 'Whoa! Keep going!']), 3000) } if (e === 'cone') playSfx('clank'); if (e === 'rail' || e === 'bump') playSfx('bump')
-      if (e === 'pass') { playSfx('zoom'); if (d === 1) { flash('1st!'); call(`${first} is in first place!`, 3500) } else call(pick(['Nice pass!', 'Zoom! You passed one!']), 3500) } if (e === 'lastlap') { flash('LAST LAP!'); quiet.current = 0; call('Last lap!', 2500) } if (e === 'caught') { playSfx('horn'); playSfx('roar'); flash(d === 1 ? 'HONK! 2 more!' : 'HONK! 1 more!'); quiet.current = 0; call(d === 1 ? 'Honk honk! He\'s still asleep! Catch him again!' : 'Almost! One more time!', 3000) }
-      if (e === 'woke') { playSfx('horn'); playSfx('fanfare'); playSfx('cheer'); quiet.current = 0; call('Honk! Rex is awake! You did it!', 6000) } if (e === 'finish') { playSfx('fanfare'); playSfx('cheer'); if (d === 1) { playSfx('firework'); window.setTimeout(() => playSfx('firework'), 700) } quiet.current = 0; call(d === 1 ? `${first} wins the race!` : `Great race, ${first}!`, 6000) } if (s.finished && h.current) h.current.input.go = false
+      if (e === 'pass') { playSfx('zoom'); if (d === 1) { flash('1st!'); call('{n} is in first place!', 3500) } else call(pick(['Nice pass!', 'Zoom! You passed one!']), 3500) } if (e === 'lastlap') { flash('LAST LAP!'); quiet.current = 0; call('Last lap!', 2500) } if (e === 'caught') { playSfx('horn'); playSfx('roar'); flash(d === 1 ? 'HONK! 2 more!' : 'HONK! 1 more!'); quiet.current = 0; call(d === 1 ? 'Honk honk! He\'s still asleep! Catch him again!' : 'Almost! One more time!', 3000) }
+      if (e === 'woke') { playSfx('horn'); playSfx('fanfare'); playSfx('cheer'); quiet.current = 0; call('Honk! Rex is awake! You did it!', 6000) } if (e === 'finish') { playSfx('fanfare'); playSfx('cheer'); if (d === 1) { playSfx('firework'); window.setTimeout(() => playSfx('firework'), 700) } quiet.current = 0; call(d === 1 ? '{n} wins the race!' : 'Great race, {n}!', 6000) } if (s.finished && h.current) h.current.input.go = false
     }
-    playMusic(TUNE[track]); startEngine(); let v: RaceHandle | null = null
+    playMusic(TUNE[track]); startEngine(); preload(['3', '2', '1', 'Go!', 'Turbo!', 'Whoosh!', 'So fast!', 'Awesome trick!', 'What a flip!', 'Wow!', 'Whoopsie!', 'Nice pass!', '{n} is in first place!', 'Last lap!', '{n} wins the race!'].map((t) => ['announcer', t])); let v: RaceHandle | null = null
     try {
       v = startRaceView(ref.current!, { track, easy: save.neverFail, upgrades: save.upgrades, car: save.car, racer: save.racer }, (s) => { engine(Math.min(1.6, s.me.v / 43), s.turbo > 0 || s.pad > 0, s.me.y > 0.4); if (++tick % 6) return; const L = v ? v.path.length * s.laps : 1; setUi({ place: s.place, lap: s.lap, stars: s.stars, energy: s.energy, air: s.me.y > 0.4 && !s.trickDone, count: Math.max(1, Math.ceil(s.count - 0.6)), started: s.started, done: s.finished, won: s.won, me: s.rex ? Math.max(0, 1 - (s.rex.s - s.me.s) / 110) : s.me.s / L, them: s.rivals.map((r) => r.s / L), turbo: s.turbo > 0, hits: s.rex?.hits ?? 0 }) }, on); h.current = v
       if (track === 'stunt') { quiet.current = 0; call('Catch Rex and honk three times to wake him up!', 2600) } ;(window as unknown as { __race?: RaceHandle }).__race = v

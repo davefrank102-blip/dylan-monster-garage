@@ -39,7 +39,7 @@ const Img = ({ f, ...q }: { f: string; className?: string; style?: CSSProperties
 // ------------------------------------------------------------ dig through the toolbox
 function Rummage({ done, say }: P) {
   const junk = useMemo(() => { const f = ['items/duck.webp', 'items/boot.webp', 'items/sock.webp', 'items/banana.webp', 'items/spring.webp', 'sprites/item-paint-cans.webp', 'items/sponge.webp', 'sprites/item-horn.webp']; return Array.from({ length: 13 }, (_, i) => ({ f: f[i % f.length], x: 50 + (i < 5 ? (i - 2) * 9 : ((i * 37) % 60) - 30), y: 58 + ((i * 23) % 24) - 12, r: ((i * 71) % 90) - 45 })) }, []), [out, setOut] = useState<number[]>([]), [got, setGot] = useState(false)
-  const joke = ['A rubber duck! Quack!', 'A stinky old boot!', 'Ew! A sock!', 'A banana peel!', 'Boing! A spring!']
+  const joke = ['A rubber duck! Quack!', 'A stinky old boot!', 'Yuck! A smelly sock!', 'A banana peel!', 'Boing! A spring!']
   return <div className="mg-stage chest"><div className="chest-in" />
     <button type="button" className={`junk prize ${got ? 'got' : ''}`} style={{ left: '50%', top: '60%' }} aria-label="wrench" data-testid="prize" onClick={() => { if (out.length < 4) return; setGot(true); playSfx('sparkle'); done() }}><Img f="sprites/item-wrench.webp" /></button>
     {junk.map((j, i) => <button type="button" key={i} aria-label="junk" className={`junk ${out.includes(i) ? 'out' : ''}`} style={{ left: `${j.x}%`, top: `${j.y}%`, '--r': `${j.r}deg`, '--x': `${(i % 2 ? 1 : -1) * (55 + i * 4)}vw`, zIndex: 30 - i } as CSSProperties} onClick={() => { if (out.includes(i)) return; setOut([...out, i]); playSfx(['squeak', 'crash', 'boing', 'zoom', 'boing', 'clank'][i % 6]); if (i < 5) say(joke[i], 'hero') }}><Img f={j.f} /></button>)}

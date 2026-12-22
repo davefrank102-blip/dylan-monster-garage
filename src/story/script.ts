@@ -15,6 +15,9 @@ let gag = 0
 /** Cycles so tapping something again always gives a new joke. */
 const cycle = <T,>(a: T[]): T => a[gag++ % a.length]
 
+/** Title cards between acts. The narrator reads them out. */
+export const CARD: [string, string][] = [['', ''], ['Act One', 'The Missing Cup'], ['Act Two', 'The Turbo Trail'], ['Act Three', 'The Midnight Dino'], ['Act Four', 'Race Day']]
+
 // ---------------------------------------------------------------- openings, one per act
 export function opening(s: GameSave): Step[] {
   const f = s.flags

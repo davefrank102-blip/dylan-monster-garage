@@ -35,6 +35,7 @@ Pushes to `main` deploy to GitHub Pages. Pull requests run the tests and a build
 | `src/minigames` | The nine mini-games |
 | `src/race` | Track paths and race rules (plain code, fully tested), plus the 3D world and view |
 | `src/three` | The race car, its paint jobs and the car shop |
-| `src/audio` | Synthesized music and effects, and the spoken voices |
+| `src/audio` | Synthesized music and effects, and the player for the recorded voices |
+| `public/voice`, `tools/voice` | A recording of every line in the game, and the tools that make them ([how to change one](tools/voice/README.md)) |
 | `src/save` | Four save slots, including saves from the first version |
 | `tools/art` | Python scripts that cut the paintings into moving parts (needs OpenCV and Playwright) |

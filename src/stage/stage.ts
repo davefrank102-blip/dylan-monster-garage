@@ -1,3 +1,4 @@
+import { voiceLevel } from '../audio/audio'
 import { Painter, type Fx, type Tex } from './gl'
 import { poseFor, type Act, type Mood } from './animate'
 import { RIGS, type RigId } from './rigs'
@@ -140,7 +141,7 @@ export class Stage {
       const tex = this.tex.get(a.id === 'hero' ? 'hero' : `art/rigs/${a.id}.webp`); if (!tex) return
       const g = RIGS[a.id], s = (TALL[a.id] * this.depth(a.y)) / g.tall, r = TALL[a.id] * this.depth(a.y)
       this.p.soft(a.x + 6, a.y - 3, r * (a.id === 'rex' ? 0.42 : a.id === 'bolt' ? 0.34 : 0.24), r * 0.055, [0, 0, 0, 0.62 * a.alpha * f]); this.p.soft(a.x, a.y - 2, r * 0.13, r * 0.03, [0, 0, 0, 0.5 * a.alpha * f])
-      this.p.puppet(g, tex, poseFor(a.id, a, this.t), { x: a.x, y: a.y, scale: s, flip: a.flip, alpha: a.alpha, light, glow: a.glow })
+      this.p.puppet(g, tex, poseFor(a.id, a.talking ? { ...a, level: voiceLevel() } : a, this.t), { x: a.x, y: a.y, scale: s, flip: a.flip, alpha: a.alpha, light, glow: a.glow })
     } })
     list.sort((a, b) => a.y - b.y).forEach((d) => d.go())
     if (Math.random() < 0.5) this.ambient()

@@ -4,7 +4,7 @@
 - **Live Game (GitHub Pages):** https://davefrank102-blip.github.io/dylan-monster-garage/
 - **Created:** December 20, 2026
 - **Last Updated:** December 22, 2026
-- **Stack:** Vite, React, TypeScript, Three.js (WebGL 3D customizer & racing), Web Speech API (voiceovers), Web Audio API (SFX), Vitest, GitHub Actions → GitHub Pages
+- **Stack:** Vite, React, TypeScript, Three.js (WebGL 3D customizer & racing), recorded voiceovers (made with the open Kokoro model, see `tools/voice`), Web Audio API (SFX), Vitest, GitHub Actions → GitHub Pages
 
 ---
 
@@ -85,7 +85,8 @@ Toolbox dig, wheel fitting, winding Rex, color mixing, turbo charging, shark tim
 - **Rigs (`rigs/`)**: each character cut into moving parts, with recolor masks for the player's racer. Built by `tools/art`.
 - **Items (`items/`, `sprites/`)**: inventory, props and mini-game pieces.
 - **Portraits**: used in dialogue and on trackside posters.
-- **Music and effects**: synthesized in code, so there are no audio files.
+- **Voices**: every line is a recording in `public/voice`, with its own voice for each character. The mouths follow the sound. After changing dialogue, run the two scripts in `tools/voice` (a test fails if a line has no recording). The browser's built-in speech is only a fallback.
+- **Music and effects**: synthesized in code, so there are no music files.
 
 ---
 

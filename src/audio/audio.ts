@@ -1,19 +1,41 @@
 /** One audio graph for the whole game: music and effects share a master so mute and voice-ducking stay simple. */
-let ctx: AudioContext | null = null, master: GainNode, musicBus: GainNode, sfxBus: GainNode, muted = false
+let ctx: AudioContext | null = null, master: GainNode, musicBus: GainNode, sfxBus: GainNode, voiceBus: GainNode, muted = false
 export function audio(): AudioContext | null { return ctx }
 export function unlockAudio(): void {
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
   if (!AC) return
   if (!ctx) {
     try { ctx = new AC() } catch { return }
-    const lim = ctx.createDynamicsCompressor(); master = ctx.createGain(); musicBus = ctx.createGain(); sfxBus = ctx.createGain()
-    master.gain.value = muted ? 0 : 1; musicBus.gain.value = 0.55; sfxBus.gain.value = 0.9; musicBus.connect(master); sfxBus.connect(master); master.connect(lim); lim.connect(ctx.destination)
+    // iPhones and iPads: keep talking even when the ring switch is on silent
+    try { const s = (navigator as unknown as { audioSession?: { type: string } }).audioSession; if (s) s.type = 'playback' } catch { /* older phones */ }
+    const lim = ctx.createDynamicsCompressor(); master = ctx.createGain(); musicBus = ctx.createGain(); sfxBus = ctx.createGain(); voiceBus = ctx.createGain()
+    master.gain.value = muted ? 0 : 1; musicBus.gain.value = 0.55; sfxBus.gain.value = 0.9; voiceBus.gain.value = 1.5; voiceBus.connect(master); musicBus.connect(master); sfxBus.connect(master); master.connect(lim); lim.connect(ctx.destination)
   }
   if (ctx.state === 'suspended') void ctx.resume()
 }
 export function setMuted(v: boolean): void { muted = v; if (ctx) master.gain.setTargetAtTime(v ? 0 : 1, ctx.currentTime, 0.03) }
 /** Drop the band under a spoken line. */
 export function duck(on: boolean): void { if (ctx) musicBus.gain.setTargetAtTime(on ? 0.18 : 0.55, ctx.currentTime, on ? 0.08 : 0.35) }
+
+/** How loud a clip is, 50 times a second, from 0 to 1: this is what moves the mouths. */
+const shapes = new WeakMap<AudioBuffer, Float32Array>()
+function shapeOf(b: AudioBuffer): Float32Array {
+  let e = shapes.get(b); if (e) return e
+  const x = b.getChannelData(0), n = Math.floor(b.sampleRate / 50); e = new Float32Array(Math.ceil(x.length / n)); let top = 0
+  for (let i = 0; i < e.length; i++) { let q = 0, k = 0; for (let j = Math.max(0, i * n - n / 2) | 0; j < Math.min(x.length, (i + 1) * n + n / 2); j += 2) { q += x[j] * x[j]; k++ } e[i] = Math.sqrt(q / Math.max(1, k)); top = Math.max(top, e[i]) }
+  for (let i = 0; i < e.length; i++) e[i] = Math.min(1, (e[i] / Math.max(1e-4, top)) * 1.3) ** 0.8
+  shapes.set(b, e); return e
+}
+let talk: { e: Float32Array; at: number } | null = null
+/** How wide the speaker's mouth should be right now, or null when no recording is playing. */
+export function voiceLevel(): number | null { if (!talk || !ctx) return null; const i = (ctx.currentTime - talk.at - (ctx.outputLatency || 0)) * 50, k = Math.floor(i), e = talk.e; return k < 0 ? 0 : (e[k] ?? 0) * (1 - i + k) + (e[k + 1] ?? 0) * (i - k) }
+/** Plays a recorded line. Returns a way to cut it short without a click. */
+export function playVoice(b: AudioBuffer, ended: () => void): () => void {
+  if (!ctx) { ended(); return () => {} }
+  const c = ctx, s = c.createBufferSource(), g = c.createGain(), me = { e: shapeOf(b), at: c.currentTime }; if (c.state === 'suspended') void c.resume(); s.buffer = b; s.connect(g); g.connect(voiceBus); talk = me
+  s.onended = () => { if (talk === me) talk = null; ended() }; s.start()
+  return () => { s.onended = null; if (talk === me) talk = null; g.gain.setTargetAtTime(0, c.currentTime, 0.015); try { s.stop(c.currentTime + 0.09) } catch { /* already over */ } }
+}
 
 interface Tone { f: number; d: number; type?: OscillatorType; g?: number; to?: number; at?: number; fm?: [number, number]; cut?: number; attack?: number }
 function tone(o: Tone, bus: AudioNode = sfxBus, when = 0): void {
@@ -47,6 +69,7 @@ const FX: Record<string, () => void> = {
   snore: () => { noise(0.9, 0.2, 170, { to: 420, attack: 0.5, q: 2.4 }); noise(0.8, 0.1, 900, { to: 380, at: 0.95, attack: 0.1, q: 1.6 }) },
   yawn: () => tone({ f: 190, to: 105, d: 1.8, type: 'sawtooth', g: 0.12, cut: 700, attack: 0.5 }),
   roar: () => { tone({ f: 175, to: 82, d: 0.75, type: 'sawtooth', g: 0.18, cut: 950, fm: [0.5, 0.9], attack: 0.05 }); noise(0.65, 0.11, 620, { to: 220 }) },
+  growl: () => noise(0.6, 0.07, 520, { to: 200, attack: 0.08 }),
   stomp: () => { tone({ f: 92, to: 34, d: 0.5, g: 0.55 }); noise(0.3, 0.16, 160) },
   power: () => { tone({ f: 70, to: 560, d: 1.1, type: 'sawtooth', g: 0.09, cut: 1300, attack: 0.2 }); [523, 784, 1047].forEach((f, i) => tone({ f, d: 0.5, type: 'triangle', g: 0.08, at: 0.9 + i * 0.07 })) },
   turbo: () => { noise(0.75, 0.24, 480, { to: 3200, attack: 0.07 }); tone({ f: 130, to: 620, d: 0.6, type: 'sawtooth', g: 0.08, cut: 1700 }) },

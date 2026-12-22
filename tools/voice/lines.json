@@ -1,0 +1,3201 @@
+[
+{
+"who": "announcer",
+"key": "1",
+"words": "1",
+"mood": "cheer",
+"say": "wˈʌn"
+},
+{
+"who": "announcer",
+"key": "2",
+"words": "2",
+"mood": "cheer",
+"say": "tˈu"
+},
+{
+"who": "announcer",
+"key": "3",
+"words": "3",
+"mood": "cheer",
+"say": "θɹˈi"
+},
+{
+"who": "announcer",
+"key": "Almost! One more time!",
+"words": "Almost! One more time!",
+"mood": "cheer",
+"say": "ˈɔlmOst! wˈʌn mˈɔɹ tˈIm!"
+},
+{
+"who": "announcer",
+"key": "Awesome trick!",
+"words": "Awesome trick!",
+"mood": "cheer",
+"say": "ˈɔsəm tɹˈɪk!"
+},
+{
+"who": "announcer",
+"key": "Catch Rex and honk three times to wake him up!",
+"words": "Catch Rex and honk three times to wake him up!",
+"mood": "cheer",
+"say": "kˈɛʧ ɹˈɛks ænd hˈɔŋk θɹˈi tˈImz tə wˈAk hˌɪm ˌʌp!"
+},
+{
+"who": "announcer",
+"key": "Go!",
+"words": "Go!",
+"mood": "cheer",
+"say": "ɡˌO!"
+},
+{
+"who": "announcer",
+"key": "Great race, {n}!",
+"words": "Great race!",
+"mood": "cheer",
+"say": "ɡɹˈAt ɹˈAs!"
+},
+{
+"who": "announcer",
+"key": "Great race, Dylan!",
+"words": "Great race, Dylan!",
+"mood": "cheer",
+"say": "ɡɹˈAt ɹˈAs, dˈɪlən!"
+},
+{
+"who": "announcer",
+"key": "Honk honk! He's still asleep! Catch him again!",
+"words": "Honk honk! He's still asleep! Catch him again!",
+"mood": "cheer",
+"say": "hˈɔŋk hˈɔŋk! hˌiz stˈɪl əslˈip! kˈɛʧ hˌɪm əɡˈɛn!"
+},
+{
+"who": "announcer",
+"key": "Honk! Rex is awake! You did it!",
+"words": "Honk! Rex is awake! You did it!",
+"mood": "cheer",
+"say": "hˈɔŋk! ɹˈɛks ɪz əwˈAk! jˌu dˈɪd ɪt!"
+},
+{
+"who": "announcer",
+"key": "Ladies and gentlemen, robots and dinosaurs! It's the Monster Garage Championship!",
+"words": "Ladies and gentlemen, robots and dinosaurs! It's the Monster Garage Championship!",
+"mood": "",
+"say": "lˈAdiz ænd ʤˈɛntəlmɛn, ɹˈObˌɑts ænd dˈInəsˌɔɹz! ˌɪts ðə mˈɑnstəɹ ɡəɹˈɑʒ ʧˈæmpiənʃˌɪp!"
+},
+{
+"who": "announcer",
+"key": "Last lap!",
+"words": "Last lap!",
+"mood": "cheer",
+"say": "lˈæst lˈæp!"
+},
+{
+"who": "announcer",
+"key": "Nice pass!",
+"words": "Nice pass!",
+"mood": "cheer",
+"say": "nˈIs pˈæs!"
+},
+{
+"who": "announcer",
+"key": "So fast!",
+"words": "So fast!",
+"mood": "cheer",
+"say": "sˌO fˈæst!"
+},
+{
+"who": "announcer",
+"key": "Spin around!",
+"words": "Spin around!",
+"mood": "cheer",
+"say": "spˈɪn əɹˈWnd!"
+},
+{
+"who": "announcer",
+"key": "The winner! The new champion of the Monster Garage! {full}!",
+"words": "The winner! The new champion of the Monster Garage!",
+"mood": "",
+"say": "ðə wˈɪnəɹ! ðə nˈu ʧˈæmpiən ʌv ðə mˈɑnstəɹ ɡəɹˈɑʒ!"
+},
+{
+"who": "announcer",
+"key": "The winner! The new champion of the Monster Garage! Dylan Frank!",
+"words": "The winner! The new champion of the Monster Garage! Dylan Frank!",
+"mood": "",
+"say": "ðə wˈɪnəɹ! ðə nˈu ʧˈæmpiən ʌv ðə mˈɑnstəɹ ɡəɹˈɑʒ! dˈɪlən fɹˈæŋk!"
+},
+{
+"who": "announcer",
+"key": "The winner! The new champion of the Monster Garage! Dylan!",
+"words": "The winner! The new champion of the Monster Garage! Dylan!",
+"mood": "",
+"say": "ðə wˈɪnəɹ! ðə nˈu ʧˈæmpiən ʌv ðə mˈɑnstəɹ ɡəɹˈɑʒ! dˈɪlən!"
+},
+{
+"who": "announcer",
+"key": "Turbo!",
+"words": "Turbo!",
+"mood": "cheer",
+"say": "tˈɜɹbO!"
+},
+{
+"who": "announcer",
+"key": "What a flip!",
+"words": "What a flip!",
+"mood": "cheer",
+"say": "wˌʌt ɐ flˈɪp!"
+},
+{
+"who": "announcer",
+"key": "Whoa! Keep going!",
+"words": "Whoa! Keep going!",
+"mood": "cheer",
+"say": "wˈO! kˈip ɡˈOɪŋ!"
+},
+{
+"who": "announcer",
+"key": "Whoopsie!",
+"words": "Whoopsie!",
+"mood": "cheer",
+"say": "wˈʊpsi!"
+},
+{
+"who": "announcer",
+"key": "Whoosh!",
+"words": "Whoosh!",
+"mood": "cheer",
+"say": "wˈuʃ!"
+},
+{
+"who": "announcer",
+"key": "Wow!",
+"words": "Wow!",
+"mood": "cheer",
+"say": "wˈW!"
+},
+{
+"who": "announcer",
+"key": "Zoom! You passed one!",
+"words": "Zoom! You passed one!",
+"mood": "cheer",
+"say": "zˈum! jˌu pˈæst wˈʌn!"
+},
+{
+"who": "announcer",
+"key": "{n} is in first place!",
+"words": "You're in first place!",
+"mood": "cheer",
+"say": "jˌʊɹ ɪn fˈɜɹst plˈAs!"
+},
+{
+"who": "announcer",
+"key": "Dylan is in first place!",
+"words": "Dylan is in first place!",
+"mood": "cheer",
+"say": "dˈɪlən ɪz ɪn fˈɜɹst plˈAs!"
+},
+{
+"who": "announcer",
+"key": "{n} wins the race!",
+"words": "You win the race!",
+"mood": "cheer",
+"say": "jˌu wˈɪn ðə ɹˈAs!"
+},
+{
+"who": "announcer",
+"key": "Dylan wins the race!",
+"words": "Dylan wins the race!",
+"mood": "cheer",
+"say": "dˈɪlən wˈɪnz ðə ɹˈAs!"
+},
+{
+"who": "bolt",
+"key": "Beep beep! But it is still in pieces. Oops.",
+"words": "Beep beep! But it is still in pieces. Oops.",
+"mood": "giggle",
+"say": "bˈiːp bˈiːp! bˌʌt ɪt ɪz stˈɪl ɪn pˈiːsɪz. ˈuːps."
+},
+{
+"who": "bolt",
+"key": "Beep boop! Fastest pit crew ever!",
+"words": "Beep boop! Fastest pit crew ever!",
+"mood": "dance",
+"say": "bˈiːp bˈuːp! fˈɑːstɪst pˈɪt kɹˈuː ˈɛvə!"
+},
+{
+"who": "bolt",
+"key": "Beep boop! Hello! I am Bolt. I would shake your hand, but...",
+"words": "Beep boop! Hello! I am Bolt. I would shake your hand, but...",
+"mood": "wave",
+"say": "bˈiːp bˈuːp! həlˈQ! ˌI ɐm bˈQlt. ˌI wʊd ʃˈAk jɔː hˈand, bˌʌt..."
+},
+{
+"who": "bolt",
+"key": "Beep! Fix the Cup first. You can do it!",
+"words": "Beep! Fix the Cup first. You can do it!",
+"mood": "",
+"say": "bˈiːp! fˈɪks ðə kˈʌp fˈɜːst. jˌuː kan dˈuː ɪt!"
+},
+{
+"who": "bolt",
+"key": "Beep! My arm works! Look at it go!",
+"words": "Beep! My arm works! Look at it go!",
+"mood": "cheer",
+"say": "bˈiːp! mˌI ˈɑːm wˈɜːks! lˈʊk at ɪt ɡˌQ!"
+},
+{
+"who": "bolt",
+"key": "Beep! That tickles!",
+"words": "Beep! That tickles!",
+"mood": "giggle",
+"say": "bˈiːp! ðˌat tˈɪkᵊlz!"
+},
+{
+"who": "bolt",
+"key": "I dance when nobody is looking. Oh! You are looking!",
+"words": "I dance when nobody is looking. Oh! You are looking!",
+"mood": "giggle",
+"say": "ˌI dˈɑːns wˌɛn nˈQbədi ɪz lˈʊkɪŋ. ˈQ! jˌuː ɑː lˈʊkɪŋ!"
+},
+{
+"who": "bolt",
+"key": "I do! But look. Somebody took a bite out of it!",
+"words": "I do! But look. Somebody took a bite out of it!",
+"mood": "surprise",
+"say": "ˌI dˈuː! bˌʌt lˈʊk. sˈʌmbədi tˈʊk ɐ bˈIt ˈWt ɒv ɪt!"
+},
+{
+"who": "bolt",
+"key": "I need my wrench. I left it in the big red toolbox!",
+"words": "I need my wrench. I left it in the big red toolbox!",
+"mood": "",
+"say": "ˌI nˈiːd mI ɹˈɛnʧ. ˌI lˈɛft ɪt ɪn ðə bˈɪɡ ɹˈɛd tˈuːlbɒks!"
+},
+{
+"who": "bolt",
+"key": "It was not me. I do not have teeth. Beep.",
+"words": "It was not me. I do not have teeth. Beep.",
+"mood": "giggle",
+"say": "ˌɪt wɒz nˌɒt mˌiː. ˌI dˈuː nˌɒt hav tˈiːθ. bˈiːp."
+},
+{
+"who": "bolt",
+"key": "Knock knock. Who's there? Honk. Honk who? Honk honk, coming through!",
+"words": "Knock knock. Who's there? Honk. Honk who? Honk honk, coming through!",
+"mood": "giggle",
+"say": "nˈɒk nˈɒk. hˌuːz ðˈɛː? hˈɒŋk. hˈɒŋk hˌuː? hˈɒŋk hˈɒŋk, kˈʌmɪŋ θɹˈuː!"
+},
+{
+"who": "bolt",
+"key": "My arm is all wobbly! I can't reach the wheels.",
+"words": "My arm is all wobbly! I can't reach the wheels.",
+"mood": "sad",
+"say": "mˌI ˈɑːm ɪz ˈɔːl wˈɒbəli! ˌI kˈɑːnt ɹˈiːʧ ðə wˈiːlz."
+},
+{
+"who": "bolt",
+"key": "Oh! And there's the wind-up key for Rex. He is so sleepy lately. He used to get up early!",
+"words": "Oh! And there's the wind-up key for Rex. He is so sleepy lately. He used to get up early!",
+"mood": "think",
+"say": "ˈQ! ˌand ðɛːz ðə wˈIndˌʌp kˈiː fɔː ɹˈɛks. hˌiː ɪz sˌQ slˈiːpi lˈAtli. hˌiː jˈus tə ɡɛt ˌʌp ˈɜːli!"
+},
+{
+"who": "bolt",
+"key": "One race wheel, coming right down!",
+"words": "One race wheel, coming right down!",
+"mood": "grab",
+"say": "wˈʌn ɹˈAs wˈiːl, kˈʌmɪŋ ɹˈIt dˌWn!"
+},
+{
+"who": "bolt",
+"key": "Pit crew practice! Watch what we do, then you do it too!",
+"words": "Pit crew practice! Watch what we do, then you do it too!",
+"mood": "cheer",
+"say": "pˈɪt kɹˈuː pɹˈaktɪs! wˈɒʧ wˌɒt wiː dˈuː, ðˈɛn juː dˈuː ɪt tˈuː!"
+},
+{
+"who": "bolt",
+"key": "Viper looks sad. My heart light is blinking. Go talk to him!",
+"words": "Viper looks sad. My heart light is blinking. Go talk to him!",
+"mood": "sad",
+"say": "vˈIpə lˈʊks sˈad. mˌI hˈɑːt lˈIt ɪz blˈɪŋkɪŋ. ɡˌQ tˈɔːk tə hˌɪm!"
+},
+{
+"who": "bolt",
+"key": "What do you call a sleepy race car? A snore-mobile! Beep beep!",
+"words": "What do you call a sleepy race car? A snore-mobile! Beep beep!",
+"mood": "giggle",
+"say": "wˌɒt dˈuː juː kˈɔːl ɐ slˈiːpi ɹˈAs kˈɑː? ɐ snˈɔɹmObˌil! bˈiːp bˈiːp!"
+},
+{
+"who": "bolt",
+"key": "Why did the car take a nap? It was tired! Get it? Tire! Beep!",
+"words": "Why did the car take a nap? It was tired! Get it? Tire! Beep!",
+"mood": "giggle",
+"say": "wˌI dˈɪd ðə kˈɑː tˈAk ɐ nˈap? ˌɪt wɒz tˈIəd! ɡˌɛt ɪt? tˈIə! bˈiːp!"
+},
+{
+"who": "bolt",
+"key": "Why did the robot sleep at the garage? He was wiped out! Beep!",
+"words": "Why did the robot sleep at the garage? He was wiped out! Beep!",
+"mood": "giggle",
+"say": "wˌI dˈɪd ðə ɹˈQbɒt slˈiːp at ðə ɡˈaɹɑːʤ? hˌiː wɒz wˈIpt ˈWt! bˈiːp!"
+},
+{
+"who": "bolt",
+"key": "Wobble wobble! My wrench is in the red toolbox.",
+"words": "Wobble wobble! My wrench is in the red toolbox.",
+"mood": "giggle",
+"say": "wˈɒbᵊl wˈɒbᵊl! mˌI ɹˈɛnʧ ɪz ɪn ðə ɹˈɛd tˈuːlbɒks."
+},
+{
+"who": "hero",
+"key": "A banana peel!",
+"words": "A banana peel!",
+"mood": "giggle",
+"say": "ɐ bənˈænə pˈil!"
+},
+{
+"who": "hero",
+"key": "A bouncy spot!",
+"words": "A bouncy spot!",
+"mood": "cheer",
+"say": "ɐ bˈWnsi spˈɑt!"
+},
+{
+"who": "hero",
+"key": "A rubber duck! Quack!",
+"words": "A rubber duck! Quack!",
+"mood": "giggle",
+"say": "ɐ ɹˈʌbəɹ dˈʌk! kwˈæk!"
+},
+{
+"who": "hero",
+"key": "A stinky old boot!",
+"words": "A stinky old boot!",
+"mood": "giggle",
+"say": "ɐ stˈɪŋki ˈOld bˈut!"
+},
+{
+"who": "hero",
+"key": "Almost! One more!",
+"words": "Almost! One more!",
+"mood": "cheer",
+"say": "ˈɔlmOst! wˈʌn mˈɔɹ!"
+},
+{
+"who": "hero",
+"key": "And look! Another piece of the Cup!",
+"words": "And look! Another piece of the Cup!",
+"mood": "cheer",
+"say": "ˌænd lˈʊk! ənˈʌðəɹ pˈis ʌv ðə kˈʌp!"
+},
+{
+"who": "hero",
+"key": "And there was a giant footprint. With three toes!",
+"words": "And there was a giant footprint. With three toes!",
+"mood": "think",
+"say": "ˌænd ðɛɹ wʌz ɐ ʤˈIənt fˈʊtpɹˌɪnt. wˌɪð θɹˈi tˈOz!"
+},
+{
+"who": "hero",
+"key": "Are these yours?",
+"words": "Are these yours?",
+"mood": "grab",
+"say": "ˌɑɹ ðiz jˈɔɹz?"
+},
+{
+"who": "hero",
+"key": "Beep, boop, bop. I'm a scientist!",
+"words": "Beep, boop, bop. I'm a scientist!",
+"mood": "think",
+"say": "bˈip, bˈup, bˈɑp. ˌIm ɐ sˈIəntɪst!"
+},
+{
+"who": "hero",
+"key": "Boing! A spring!",
+"words": "Boing! A spring!",
+"mood": "giggle",
+"say": "bˈYŋ! ɐ spɹˈɪŋ!"
+},
+{
+"who": "hero",
+"key": "Boing! Bouncy tires!",
+"words": "Boing! Bouncy tires!",
+"mood": "giggle",
+"say": "bˈYŋ! bˈWnsi tˈIəɹz!"
+},
+{
+"who": "hero",
+"key": "Bolt has wheels in the Parts Locker.",
+"words": "Bolt has wheels in the Parts Locker.",
+"mood": "",
+"say": "bˈOlt hæz wˈilz ɪn ðə pˈɑɹts lˈɑkəɹ."
+},
+{
+"who": "hero",
+"key": "Bolt, do you have a paint stick?",
+"words": "Bolt, do you have a paint stick?",
+"mood": "",
+"say": "bˈOlt, dˈu ju hæv ɐ pˈAnt stˈɪk?"
+},
+{
+"who": "hero",
+"key": "Chomp chomp! He's a robot shark.",
+"words": "Chomp chomp! He's a robot shark.",
+"mood": "giggle",
+"say": "ʧˈɑmp ʧˈɑmp! hˌiz ɐ ɹˈObˌɑt ʃˈɑɹk."
+},
+{
+"who": "hero",
+"key": "Chomp! Wait for him to open wide.",
+"words": "Chomp! Wait for him to open wide.",
+"mood": "cheer",
+"say": "ʧˈɑmp! wˈAt fɔɹ hˌɪm tʊ ˈOpᵊn wˈId."
+},
+{
+"who": "hero",
+"key": "Clank! Somebody left a rubber duck in here.",
+"words": "Clank! Somebody left a rubber duck in here.",
+"mood": "giggle",
+"say": "klˈæŋk! sˈʌmbədi lˈɛft ɐ ɹˈʌbəɹ dˈʌk ɪn hˈɪɹ."
+},
+{
+"who": "hero",
+"key": "Click, clack, whirrr!",
+"words": "Click, clack, whirrr!",
+"mood": "",
+"say": "klˈɪk, klˈæk, wˈɜɹ!"
+},
+{
+"who": "hero",
+"key": "Ding, dong, clank! It sounds like music.",
+"words": "Ding, dong, clank! It sounds like music.",
+"mood": "",
+"say": "dˈɪŋ, dˈɔŋ, klˈæŋk! ˌɪt sˈWndz lˈIk mjˈuzɪk."
+},
+{
+"who": "hero",
+"key": "Fifty wrenches! Who needs fifty wrenches?",
+"words": "Fifty wrenches! Who needs fifty wrenches?",
+"mood": "",
+"say": "fˈɪfti ɹˈɛnʧᵻz! hˌu nˈidz fˈɪfti ɹˈɛnʧᵻz?"
+},
+{
+"who": "hero",
+"key": "Good boy, Rex!",
+"words": "Good boy, Rex!",
+"mood": "giggle",
+"say": "ɡˈʊd bˈY, ɹˈɛks!"
+},
+{
+"who": "hero",
+"key": "Good morning, Rex! Let's wind you up.",
+"words": "Good morning, Rex! Let's wind you up.",
+"mood": "",
+"say": "ɡˈʊd mˈɔɹnɪŋ, ɹˈɛks! lˈɛts wˈInd ju ˌʌp."
+},
+{
+"who": "hero",
+"key": "Got it! Thank you, Mister Shark.",
+"words": "Got it! Thank you, Mister Shark.",
+"mood": "cheer",
+"say": "ɡˌɑt ɪt! θˈæŋk ju, mˈɪstəɹ ʃˈɑɹk."
+},
+{
+"who": "hero",
+"key": "He wants a belly rub!",
+"words": "He wants a belly rub!",
+"mood": "giggle",
+"say": "hˌi wˈɑnts ɐ bˈɛli ɹˈʌb!"
+},
+{
+"who": "hero",
+"key": "Hellooooo! It makes my voice all wobbly!",
+"words": "Hellooooo! It makes my voice all wobbly!",
+"mood": "giggle",
+"say": "həlˈOO! ˌɪt mˌAks mI vˈYs ˈɔl wˈɑbᵊli!"
+},
+{
+"who": "hero",
+"key": "Here's your wrench!",
+"words": "Here's your wrench!",
+"mood": "grab",
+"say": "hˈɪɹz jʊɹ ɹˈɛnʧ!"
+},
+{
+"who": "hero",
+"key": "His breath smells like fish and batteries!",
+"words": "His breath smells like fish and batteries!",
+"mood": "giggle",
+"say": "hˌɪz bɹˈɛθ smˈɛlz lˈIk fˈɪʃ ænd bˈæɾəɹiz!"
+},
+{
+"who": "hero",
+"key": "His eyes are closed. He's sleepwalking! And he has the last piece of the Cup!",
+"words": "His eyes are closed. He's sleepwalking! And he has the last piece of the Cup!",
+"mood": "",
+"say": "hˌɪz ˈIz ɑɹ klˈOzd. hˌiz slˈipwɔkɪŋ! ˌænd hi hæz ðə lˈæst pˈis ʌv ðə kˈʌp!"
+},
+{
+"who": "hero",
+"key": "Hmm. Not here!",
+"words": "Hmm. Not here!",
+"mood": "giggle",
+"say": "hmm. nˌɑt hˈɪɹ!"
+},
+{
+"who": "hero",
+"key": "Hmm. Nothing here.",
+"words": "Hmm. Nothing here.",
+"mood": "",
+"say": "hmm. nˈʌθɪŋ hˈɪɹ."
+},
+{
+"who": "hero",
+"key": "Hold on, Rex! I'm coming!",
+"words": "Hold on, Rex! I'm coming!",
+"mood": "",
+"say": "hˈOld ˌɔn, ɹˈɛks! ˌIm kˈʌmɪŋ!"
+},
+{
+"who": "hero",
+"key": "I can do it!",
+"words": "I can do it!",
+"mood": "cheer",
+"say": "ˌI kæn dˈu ɪt!"
+},
+{
+"who": "hero",
+"key": "I found the wrench!",
+"words": "I found the wrench!",
+"mood": "cheer",
+"say": "ˌI fˈWnd ðə ɹˈɛnʧ!"
+},
+{
+"who": "hero",
+"key": "I got the turbo! But it's all out of power.",
+"words": "I got the turbo! But it's all out of power.",
+"mood": "think",
+"say": "ˌI ɡɑt ðə tˈɜɹbO! bˌʌt ɪts ˈɔl ˈWt ʌv pˈWəɹ."
+},
+{
+"who": "hero",
+"key": "I have Bolt's wrench!",
+"words": "I have Bolt's wrench!",
+"mood": "",
+"say": "ˌI hæv bˈOlts ɹˈɛnʧ!"
+},
+{
+"who": "hero",
+"key": "I have Viper's star glasses!",
+"words": "I have Viper's star glasses!",
+"mood": "",
+"say": "ˌI hæv vˈIpəɹz stˈɑɹ ɡlˈæsᵻz!"
+},
+{
+"who": "hero",
+"key": "I have a piece of the Cup!",
+"words": "I have a piece of the Cup!",
+"mood": "",
+"say": "ˌI hæv ɐ pˈis ʌv ðə kˈʌp!"
+},
+{
+"who": "hero",
+"key": "I have a race wheel!",
+"words": "I have a race wheel!",
+"mood": "",
+"say": "ˌI hæv ɐ ɹˈAs wˈil!"
+},
+{
+"who": "hero",
+"key": "I have the Championship Cup!",
+"words": "I have the Championship Cup!",
+"mood": "",
+"say": "ˌI hæv ðə ʧˈæmpiənʃˌɪp kˈʌp!"
+},
+{
+"who": "hero",
+"key": "I have the bitten paint stick!",
+"words": "I have the bitten paint stick!",
+"mood": "",
+"say": "ˌI hæv ðə bˈɪʔn pˈAnt stˈɪk!"
+},
+{
+"who": "hero",
+"key": "I have the golden gear!",
+"words": "I have the golden gear!",
+"mood": "",
+"say": "ˌI hæv ðə ɡˈOldən ɡˈɪɹ!"
+},
+{
+"who": "hero",
+"key": "I have the secret map!",
+"words": "I have the secret map!",
+"mood": "",
+"say": "ˌI hæv ðə sˈikɹət mˈæp!"
+},
+{
+"who": "hero",
+"key": "I have the turbo!",
+"words": "I have the turbo!",
+"mood": "",
+"say": "ˌI hæv ðə tˈɜɹbO!"
+},
+{
+"who": "hero",
+"key": "I have the wind-up key!",
+"words": "I have the wind-up key!",
+"mood": "",
+"say": "ˌI hæv ðə wˈIndˌʌp kˈi!"
+},
+{
+"who": "hero",
+"key": "I need a paint stick to mix these. Maybe Bolt has one!",
+"words": "I need a paint stick to mix these. Maybe Bolt has one!",
+"mood": "",
+"say": "ˌI nˈid ɐ pˈAnt stˈɪk tə mˈɪks ðˈiz. mˈAbi bˈOlt hæz wˈʌn!"
+},
+{
+"who": "hero",
+"key": "I saw a gold gear in the shark's mouth!",
+"words": "I saw a gold gear in the shark's mouth!",
+"mood": "",
+"say": "ˌI sˈɔ ɐ ɡˈOld ɡˈɪɹ ɪn ðə ʃˈɑɹks mˈWθ!"
+},
+{
+"who": "hero",
+"key": "I won't tell. I like teddy bears too!",
+"words": "I won't tell. I like teddy bears too!",
+"mood": "giggle",
+"say": "ˌI wˈOnt tˈɛl. ˌI lˈIk tˈɛdi bˈɛɹz tˈu!"
+},
+{
+"who": "hero",
+"key": "I'll find it, Bolt!",
+"words": "I'll find it, Bolt!",
+"mood": "cheer",
+"say": "ˌIl fˈInd ɪt, bˈOlt!"
+},
+{
+"who": "hero",
+"key": "I'll keep them safe. And look, the fan works!",
+"words": "I'll keep them safe. And look, the fan works!",
+"mood": "cheer",
+"say": "ˌIl kˈip ðˌɛm sˈAf. ˌænd lˈʊk, ðə fˈæn wˈɜɹks!"
+},
+{
+"who": "hero",
+"key": "I'm ready, Ziggy!",
+"words": "I'm ready, Ziggy!",
+"mood": "cheer",
+"say": "ˌIm ɹˈɛdi, zˈɪɡi!"
+},
+{
+"who": "hero",
+"key": "In goes the turbo!",
+"words": "In goes the turbo!",
+"mood": "grab",
+"say": "ɪn ɡˈOz ðə tˈɜɹbO!"
+},
+{
+"who": "hero",
+"key": "It moved! Again!",
+"words": "It moved! Again!",
+"mood": "cheer",
+"say": "ˌɪt mˈuvd! əɡˈɛn!"
+},
+{
+"who": "hero",
+"key": "It's Rex's nest! Look at all the shiny things!",
+"words": "It's Rex's nest! Look at all the shiny things!",
+"mood": "surprise",
+"say": "ˌɪts ɹˈɛksᵻz nˈɛst! lˈʊk æt ˈɔl ðə ʃˈIni θˈɪŋz!"
+},
+{
+"who": "hero",
+"key": "It's a nest! It's full of shiny things!",
+"words": "It's a nest! It's full of shiny things!",
+"mood": "",
+"say": "ˌɪts ɐ nˈɛst! ˌɪts fˈʊl ʌv ʃˈIni θˈɪŋz!"
+},
+{
+"who": "hero",
+"key": "It's full of tools. And one stinky sock!",
+"words": "It's full of tools. And one stinky sock!",
+"mood": "giggle",
+"say": "ˌɪts fˈʊl ʌv tˈulz. ˌænd wˈʌn stˈɪŋki sˈɑk!"
+},
+{
+"who": "hero",
+"key": "It's glowing! It's full of power!",
+"words": "It's glowing! It's full of power!",
+"mood": "cheer",
+"say": "ˌɪts ɡlˈOɪŋ! ˌɪts fˈʊl ʌv pˈWəɹ!"
+},
+{
+"who": "hero",
+"key": "Let's power up this turbo!",
+"words": "Let's power up this turbo!",
+"mood": "",
+"say": "lˈɛts pˈWəɹ ˌʌp ðɪs tˈɜɹbO!"
+},
+{
+"who": "hero",
+"key": "Let's put the Cup back together!",
+"words": "Let's put the Cup back together!",
+"mood": "",
+"say": "lˈɛts pˌʊt ðə kˈʌp bˈæk təɡˈɛðəɹ!"
+},
+{
+"who": "hero",
+"key": "Let's put this wheel on!",
+"words": "Let's put this wheel on!",
+"mood": "",
+"say": "lˈɛts pˌʊt ðɪs wˈil ˌɔn!"
+},
+{
+"who": "hero",
+"key": "Look at all the trophies! This one is for best burp.",
+"words": "Look at all the trophies! This one is for best burp.",
+"mood": "",
+"say": "lˈʊk æt ˈɔl ðə tɹˈOfiz! ðˌɪs wˈʌn ɪz fɔɹ bˈɛst bˈɜɹp."
+},
+{
+"who": "hero",
+"key": "Look at those loops! I want to go upside down!",
+"words": "Look at those loops! I want to go upside down!",
+"mood": "",
+"say": "lˈʊk æt ðOz lˈups! ˌI wˈɑnt tə ɡˌO ˈʌpsˌId dˌWn!"
+},
+{
+"who": "hero",
+"key": "Look over there! Something is glittering behind the tires.",
+"words": "Look over there! Something is glittering behind the tires.",
+"mood": "point",
+"say": "lˈʊk ˈOvəɹ ðˈɛɹ! sˈʌmθˌɪŋ ɪz ɡlˈɪɾəɹɪŋ bəhˈInd ðə tˈIəɹz."
+},
+{
+"who": "hero",
+"key": "Look what I found on the track!",
+"words": "Look what I found on the track!",
+"mood": "cheer",
+"say": "lˈʊk wˌʌt ˌI fˈWnd ˌɔn ðə tɹˈæk!"
+},
+{
+"who": "hero",
+"key": "Look! Down on the track! It's Rex!",
+"words": "Look! Down on the track! It's Rex!",
+"mood": "",
+"say": "lˈʊk! dˌWn ˌɔn ðə tɹˈæk! ˌɪts ɹˈɛks!"
+},
+{
+"who": "hero",
+"key": "Maybe it's another piece of the Cup!",
+"words": "Maybe it's another piece of the Cup!",
+"mood": "surprise",
+"say": "mˈAbi ɪts ənˈʌðəɹ pˈis ʌv ðə kˈʌp!"
+},
+{
+"who": "hero",
+"key": "Mister Snuggles will ride with you!",
+"words": "Mister Snuggles will ride with you!",
+"mood": "grab",
+"say": "mˈɪstəɹ snˈʌɡᵊlz wɪl ɹˈId wɪð ju!"
+},
+{
+"who": "hero",
+"key": "More gold glitter! It goes behind the tires. Hmm!",
+"words": "More gold glitter! It goes behind the tires. Hmm!",
+"mood": "think",
+"say": "mˈɔɹ ɡˈOld ɡlˈɪɾəɹ! ˌɪt ɡˈOz bəhˈInd ðə tˈIəɹz. hmm!"
+},
+{
+"who": "hero",
+"key": "My car! But it only has three wheels. Wobble wobble!",
+"words": "My car! But it only has three wheels. Wobble wobble!",
+"mood": "think",
+"say": "mˌI kˈɑɹ! bˌʌt ɪt ˈOnli hæz θɹˈi wˈilz. wˈɑbᵊl wˈɑbᵊl!"
+},
+{
+"who": "hero",
+"key": "My scarf is flying!",
+"words": "My scarf is flying!",
+"mood": "giggle",
+"say": "mˌI skˈɑɹf ɪz flˈIɪŋ!"
+},
+{
+"who": "hero",
+"key": "My very own race car!",
+"words": "My very own race car!",
+"mood": "cheer",
+"say": "mˌI vˈɛɹi ˈOn ɹˈAs kˈɑɹ!"
+},
+{
+"who": "hero",
+"key": "Nope! Let's try somewhere else.",
+"words": "Nope! Let's try somewhere else.",
+"mood": "giggle",
+"say": "nˈOp! lˈɛts tɹˈI sˈʌmwˌɛɹ ˈɛls."
+},
+{
+"who": "hero",
+"key": "Now I can put it in my car.",
+"words": "Now I can put it in my car.",
+"mood": "",
+"say": "nˈW ˌI kæn pˌʊt ɪt ɪn mI kˈɑɹ."
+},
+{
+"who": "hero",
+"key": "Oh, Rex. We're not mad at you.",
+"words": "Oh, Rex. We're not mad at you.",
+"mood": "sad",
+"say": "ˈO, ɹˈɛks. wˌɪɹ nˌɑt mˈæd æt ju."
+},
+{
+"who": "hero",
+"key": "Rawr! That's Rex's big cousin!",
+"words": "Rawr! That's Rex's big cousin!",
+"mood": "",
+"say": "ɹˈɔɹ! ðˌæts ɹˈɛksᵻz bˈɪɡ kˈʌzᵊn!"
+},
+{
+"who": "hero",
+"key": "Red paint, blue paint and yellow paint!",
+"words": "Red paint, blue paint and yellow paint!",
+"mood": "",
+"say": "ɹˈɛd pˈAnt, blˈu pˈAnt ænd jˈɛlO pˈAnt!"
+},
+{
+"who": "hero",
+"key": "Red, yellow and blue. Let's mix!",
+"words": "Red, yellow and blue. Let's mix!",
+"mood": "",
+"say": "ɹˈɛd, jˈɛlO ænd blˈu. lˈɛts mˈɪks!"
+},
+{
+"who": "hero",
+"key": "Rex! Wake up, Rex!",
+"words": "Rex! Wake up, Rex!",
+"mood": "",
+"say": "ɹˈɛks! wˈAk ˌʌp, ɹˈɛks!"
+},
+{
+"who": "hero",
+"key": "Rex, this is for you. A gold medal, for being a good friend!",
+"words": "Rex, this is for you. A gold medal, for being a good friend!",
+"mood": "grab",
+"say": "ɹˈɛks, ðɪs ɪz fɔɹ ju. ɐ ɡˈOld mˈɛdᵊl, fɔɹ bˈiɪŋ ɐ ɡˈʊd fɹˈɛnd!"
+},
+{
+"who": "hero",
+"key": "Rex, your breath smells like bolts!",
+"words": "Rex, your breath smells like bolts!",
+"mood": "giggle",
+"say": "ɹˈɛks, jʊɹ bɹˈɛθ smˈɛlz lˈIk bˈOlts!"
+},
+{
+"who": "hero",
+"key": "Shark Bay is through there.",
+"words": "Shark Bay is through there.",
+"mood": "",
+"say": "ʃˈɑɹk bˈA ɪz θɹu ðˈɛɹ."
+},
+{
+"who": "hero",
+"key": "Shiny claws?",
+"words": "Shiny claws?",
+"mood": "think",
+"say": "ʃˈIni klˈɔz?"
+},
+{
+"who": "hero",
+"key": "Shiny! I can see my face. Hi, me!",
+"words": "Shiny! I can see my face. Hi, me!",
+"mood": "wave",
+"say": "ʃˈIni! ˌI kæn sˈi mI fˈAs. hˈI, mˌi!"
+},
+{
+"who": "hero",
+"key": "So many drawers! This one has a sandwich in it. Yuck!",
+"words": "So many drawers! This one has a sandwich in it. Yuck!",
+"mood": "giggle",
+"say": "sˌO mˈɛni dɹˈɔɹz! ðˌɪs wˈʌn hæz ɐ sˈændwˌɪʧ ɪn ɪt. jˈʌk!"
+},
+{
+"who": "hero",
+"key": "So shiny! I want to win it!",
+"words": "So shiny! I want to win it!",
+"mood": "",
+"say": "sˌO ʃˈIni! ˌI wˈɑnt tə wˈɪn ɪt!"
+},
+{
+"who": "hero",
+"key": "Someday I'll stand up there!",
+"words": "Someday I'll stand up there!",
+"mood": "think",
+"say": "sˈʌmdˌA ˌIl stˈænd ˌʌp ðˈɛɹ!"
+},
+{
+"who": "hero",
+"key": "Something is stuck in the fan. I'll pull it out!",
+"words": "Something is stuck in the fan. I'll pull it out!",
+"mood": "",
+"say": "sˈʌmθˌɪŋ ɪz stˈʌk ɪn ðə fˈæn. ˌIl pˈʊl ɪt ˈWt!"
+},
+{
+"who": "hero",
+"key": "Splish, splash! That's shark juice!",
+"words": "Splish, splash! That's shark juice!",
+"mood": "giggle",
+"say": "splˈɪʃ, splˈæʃ! ðˌæts ʃˈɑɹk ʤˈus!"
+},
+{
+"who": "hero",
+"key": "Star glasses! Who do these belong to?",
+"words": "Star glasses! Who do these belong to?",
+"mood": "surprise",
+"say": "stˈɑɹ ɡlˈæsᵻz! hˌu dˈu ðiz bəlˈɔŋ tu?"
+},
+{
+"who": "hero",
+"key": "Star glasses? Wait a second!",
+"words": "Star glasses? Wait a second!",
+"mood": "surprise",
+"say": "stˈɑɹ ɡlˈæsᵻz? wˈAt ɐ sˈɛkənd!"
+},
+{
+"who": "hero",
+"key": "Thank you, Big Tiny!",
+"words": "Thank you, Big Tiny!",
+"mood": "cheer",
+"say": "θˈæŋk ju, bˈɪɡ tˈIni!"
+},
+{
+"who": "hero",
+"key": "That doesn't go there. Silly me!",
+"words": "That doesn't go there. Silly me!",
+"mood": "giggle",
+"say": "ðˌæt dˈʌzᵊnt ɡˌO ðˈɛɹ. sˈɪli mˌi!"
+},
+{
+"who": "hero",
+"key": "That is the coolest car ever!",
+"words": "That is the coolest car ever!",
+"mood": "dance",
+"say": "ðˌæt ɪz ðə kˈulɪst kˈɑɹ ˈɛvəɹ!"
+},
+{
+"who": "hero",
+"key": "The Cup is gone!",
+"words": "The Cup is gone!",
+"mood": "surprise",
+"say": "ðə kˈʌp ɪz ɡˈɔn!"
+},
+{
+"who": "hero",
+"key": "The Cup was right here. Now there's only gold glitter.",
+"words": "The Cup was right here. Now there's only gold glitter.",
+"mood": "think",
+"say": "ðə kˈʌp wʌz ɹˈIt hˈɪɹ. nˈW ðɛɹz ˈOnli ɡˈOld ɡlˈɪɾəɹ."
+},
+{
+"who": "hero",
+"key": "The Turbo Tunnel is through there. I need a turbo first!",
+"words": "The Turbo Tunnel is through there. I need a turbo first!",
+"mood": "think",
+"say": "ðə tˈɜɹbO tˈʌnᵊl ɪz θɹu ðˈɛɹ. ˌI nˈid ɐ tˈɜɹbO fˈɜɹst!"
+},
+{
+"who": "hero",
+"key": "The big machine won't turn. A gear is missing!",
+"words": "The big machine won't turn. A gear is missing!",
+"mood": "",
+"say": "ðə bˈɪɡ məʃˈin wˈOnt tˈɜɹn. ɐ ɡˈɪɹ ɪz mˈɪsɪŋ!"
+},
+{
+"who": "hero",
+"key": "The big red toolbox! Let's dig!",
+"words": "The big red toolbox! Let's dig!",
+"mood": "",
+"say": "ðə bˈɪɡ ɹˈɛd tˈulbˌɑks! lˈɛts dˈɪɡ!"
+},
+{
+"who": "hero",
+"key": "The gold gear goes in here!",
+"words": "The gold gear goes in here!",
+"mood": "",
+"say": "ðə ɡˈOld ɡˈɪɹ ɡˈOz ɪn hˈɪɹ!"
+},
+{
+"who": "hero",
+"key": "The last piece! Now we have the whole Cup!",
+"words": "The last piece! Now we have the whole Cup!",
+"mood": "cheer",
+"say": "ðə lˈæst pˈis! nˈW wi hæv ðə hˈOl kˈʌp!"
+},
+{
+"who": "hero",
+"key": "The shark is chewing on a gold gear!",
+"words": "The shark is chewing on a gold gear!",
+"mood": "",
+"say": "ðə ʃˈɑɹk ɪz ʧˈuɪŋ ˌɔn ɐ ɡˈOld ɡˈɪɹ!"
+},
+{
+"who": "hero",
+"key": "The track goes all the way around the garage!",
+"words": "The track goes all the way around the garage!",
+"mood": "",
+"say": "ðə tɹˈæk ɡˈOz ˈɔl ðə wˈA əɹˈWnd ðə ɡəɹˈɑʒ!"
+},
+{
+"who": "hero",
+"key": "The track goes right through the shark! So cool!",
+"words": "The track goes right through the shark! So cool!",
+"mood": "",
+"say": "ðə tɹˈæk ɡˈOz ɹˈIt θɹu ðə ʃˈɑɹk! sˌO kˈul!"
+},
+{
+"who": "hero",
+"key": "The wind-up key! This will wake up Rex!",
+"words": "The wind-up key! This will wake up Rex!",
+"mood": "cheer",
+"say": "ðə wˈIndˌʌp kˈi! ðˌɪs wɪl wˈAk ˌʌp ɹˈɛks!"
+},
+{
+"who": "hero",
+"key": "There was a trail of gold glitter too.",
+"words": "There was a trail of gold glitter too.",
+"mood": "think",
+"say": "ðˌɛɹ wʌz ɐ tɹˈAl ʌv ɡˈOld ɡlˈɪɾəɹ tˈu."
+},
+{
+"who": "hero",
+"key": "There's an empty shelf. Maybe it's for me!",
+"words": "There's an empty shelf. Maybe it's for me!",
+"mood": "",
+"say": "ðˌɛɹz ɐn ˈɛmpti ʃˈɛlf. mˈAbi ɪts fɔɹ mˌi!"
+},
+{
+"who": "hero",
+"key": "These ones glow, but they're stuck to the shelf!",
+"words": "These ones glow, but they're stuck to the shelf!",
+"mood": "",
+"say": "ðˌiz wˈʌnz ɡlˈO, bˌʌt ðɛɹ stˈʌk tə ðə ʃˈɛlf!"
+},
+{
+"who": "hero",
+"key": "These tires are bigger than me!",
+"words": "These tires are bigger than me!",
+"mood": "giggle",
+"say": "ðˌiz tˈIəɹz ɑɹ bˈɪɡəɹ ðən mˌi!"
+},
+{
+"who": "hero",
+"key": "This can says... pickles? That can't be right.",
+"words": "This can says... pickles? That can't be right.",
+"mood": "giggle",
+"say": "ðˌɪs kæn sˈɛz... pˈɪkᵊlz? ðˌæt kˈænt bi ɹˈIt."
+},
+{
+"who": "hero",
+"key": "This one says... super duper fast!",
+"words": "This one says... super duper fast!",
+"mood": "think",
+"say": "ðˌɪs wˈʌn sˈɛz... sˈupəɹ dˈupəɹ fˈæst!"
+},
+{
+"who": "hero",
+"key": "Those are big teeth marks! That's a clue!",
+"words": "Those are big teeth marks! That's a clue!",
+"mood": "think",
+"say": "ðˌOz ɑɹ bˈɪɡ tˈiθ mˈɑɹks! ðˌæts ɐ klˈu!"
+},
+{
+"who": "hero",
+"key": "Those turbos are all empty.",
+"words": "Those turbos are all empty.",
+"mood": "",
+"say": "ðˌOz tˈɜɹbOz ɑɹ ˈɔl ˈɛmpti."
+},
+{
+"who": "hero",
+"key": "Time for a new look!",
+"words": "Time for a new look!",
+"mood": "",
+"say": "tˈIm fɔɹ ɐ nˈu lˈʊk!"
+},
+{
+"who": "hero",
+"key": "Tiny race cars! Vroom, vroom!",
+"words": "Tiny race cars! Vroom, vroom!",
+"mood": "",
+"say": "tˈIni ɹˈAs kˈɑɹz! vɹˈum, vɹˈum!"
+},
+{
+"who": "hero",
+"key": "Vroom! It's so fast now!",
+"words": "Vroom! It's so fast now!",
+"mood": "cheer",
+"say": "vɹˈum! ˌɪts sˌO fˈæst nˈW!"
+},
+{
+"who": "hero",
+"key": "Wait! There's one more winner.",
+"words": "Wait! There's one more winner.",
+"mood": "think",
+"say": "wˈAt! ðˌɛɹz wˈʌn mˈɔɹ wˈɪnəɹ."
+},
+{
+"who": "hero",
+"key": "We can mix new colors! We just need a paint stick.",
+"words": "We can mix new colors! We just need a paint stick.",
+"mood": "think",
+"say": "wˌi kæn mˈɪks nˈu kˈʌləɹz! wˌi ʤˈʌst nˈid ɐ pˈAnt stˈɪk."
+},
+{
+"who": "hero",
+"key": "We're your friends if you win and if you lose!",
+"words": "We're your friends if you win and if you lose!",
+"mood": "cheer",
+"say": "wˌɪɹ jʊɹ fɹˈɛndz ɪf ju wˈɪn ænd ɪf ju lˈuz!"
+},
+{
+"who": "hero",
+"key": "What a big mouth! And what big teeth!",
+"words": "What a big mouth! And what big teeth!",
+"mood": "",
+"say": "wˌʌt ɐ bˈɪɡ mˈWθ! ˌænd wˌʌt bˈɪɡ tˈiθ!"
+},
+{
+"who": "hero",
+"key": "What are you doing here? What's in that bag?",
+"words": "What are you doing here? What's in that bag?",
+"mood": "think",
+"say": "wˌʌt ɑɹ ju dˈuɪŋ hˈɪɹ? wˌʌts ɪn ðæt bˈæɡ?"
+},
+{
+"who": "hero",
+"key": "What do you call a duck who loves race cars? A quack-ster driver!",
+"words": "What do you call a duck who loves race cars? A quack-ster driver!",
+"mood": "giggle",
+"say": "wˌʌt dˈu ju kˈɔl ɐ dˈʌk hˌu lˈʌvz ɹˈAs kˈɑɹz? ɐ kwˈækstəɹ dɹˈIvəɹ!"
+},
+{
+"who": "hero",
+"key": "What was that?",
+"words": "What was that?",
+"mood": "surprise",
+"say": "wˌʌt wʌz ðæt?"
+},
+{
+"who": "hero",
+"key": "What's in the bag?",
+"words": "What's in the bag?",
+"mood": "think",
+"say": "wˌʌts ɪn ðə bˈæɡ?"
+},
+{
+"who": "hero",
+"key": "What's wrong, Viper?",
+"words": "What's wrong, Viper?",
+"mood": "",
+"say": "wˌʌts ɹˈɔŋ, vˈIpəɹ?"
+},
+{
+"who": "hero",
+"key": "Whoa! It's blowing my hair!",
+"words": "Whoa! It's blowing my hair!",
+"mood": "giggle",
+"say": "wˈO! ˌɪts blˈOɪŋ mI hˈɛɹ!"
+},
+{
+"who": "hero",
+"key": "Why are you sad, Big Tiny?",
+"words": "Why are you sad, Big Tiny?",
+"mood": "",
+"say": "wˌI ɑɹ ju sˈæd, bˈɪɡ tˈIni?"
+},
+{
+"who": "hero",
+"key": "Wow! It's the Monster Garage!",
+"words": "Wow! It's the Monster Garage!",
+"mood": "cheer",
+"say": "wˈW! ˌɪts ðə mˈɑnstəɹ ɡəɹˈɑʒ!"
+},
+{
+"who": "hero",
+"key": "You're a good dino. You can be on our team!",
+"words": "You're a good dino. You can be on our team!",
+"mood": "cheer",
+"say": "jˌʊɹ ɐ ɡˈʊd dˈInO. jˌu kæn bi ˌɔn ˌWəɹ tˈim!"
+},
+{
+"who": "hero",
+"key": "Yuck! A smelly sock!",
+"words": "Yuck! A smelly sock!",
+"mood": "giggle",
+"say": "jˈʌk! ɐ smˈɛli sˈɑk!"
+},
+{
+"who": "narrator",
+"key": "Act Four. Race Day!",
+"words": "Act Four. Race Day!",
+"mood": "",
+"say": "ˈækt fˈɔɹ. ɹˈAs dˈA!"
+},
+{
+"who": "narrator",
+"key": "Act One. The Missing Cup!",
+"words": "Act One. The Missing Cup!",
+"mood": "",
+"say": "ˈækt wˈʌn. ðə mˈɪsɪŋ kˈʌp!"
+},
+{
+"who": "narrator",
+"key": "Act Three. The Midnight Dino!",
+"words": "Act Three. The Midnight Dino!",
+"mood": "",
+"say": "ˈækt θɹˈi. ðə mˈɪdnˌIt dˈInO!"
+},
+{
+"who": "narrator",
+"key": "Act Two. The Turbo Trail!",
+"words": "Act Two. The Turbo Trail!",
+"mood": "",
+"say": "ˈækt tˈu. ðə tˈɜɹbO tɹˈAl!"
+},
+{
+"who": "narrator",
+"key": "Almost! Hold it a little longer.",
+"words": "Almost! Hold it a little longer.",
+"mood": "cheer",
+"say": "ˈɔlmOst! hˈOld ɪt ɐ lˈɪɾᵊl lˈɔŋɡəɹ."
+},
+{
+"who": "narrator",
+"key": "Auburn hair",
+"words": "Auburn hair",
+"mood": "",
+"say": "ˈɔbəɹn hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Black hair",
+"words": "Black hair",
+"mood": "",
+"say": "blˈæk hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Black helmet",
+"words": "Black helmet",
+"mood": "",
+"say": "blˈæk hˈɛlmət"
+},
+{
+"who": "narrator",
+"key": "Blazing orange rims",
+"words": "Blazing orange rims",
+"mood": "",
+"say": "blˈAzɪŋ ˈɔɹᵊnʤ ɹˈɪmz"
+},
+{
+"who": "narrator",
+"key": "Blazing red",
+"words": "Blazing red",
+"mood": "",
+"say": "blˈAzɪŋ ɹˈɛd"
+},
+{
+"who": "narrator",
+"key": "Blonde hair",
+"words": "Blonde hair",
+"mood": "",
+"say": "blˈɑnd hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Blue",
+"words": "Blue",
+"mood": "",
+"say": "blˈu"
+},
+{
+"who": "narrator",
+"key": "Blue helmet",
+"words": "Blue helmet",
+"mood": "",
+"say": "blˈu hˈɛlmət"
+},
+{
+"who": "narrator",
+"key": "Blue visor",
+"words": "Blue visor",
+"mood": "",
+"say": "blˈu vˈIzəɹ"
+},
+{
+"who": "narrator",
+"key": "Bolt!",
+"words": "Bolt!",
+"mood": "",
+"say": "bˈOlt!"
+},
+{
+"who": "narrator",
+"key": "Brown",
+"words": "Brown",
+"mood": "",
+"say": "bɹˈWn"
+},
+{
+"who": "narrator",
+"key": "Brown hair",
+"words": "Brown hair",
+"mood": "",
+"say": "bɹˈWn hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Can you make green?",
+"words": "Can you make green?",
+"mood": "",
+"say": "kˌæn ju mˌAk ɡɹˈin?"
+},
+{
+"who": "narrator",
+"key": "Can you make orange?",
+"words": "Can you make orange?",
+"mood": "",
+"say": "kˌæn ju mˌAk ˈɔɹᵊnʤ?"
+},
+{
+"who": "narrator",
+"key": "Can you make purple?",
+"words": "Can you make purple?",
+"mood": "",
+"say": "kˌæn ju mˌAk pˈɜɹpᵊl?"
+},
+{
+"who": "narrator",
+"key": "Challenge races!",
+"words": "Challenge races!",
+"mood": "",
+"say": "ʧˈælənʤ ɹˈAsᵻz!"
+},
+{
+"who": "narrator",
+"key": "Championship race!",
+"words": "Championship race!",
+"mood": "",
+"say": "ʧˈæmpiənʃˌɪp ɹˈAs!"
+},
+{
+"who": "narrator",
+"key": "Checkered sides",
+"words": "Checkered sides",
+"mood": "",
+"say": "ʧˈɛkəɹd sˈIdz"
+},
+{
+"who": "narrator",
+"key": "Classic chrome five-spoke",
+"words": "Classic chrome five-spoke",
+"mood": "",
+"say": "klˈæsɪk kɹˈOm fˈIv spˈOk"
+},
+{
+"who": "narrator",
+"key": "Classic flames",
+"words": "Classic flames",
+"mood": "",
+"say": "klˈæsɪk flˈAmz"
+},
+{
+"who": "narrator",
+"key": "Clean paint",
+"words": "Clean paint",
+"mood": "",
+"say": "klˈin pˈAnt"
+},
+{
+"who": "narrator",
+"key": "Click! One more!",
+"words": "Click! One more!",
+"mood": "cheer",
+"say": "klˈɪk! wˈʌn mˈɔɹ!"
+},
+{
+"who": "narrator",
+"key": "Click! Two more pieces!",
+"words": "Click! Two more pieces!",
+"mood": "cheer",
+"say": "klˈɪk! tˈu mˈɔɹ pˈisᵻz!"
+},
+{
+"who": "narrator",
+"key": "Clunk! That fits!",
+"words": "Clunk! That fits!",
+"mood": "cheer",
+"say": "klˈʌŋk! ðˌæt fˈɪts!"
+},
+{
+"who": "narrator",
+"key": "Curly hair",
+"words": "Curly hair",
+"mood": "",
+"say": "kˈɜɹli hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Deep",
+"words": "Deep",
+"mood": "",
+"say": "dˈip"
+},
+{
+"who": "narrator",
+"key": "Dig, dig, dig! Tap the junk to throw it out. Find the wrench!",
+"words": "Dig, dig, dig! Tap the junk to throw it out. Find the wrench!",
+"mood": "",
+"say": "dˈɪɡ, dˈɪɡ, dˈɪɡ! tˈæp ðə ʤˈʌŋk tə θɹˈO ɪt ˈWt. fˈInd ðə ɹˈɛnʧ!"
+},
+{
+"who": "narrator",
+"key": "Dino chase!",
+"words": "Dino chase!",
+"mood": "",
+"say": "dˈInO ʧˈAs!"
+},
+{
+"who": "narrator",
+"key": "Dylan Frank!",
+"words": "Dylan Frank!",
+"mood": "cheer",
+"say": "dˈɪlən fɹˈæŋk!"
+},
+{
+"who": "narrator",
+"key": "Easy races!",
+"words": "Easy races!",
+"mood": "",
+"say": "ˈizi ɹˈAsᵻz!"
+},
+{
+"who": "narrator",
+"key": "Electric blue",
+"words": "Electric blue",
+"mood": "",
+"say": "əlˈɛktɹɪk blˈu"
+},
+{
+"who": "narrator",
+"key": "Electric blue jacket",
+"words": "Electric blue jacket",
+"mood": "",
+"say": "əlˈɛktɹɪk blˈu ʤˈækət"
+},
+{
+"who": "narrator",
+"key": "Fix!",
+"words": "Fix!",
+"mood": "cheer",
+"say": "fˈɪks!"
+},
+{
+"who": "narrator",
+"key": "Flame red jacket",
+"words": "Flame red jacket",
+"mood": "",
+"say": "flˈAm ɹˈɛd ʤˈækət"
+},
+{
+"who": "narrator",
+"key": "Gas!",
+"words": "Gas!",
+"mood": "cheer",
+"say": "ɡˈæs!"
+},
+{
+"who": "narrator",
+"key": "Give him Mister Snuggles!",
+"words": "Give him Mister Snuggles!",
+"mood": "",
+"say": "ɡˈɪv hˌɪm mˈɪstəɹ snˈʌɡᵊlz!"
+},
+{
+"who": "narrator",
+"key": "Glowing hyper-wing",
+"words": "Glowing hyper-wing",
+"mood": "",
+"say": "ɡlˈOɪŋ hˈIpəɹ wˈɪŋ"
+},
+{
+"who": "narrator",
+"key": "Gold champion rims",
+"words": "Gold champion rims",
+"mood": "",
+"say": "ɡˈOld ʧˈæmpiən ɹˈɪmz"
+},
+{
+"who": "narrator",
+"key": "Gold helmet",
+"words": "Gold helmet",
+"mood": "",
+"say": "ɡˈOld hˈɛlmət"
+},
+{
+"who": "narrator",
+"key": "Gold jacket",
+"words": "Gold jacket",
+"mood": "",
+"say": "ɡˈOld ʤˈækət"
+},
+{
+"who": "narrator",
+"key": "Gold visor",
+"words": "Gold visor",
+"mood": "",
+"say": "ɡˈOld vˈIzəɹ"
+},
+{
+"who": "narrator",
+"key": "Great! Now three!",
+"words": "Great! Now three!",
+"mood": "cheer",
+"say": "ɡɹˈAt! nˈW θɹˈi!"
+},
+{
+"who": "narrator",
+"key": "Green visor",
+"words": "Green visor",
+"mood": "",
+"say": "ɡɹˈin vˈIzəɹ"
+},
+{
+"who": "narrator",
+"key": "Green! You did it!",
+"words": "Green! You did it!",
+"mood": "cheer",
+"say": "ɡɹˈin! jˌu dˈɪd ɪt!"
+},
+{
+"who": "narrator",
+"key": "Hold the button. Let go when it's green!",
+"words": "Hold the button. Let go when it's green!",
+"mood": "",
+"say": "hˈOld ðə bˈʌʔn. lˈɛt ɡˌO wˌɛn ɪts ɡɹˈin!"
+},
+{
+"who": "narrator",
+"key": "Hot orange",
+"words": "Hot orange",
+"mood": "",
+"say": "hˈɑt ˈɔɹᵊnʤ"
+},
+{
+"who": "narrator",
+"key": "How can you help Viper feel better?",
+"words": "How can you help Viper feel better?",
+"mood": "",
+"say": "hˌW kæn ju hˈɛlp vˈIpəɹ fˈil bˈɛɾəɹ?"
+},
+{
+"who": "narrator",
+"key": "Light",
+"words": "Light",
+"mood": "",
+"say": "lˈIt"
+},
+{
+"who": "narrator",
+"key": "Lightning bolts",
+"words": "Lightning bolts",
+"mood": "",
+"say": "lˈItnɪŋ bˈOlts"
+},
+{
+"who": "narrator",
+"key": "Lime jacket",
+"words": "Lime jacket",
+"mood": "",
+"say": "lˈIm ʤˈækət"
+},
+{
+"who": "narrator",
+"key": "Make your racer!",
+"words": "Make your racer!",
+"mood": "",
+"say": "mˌAk jʊɹ ɹˈAsəɹ!"
+},
+{
+"who": "narrator",
+"key": "Midnight black",
+"words": "Midnight black",
+"mood": "",
+"say": "mˈɪdnˌIt blˈæk"
+},
+{
+"who": "narrator",
+"key": "Midnight jacket",
+"words": "Midnight jacket",
+"mood": "",
+"say": "mˈɪdnˌIt ʤˈækət"
+},
+{
+"who": "narrator",
+"key": "Neat hair",
+"words": "Neat hair",
+"mood": "",
+"say": "nˈit hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Neon glow rims",
+"words": "Neon glow rims",
+"mood": "",
+"say": "nˈiˌɑn ɡlˈO ɹˈɪmz"
+},
+{
+"who": "narrator",
+"key": "Neon lime",
+"words": "Neon lime",
+"mood": "",
+"say": "nˈiˌɑn lˈIm"
+},
+{
+"who": "narrator",
+"key": "No spoiler",
+"words": "No spoiler",
+"mood": "",
+"say": "nˈO spˈYləɹ"
+},
+{
+"who": "narrator",
+"key": "Now make it yours! Pick your colors.",
+"words": "Now make it yours! Pick your colors.",
+"mood": "",
+"say": "nˈW mˌAk ɪt jˈɔɹz! pˈɪk jʊɹ kˈʌləɹz."
+},
+{
+"who": "narrator",
+"key": "Now tap the five bolts!",
+"words": "Now tap the five bolts!",
+"mood": "cheer",
+"say": "nˈW tˈæp ðə fˈIv bˈOlts!"
+},
+{
+"who": "narrator",
+"key": "Number 1!",
+"words": "Number 1!",
+"mood": "",
+"say": "nˈʌmbəɹ wˈʌn!"
+},
+{
+"who": "narrator",
+"key": "Number 10!",
+"words": "Number 10!",
+"mood": "",
+"say": "nˈʌmbəɹ tˈɛn!"
+},
+{
+"who": "narrator",
+"key": "Number 24!",
+"words": "Number 24!",
+"mood": "",
+"say": "nˈʌmbəɹ twˈɛnti fˈɔɹ!"
+},
+{
+"who": "narrator",
+"key": "Number 5!",
+"words": "Number 5!",
+"mood": "",
+"say": "nˈʌmbəɹ fˈIv!"
+},
+{
+"who": "narrator",
+"key": "Number 55!",
+"words": "Number 55!",
+"mood": "",
+"say": "nˈʌmbəɹ fˈɪfti fˈIv!"
+},
+{
+"who": "narrator",
+"key": "Number 7!",
+"words": "Number 7!",
+"mood": "",
+"say": "nˈʌmbəɹ sˈɛvən!"
+},
+{
+"who": "narrator",
+"key": "Number 77!",
+"words": "Number 77!",
+"mood": "",
+"say": "nˈʌmbəɹ sˈɛvənti sˈɛvən!"
+},
+{
+"who": "narrator",
+"key": "Number 99!",
+"words": "Number 99!",
+"mood": "",
+"say": "nˈʌmbəɹ nˈInti nˈIn!"
+},
+{
+"who": "narrator",
+"key": "Olive",
+"words": "Olive",
+"mood": "",
+"say": "ˈɑləv"
+},
+{
+"who": "narrator",
+"key": "One more!",
+"words": "One more!",
+"mood": "cheer",
+"say": "wˈʌn mˈɔɹ!"
+},
+{
+"who": "narrator",
+"key": "Oops! Watch again.",
+"words": "Oops! Watch again.",
+"mood": "cheer",
+"say": "ˈuːps! wˈɑʧ əɡˈɛn."
+},
+{
+"who": "narrator",
+"key": "Orange helmet",
+"words": "Orange helmet",
+"mood": "",
+"say": "ˈɔɹənʤ hˈɛlmət"
+},
+{
+"who": "narrator",
+"key": "Orange! You did it!",
+"words": "Orange! You did it!",
+"mood": "cheer",
+"say": "ˈɔɹənʤ! jˌu dˈɪd ɪt!"
+},
+{
+"who": "narrator",
+"key": "Pearl white",
+"words": "Pearl white",
+"mood": "",
+"say": "pˈɜɹl wˈIt"
+},
+{
+"who": "narrator",
+"key": "Ponytail",
+"words": "Ponytail",
+"mood": "",
+"say": "pˈOnitˌAl"
+},
+{
+"who": "narrator",
+"key": "Porcelain",
+"words": "Porcelain",
+"mood": "",
+"say": "pˈɔɹsᵊlən"
+},
+{
+"who": "narrator",
+"key": "Purple jacket",
+"words": "Purple jacket",
+"mood": "",
+"say": "pˈɜɹpᵊl ʤˈækət"
+},
+{
+"who": "narrator",
+"key": "Purple! You did it!",
+"words": "Purple! You did it!",
+"mood": "cheer",
+"say": "pˈɜɹpᵊl! jˌu dˈɪd ɪt!"
+},
+{
+"who": "narrator",
+"key": "Put each gear on its spot!",
+"words": "Put each gear on its spot!",
+"mood": "",
+"say": "pˌʊt ˈiʧ ɡˈɪɹ ˌɔn ɪts spˈɑt!"
+},
+{
+"who": "narrator",
+"key": "Put the Cup back together!",
+"words": "Put the Cup back together!",
+"mood": "",
+"say": "pˌʊt ðə kˈʌp bˈæk təɡˈɛðəɹ!"
+},
+{
+"who": "narrator",
+"key": "Put the wheel on the car!",
+"words": "Put the wheel on the car!",
+"mood": "",
+"say": "pˌʊt ðə wˈil ˌɔn ðə kˈɑɹ!"
+},
+{
+"who": "narrator",
+"key": "Rainbow visor",
+"words": "Rainbow visor",
+"mood": "",
+"say": "ɹˈAnbˌO vˈIzəɹ"
+},
+{
+"who": "narrator",
+"key": "Red",
+"words": "Red",
+"mood": "",
+"say": "ɹˈɛd"
+},
+{
+"who": "narrator",
+"key": "Red hair",
+"words": "Red hair",
+"mood": "",
+"say": "ɹˈɛd hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Red helmet",
+"words": "Red helmet",
+"mood": "",
+"say": "ɹˈɛd hˈɛlmət"
+},
+{
+"who": "narrator",
+"key": "Rex!",
+"words": "Rex!",
+"mood": "",
+"say": "ɹˈɛks!"
+},
+{
+"who": "narrator",
+"key": "Rocket-fin wing",
+"words": "Rocket-fin wing",
+"mood": "",
+"say": "ɹˈɑkət fˈɪn wˈɪŋ"
+},
+{
+"who": "narrator",
+"key": "Rookie Loop!",
+"words": "Rookie Loop!",
+"mood": "",
+"say": "ɹˈʊki lˈup!"
+},
+{
+"who": "narrator",
+"key": "Royal purple",
+"words": "Royal purple",
+"mood": "",
+"say": "ɹˈYᵊl pˈɜɹpᵊl"
+},
+{
+"who": "narrator",
+"key": "Short hair",
+"words": "Short hair",
+"mood": "",
+"say": "ʃˈɔɹt hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Silver hair",
+"words": "Silver hair",
+"mood": "",
+"say": "sˈɪlvəɹ hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Smoke visor",
+"words": "Smoke visor",
+"mood": "",
+"say": "smˈOk vˈIzəɹ"
+},
+{
+"who": "narrator",
+"key": "Solar yellow",
+"words": "Solar yellow",
+"mood": "",
+"say": "sˈOləɹ jˈɛlO"
+},
+{
+"who": "narrator",
+"key": "Sparky!",
+"words": "Sparky!",
+"mood": "",
+"say": "spˈɑɹki!"
+},
+{
+"who": "narrator",
+"key": "Spiky hair",
+"words": "Spiky hair",
+"mood": "",
+"say": "spˈIki hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Star burst",
+"words": "Star burst",
+"mood": "",
+"say": "stˈɑɹ bˈɜɹst"
+},
+{
+"who": "narrator",
+"key": "Street lip wing",
+"words": "Street lip wing",
+"mood": "",
+"say": "stɹˈit lˈɪp wˈɪŋ"
+},
+{
+"who": "narrator",
+"key": "Tan",
+"words": "Tan",
+"mood": "",
+"say": "tˈæn"
+},
+{
+"who": "narrator",
+"key": "Tap two paints to mix them!",
+"words": "Tap two paints to mix them!",
+"mood": "",
+"say": "tˈæp tˈu pˈAnts tə mˈɪks ðˌɛm!"
+},
+{
+"who": "narrator",
+"key": "Tell him a silly joke!",
+"words": "Tell him a silly joke!",
+"mood": "",
+"say": "tˈɛl hˌɪm ɐ sˈɪli ʤˈOk!"
+},
+{
+"who": "narrator",
+"key": "Turbo Tunnel!",
+"words": "Turbo Tunnel!",
+"mood": "",
+"say": "tˈɜɹbO tˈʌnᵊl!"
+},
+{
+"who": "narrator",
+"key": "Turbo-fan rims",
+"words": "Turbo-fan rims",
+"mood": "",
+"say": "tˈɜɹbO fˈæn ɹˈɪmz"
+},
+{
+"who": "narrator",
+"key": "Turn the key around and around!",
+"words": "Turn the key around and around!",
+"mood": "",
+"say": "tˈɜɹn ðə kˈi əɹˈWnd ænd əɹˈWnd!"
+},
+{
+"who": "narrator",
+"key": "Twin racing stripes",
+"words": "Twin racing stripes",
+"mood": "",
+"say": "twˈɪn ɹˈAsɪŋ stɹˈIps"
+},
+{
+"who": "narrator",
+"key": "Twin-turbo GT wing",
+"words": "Twin-turbo GT wing",
+"mood": "",
+"say": "twˈɪn tˈɜɹbO ʤˌitˈi wˈɪŋ"
+},
+{
+"who": "narrator",
+"key": "Viper!",
+"words": "Viper!",
+"mood": "",
+"say": "vˈIpəɹ!"
+},
+{
+"who": "narrator",
+"key": "Vroom vroom! One more!",
+"words": "Vroom vroom! One more!",
+"mood": "cheer",
+"say": "vɹˈum vɹˈum! wˈʌn mˈɔɹ!"
+},
+{
+"who": "narrator",
+"key": "Vroom! Two more!",
+"words": "Vroom! Two more!",
+"mood": "cheer",
+"say": "vɹˈum! tˈu mˈɔɹ!"
+},
+{
+"who": "narrator",
+"key": "Wait for the shark to open wide. Then grab the gear!",
+"words": "Wait for the shark to open wide. Then grab the gear!",
+"mood": "",
+"say": "wˈAt fɔɹ ðə ʃˈɑɹk tʊ ˈOpᵊn wˈId. ðˈɛn ɡɹˈæb ðə ɡˈɪɹ!"
+},
+{
+"who": "narrator",
+"key": "Wash!",
+"words": "Wash!",
+"mood": "cheer",
+"say": "wˈɔʃ!"
+},
+{
+"who": "narrator",
+"key": "Watch and listen. Then you do it!",
+"words": "Watch and listen. Then you do it!",
+"mood": "",
+"say": "wˈɑʧ ænd lˈɪsᵊn. ðˈɛn ju dˈu ɪt!"
+},
+{
+"who": "narrator",
+"key": "Wavy long hair",
+"words": "Wavy long hair",
+"mood": "",
+"say": "wˈAvi lˈɔŋ hˈɛɹ"
+},
+{
+"who": "narrator",
+"key": "Wheel!",
+"words": "Wheel!",
+"mood": "cheer",
+"say": "wˈil!"
+},
+{
+"who": "narrator",
+"key": "White helmet",
+"words": "White helmet",
+"mood": "",
+"say": "wˈIt hˈɛlmət"
+},
+{
+"who": "narrator",
+"key": "Whoa! A little sooner.",
+"words": "Whoa! A little sooner.",
+"mood": "cheer",
+"say": "wˈO! ɐ lˈɪɾᵊl sˈunəɹ."
+},
+{
+"who": "narrator",
+"key": "Wow! Now four!",
+"words": "Wow! Now four!",
+"mood": "cheer",
+"say": "wˈW! nˈW fˈɔɹ!"
+},
+{
+"who": "narrator",
+"key": "Yellow",
+"words": "Yellow",
+"mood": "",
+"say": "jˈɛlO"
+},
+{
+"who": "narrator",
+"key": "You made green! Now let's try for orange.",
+"words": "You made green! Now let's try for orange.",
+"mood": "",
+"say": "jˌu mˌAd ɡɹˈin! nˈW lˈɛts tɹˈI fɔɹ ˈɔɹᵊnʤ."
+},
+{
+"who": "narrator",
+"key": "You made green! Now let's try for purple.",
+"words": "You made green! Now let's try for purple.",
+"mood": "",
+"say": "jˌu mˌAd ɡɹˈin! nˈW lˈɛts tɹˈI fɔɹ pˈɜɹpᵊl."
+},
+{
+"who": "narrator",
+"key": "You made orange! Now let's try for green.",
+"words": "You made orange! Now let's try for green.",
+"mood": "",
+"say": "jˌu mˌAd ˈɔɹᵊnʤ! nˈW lˈɛts tɹˈI fɔɹ ɡɹˈin."
+},
+{
+"who": "narrator",
+"key": "You made orange! Now let's try for purple.",
+"words": "You made orange! Now let's try for purple.",
+"mood": "",
+"say": "jˌu mˌAd ˈɔɹᵊnʤ! nˈW lˈɛts tɹˈI fɔɹ pˈɜɹpᵊl."
+},
+{
+"who": "narrator",
+"key": "You made purple! Now let's try for green.",
+"words": "You made purple! Now let's try for green.",
+"mood": "",
+"say": "jˌu mˌAd pˈɜɹpᵊl! nˈW lˈɛts tɹˈI fɔɹ ɡɹˈin."
+},
+{
+"who": "narrator",
+"key": "You made purple! Now let's try for orange.",
+"words": "You made purple! Now let's try for orange.",
+"mood": "",
+"say": "jˌu mˌAd pˈɜɹpᵊl! nˈW lˈɛts tɹˈI fɔɹ ˈɔɹᵊnʤ."
+},
+{
+"who": "narrator",
+"key": "You're my friend, win or lose!",
+"words": "You're my friend, win or lose!",
+"mood": "",
+"say": "jˌʊɹ mI fɹˈɛnd, wˈɪn ɔɹ lˈuz!"
+},
+{
+"who": "rex",
+"key": "Rawr!",
+"words": "Rawr!",
+"mood": "dance",
+"say": "ɹˈɔɹ!"
+},
+{
+"who": "rex",
+"key": "Rrr! Not a snack!",
+"words": "Rrr! Not a snack!",
+"mood": "giggle",
+"say": "ɡɹˈɜɹ! ɹˈʌ ɹə ɹˈæf!"
+},
+{
+"who": "rex",
+"key": "Rrr.",
+"words": "Rrr.",
+"mood": "think",
+"say": "ɡɹˈɜɹ."
+},
+{
+"who": "rex",
+"key": "Rrr. Rrr rrr.",
+"words": "Rrr. Rrr rrr.",
+"mood": "sad",
+"say": "ɡɹˈɜɹ. ɡɹˈɜɹ ɡɹˈɜɹ."
+},
+{
+"who": "rex",
+"key": "Rrr?",
+"words": "Rrr?",
+"mood": "surprise",
+"say": "ɡɹˈɜɹ?"
+},
+{
+"who": "rex",
+"key": "Rrr? Rawr?",
+"words": "Rrr? Rawr?",
+"mood": "surprise",
+"say": "ɡɹˈɜɹ? ɹˈɔɹ?"
+},
+{
+"who": "rex",
+"key": "Rrrawr!",
+"words": "Rrrawr!",
+"mood": "cheer",
+"say": "ɡɹˈɔɹ!"
+},
+{
+"who": "rex",
+"key": "Rrrraaawr!",
+"words": "Rrrraaawr!",
+"mood": "cheer",
+"say": "ɡɹˈɑ ɹˈɔɹ!"
+},
+{
+"who": "rex",
+"key": "Rrrrawr!",
+"words": "Rrrrawr!",
+"mood": "dance",
+"say": "ɡɹɹˈɔɹ!"
+},
+{
+"who": "sparky",
+"key": "And Rex isn't in his bed. That's funny. Where is he?",
+"words": "And Rex isn't in his bed. That's funny. Where is he?",
+"mood": "think",
+"say": "ˌænd ɹˈɛks ˈɪzᵊnt ɪn hɪz bˈɛd. ðˌæts fˈʌni. wˌɛɹ ɪz hi?"
+},
+{
+"who": "sparky",
+"key": "Bolt needs his wrench. Look in the big red toolbox!",
+"words": "Bolt needs his wrench. Look in the big red toolbox!",
+"mood": "point",
+"say": "bˈOlt nˈidz hɪz ɹˈɛnʧ. lˈʊk ɪn ðə bˈɪɡ ɹˈɛd tˈulbˌɑks!"
+},
+{
+"who": "sparky",
+"key": "Careful! That's my favorite wrench. And that's my other favorite wrench.",
+"words": "Careful! That's my favorite wrench. And that's my other favorite wrench.",
+"mood": "think",
+"say": "kˈɛɹfᵊl! ðˌæts mI fˈAvəɹət ɹˈɛnʧ. ˌænd ðæts mI ˈʌðəɹ fˈAvəɹət ɹˈɛnʧ."
+},
+{
+"who": "sparky",
+"key": "Champion {n}! You make this garage proud.",
+"words": "Hey, champion! You make this garage proud.",
+"mood": "cheer",
+"say": "hˈA, ʧˈæmpiən! jˌu mˌAk ðɪs ɡəɹˈɑʒ pɹˈWd."
+},
+{
+"who": "sparky",
+"key": "Champion Dylan! You make this garage proud.",
+"words": "Champion Dylan! You make this garage proud.",
+"mood": "cheer",
+"say": "ʧˈæmpiən dˈɪlən! jˌu mˌAk ðɪs ɡəɹˈɑʒ pɹˈWd."
+},
+{
+"who": "sparky",
+"key": "Everybody get some sleep. Tomorrow is the big race!",
+"words": "Everybody get some sleep. Tomorrow is the big race!",
+"mood": "yawn",
+"say": "ˈɛvɹibədi ɡɛt sˌʌm slˈip. təmˈɑɹO ɪz ðə bˈɪɡ ɹˈAs!"
+},
+{
+"who": "sparky",
+"key": "First you need a race car. Yours is in the Paint Bay, but it's missing a wheel.",
+"words": "First you need a race car. Yours is in the Paint Bay, but it's missing a wheel.",
+"mood": "",
+"say": "fˈɜɹst ju nˈid ɐ ɹˈAs kˈɑɹ. jˈɔɹz ɪz ɪn ðə pˈAnt bˈA, bˌʌt ɪts mˈɪsɪŋ ɐ wˈil."
+},
+{
+"who": "sparky",
+"key": "Follow the track and grab the stars! Bolt will race with you. Have fun!",
+"words": "Follow the track and grab the stars! Bolt will race with you. Have fun!",
+"mood": "wave",
+"say": "fˈɑlO ðə tɹˈæk ænd ɡɹˈæb ðə stˈɑɹz! bˈOlt wɪl ɹˈAs wɪð ju. hˌæv fˈʌn!"
+},
+{
+"who": "sparky",
+"key": "Go meet Bolt the robot. He's in the Parts Locker!",
+"words": "Go meet Bolt the robot. He's in the Parts Locker!",
+"mood": "point",
+"say": "ɡˌO mˈit bˈOlt ðə ɹˈObˌɑt. hˌiz ɪn ðə pˈɑɹts lˈɑkəɹ!"
+},
+{
+"who": "sparky",
+"key": "Go see Bolt the robot in the Parts Locker. He has lots of wheels!",
+"words": "Go see Bolt the robot in the Parts Locker. He has lots of wheels!",
+"mood": "",
+"say": "ɡˌO sˈi bˈOlt ðə ɹˈObˌɑt ɪn ðə pˈɑɹts lˈɑkəɹ. hˌi hæz lˈɑts ʌv wˈilz!"
+},
+{
+"who": "sparky",
+"key": "Go through the gate to Shark Bay. Somebody is there!",
+"words": "Go through the gate to Shark Bay. Somebody is there!",
+"mood": "point",
+"say": "ɡˌO θɹu ðə ɡˈAt tə ʃˈɑɹk bˈA. sˈʌmbədi ɪz ðˈɛɹ!"
+},
+{
+"who": "sparky",
+"key": "Go through the glowing gate, {n}. Be brave!",
+"words": "Go through the glowing gate. Be brave!",
+"mood": "point",
+"say": "ɡˌO θɹu ðə ɡlˈOɪŋ ɡˈAt. bˌi bɹˈAv!"
+},
+{
+"who": "sparky",
+"key": "Go through the glowing gate, Dylan. Be brave!",
+"words": "Go through the glowing gate, Dylan. Be brave!",
+"mood": "point",
+"say": "ɡˌO θɹu ðə ɡlˈOɪŋ ɡˈAt, dˈɪlən. bˌi bɹˈAv!"
+},
+{
+"who": "sparky",
+"key": "Good as new! You did it, {n}!",
+"words": "Good as new! You did it!",
+"mood": "cheer",
+"say": "ɡˈʊd æz nˈu! jˌu dˈɪd ɪt!"
+},
+{
+"who": "sparky",
+"key": "Good as new! You did it, Dylan!",
+"words": "Good as new! You did it, Dylan!",
+"mood": "cheer",
+"say": "ɡˈʊd æz nˈu! jˌu dˈɪd ɪt, dˈɪlən!"
+},
+{
+"who": "sparky",
+"key": "Good morning, champ! You found every piece of the Cup!",
+"words": "Good morning, champ! You found every piece of the Cup!",
+"mood": "cheer",
+"say": "ɡˈʊd mˈɔɹnɪŋ, ʧˈæmp! jˌu fˈWnd ˈɛvəɹi pˈis ʌv ðə kˈʌp!"
+},
+{
+"who": "sparky",
+"key": "Great driving!",
+"words": "Great driving!",
+"mood": "cheer",
+"say": "ɡɹˈAt dɹˈIvɪŋ!"
+},
+{
+"who": "sparky",
+"key": "He says good morning! Hey, why are you so sleepy, Rex? And why are you covered in glitter?",
+"words": "He says good morning! Hey, why are you so sleepy, Rex? And why are you covered in glitter?",
+"mood": "think",
+"say": "hˌi sˈɛz ɡˈʊd mˈɔɹnɪŋ! hˈA, wˌI ɑɹ ju sˌO slˈipi, ɹˈɛks? ˌænd wˌI ɑɹ ju kˈʌvəɹd ɪn ɡlˈɪɾəɹ?"
+},
+{
+"who": "sparky",
+"key": "He says he never won anything. He just wanted something shiny of his very own.",
+"words": "He says he never won anything. He just wanted something shiny of his very own.",
+"mood": "sad",
+"say": "hˌi sˈɛz hi nˈɛvəɹ wˈʌn ˈɛniθˌɪŋ. hˌi ʤˈʌst wˈɑntᵻd sˈʌmθˌɪŋ ʃˈIni ʌv hɪz vˈɛɹi ˈOn."
+},
+{
+"who": "sparky",
+"key": "He's a wind-up dinosaur. He needs his key!",
+"words": "He's a wind-up dinosaur. He needs his key!",
+"mood": "giggle",
+"say": "hˌiz ɐ wˈIndˌʌp dˈInəsˌɔɹ. hˌi nˈidz hɪz kˈi!"
+},
+{
+"who": "sparky",
+"key": "I bet those star glasses belong to Viper. Give them back!",
+"words": "I bet those star glasses belong to Viper. Give them back!",
+"mood": "point",
+"say": "ˌI bˈɛt ðOz stˈɑɹ ɡlˈæsᵻz bəlˈɔŋ tə vˈIpəɹ. ɡˈɪv ðˌɛm bˈæk!"
+},
+{
+"who": "sparky",
+"key": "It came from Shark Bay! It's very late, but we still need one more piece.",
+"words": "It came from Shark Bay! It's very late, but we still need one more piece.",
+"mood": "think",
+"say": "ˌɪt kˈAm fɹʌm ʃˈɑɹk bˈA! ˌɪts vˈɛɹi lˈAt, bˌʌt wi stˈɪl nˈid wˈʌn mˈɔɹ pˈis."
+},
+{
+"who": "sparky",
+"key": "It's okay, Rex. You were sleepwalking!",
+"words": "It's okay, Rex. You were sleepwalking!",
+"mood": "",
+"say": "ˌɪts ˌOkˈA, ɹˈɛks. jˌu wɜɹ slˈipwɔkɪŋ!"
+},
+{
+"who": "sparky",
+"key": "It's time! Go through the arch for the big race!",
+"words": "It's time! Go through the arch for the big race!",
+"mood": "point",
+"say": "ˌɪts tˈIm! ɡˌO θɹu ði ˈɑɹʧ fɔɹ ðə bˈɪɡ ɹˈAs!"
+},
+{
+"who": "sparky",
+"key": "Keep that safe, {n}. You'll need it!",
+"words": "Keep that safe. You'll need it!",
+"mood": "giggle",
+"say": "kˈip ðæt sˈAf. jˌul nˈid ɪt!"
+},
+{
+"who": "sparky",
+"key": "Keep that safe, Dylan. You'll need it!",
+"words": "Keep that safe, Dylan. You'll need it!",
+"mood": "giggle",
+"say": "kˈip ðæt sˈAf, dˈɪlən. jˌul nˈid ɪt!"
+},
+{
+"who": "sparky",
+"key": "Look! The turbo! Grab it!",
+"words": "Look! The turbo! Grab it!",
+"mood": "point",
+"say": "lˈʊk! ðə tˈɜɹbO! ɡɹˈæb ɪt!"
+},
+{
+"who": "sparky",
+"key": "No Cup, no race! We need somebody fast and brave to find it.",
+"words": "No Cup, no race! We need somebody fast and brave to find it.",
+"mood": "sad",
+"say": "nˈO kˈʌp, nˈO ɹˈAs! wˌi nˈid sˈʌmbədi fˈæst ænd bɹˈAv tə fˈInd ɪt."
+},
+{
+"who": "sparky",
+"key": "Practice with your pit crew! Tap Bolt.",
+"words": "Practice with your pit crew! Tap Bolt.",
+"mood": "point",
+"say": "pɹˈæktəs wɪð jʊɹ pˈɪt kɹˈu! tˈæp bˈOlt."
+},
+{
+"who": "sparky",
+"key": "Put it back together, {n}, and the big race can start!",
+"words": "Put it back together, and the big race can start!",
+"mood": "point",
+"say": "pˌʊt ɪt bˈæk təɡˈɛðəɹ, ænd ðə bˈɪɡ ɹˈAs kæn stˈɑɹt!"
+},
+{
+"who": "sparky",
+"key": "Put it back together, Dylan, and the big race can start!",
+"words": "Put it back together, Dylan, and the big race can start!",
+"mood": "point",
+"say": "pˌʊt ɪt bˈæk təɡˈɛðəɹ, dˈɪlən, ænd ðə bˈɪɡ ɹˈAs kæn stˈɑɹt!"
+},
+{
+"who": "sparky",
+"key": "Put the turbo in your car!",
+"words": "Put the turbo in your car!",
+"mood": "point",
+"say": "pˌʊt ðə tˈɜɹbO ɪn jʊɹ kˈɑɹ!"
+},
+{
+"who": "sparky",
+"key": "Rex is sleepwalking! Tap the track and catch him!",
+"words": "Rex is sleepwalking! Tap the track and catch him!",
+"mood": "point",
+"say": "ɹˈɛks ɪz slˈipwɔkɪŋ! tˈæp ðə tɹˈæk ænd kˈɛʧ hˌɪm!"
+},
+{
+"who": "sparky",
+"key": "Rex needs his wind-up key. It's on the wall in the Parts Locker!",
+"words": "Rex needs his wind-up key. It's on the wall in the Parts Locker!",
+"mood": "point",
+"say": "ɹˈɛks nˈidz hɪz wˈIndˌʌp kˈi. ˌɪts ˌɔn ðə wˈɔl ɪn ðə pˈɑɹts lˈɑkəɹ!"
+},
+{
+"who": "sparky",
+"key": "So fast!",
+"words": "So fast!",
+"mood": "cheer",
+"say": "sˌO fˈæst!"
+},
+{
+"who": "sparky",
+"key": "So it was Rex all along! Quick, {n}! Catch him before he bumps his head!",
+"words": "So it was Rex all along! Quick! Catch him before he bumps his head!",
+"mood": "",
+"say": "sˌO ɪt wʌz ɹˈɛks ˈɔl əlˈɔŋ! kwˈɪk! kˈɛʧ hˌɪm bəfˈɔɹ hi bˈʌmps hɪz hˈɛd!"
+},
+{
+"who": "sparky",
+"key": "So it was Rex all along! Quick, Dylan! Catch him before he bumps his head!",
+"words": "So it was Rex all along! Quick, Dylan! Catch him before he bumps his head!",
+"mood": "",
+"say": "sˌO ɪt wʌz ɹˈɛks ˈɔl əlˈɔŋ! kwˈɪk, dˈɪlən! kˈɛʧ hˌɪm bəfˈɔɹ hi bˈʌmps hɪz hˈɛd!"
+},
+{
+"who": "sparky",
+"key": "Somebody like you, {n}!",
+"words": "Somebody like you!",
+"mood": "point",
+"say": "sˈʌmbədi lˈIk ju!"
+},
+{
+"who": "sparky",
+"key": "Somebody like you, Dylan!",
+"words": "Somebody like you, Dylan!",
+"mood": "point",
+"say": "sˈʌmbədi lˈIk ju, dˈɪlən!"
+},
+{
+"who": "sparky",
+"key": "Something shiny of his very own!",
+"words": "Something shiny of his very own!",
+"mood": "cheer",
+"say": "sˈʌmθˌɪŋ ʃˈIni ʌv hɪz vˈɛɹi ˈOn!"
+},
+{
+"who": "sparky",
+"key": "Take the gold gear up to the lookout and fix the big machine.",
+"words": "Take the gold gear up to the lookout and fix the big machine.",
+"mood": "point",
+"say": "tˈAk ðə ɡˈOld ɡˈɪɹ ˌʌp tə ðə lˈʊkˌWt ænd fˈɪks ðə bˈɪɡ məʃˈin."
+},
+{
+"who": "sparky",
+"key": "Tap the broken Cup and put it back together!",
+"words": "Tap the broken Cup and put it back together!",
+"mood": "point",
+"say": "tˈæp ðə bɹˈOkən kˈʌp ænd pˌʊt ɪt bˈæk təɡˈɛðəɹ!"
+},
+{
+"who": "sparky",
+"key": "That big truck looks grumpy. Tap him and say hi!",
+"words": "That big truck looks grumpy. Tap him and say hi!",
+"mood": "point",
+"say": "ðˌæt bˈɪɡ tɹˈʌk lˈʊks ɡɹˈʌmpi. tˈæp hˌɪm ænd sˈA hˈI!"
+},
+{
+"who": "sparky",
+"key": "That dino could sleep through a fireworks show. Find his key!",
+"words": "That dino could sleep through a fireworks show. Find his key!",
+"mood": "giggle",
+"say": "ðˌæt dˈInO kʊd slˈip θɹu ɐ fˈIəɹwˌɜɹks ʃˈO. fˈInd hɪz kˈi!"
+},
+{
+"who": "sparky",
+"key": "That's the bottom of the Cup! It broke into pieces!",
+"words": "That's the bottom of the Cup! It broke into pieces!",
+"mood": "surprise",
+"say": "ðˌæts ðə bˈɑɾəm ʌv ðə kˈʌp! ˌɪt bɹˈOk ˈɪntu pˈisᵻz!"
+},
+{
+"who": "sparky",
+"key": "The arch is open, {n}. It's time for the Championship!",
+"words": "The arch is open. It's time for the Championship!",
+"mood": "point",
+"say": "ði ˈɑɹʧ ɪz ˈOpᵊn. ˌɪts tˈIm fɔɹ ðə ʧˈæmpiənʃˌɪp!"
+},
+{
+"who": "sparky",
+"key": "The arch is open, Dylan. It's time for the Championship!",
+"words": "The arch is open, Dylan. It's time for the Championship!",
+"mood": "point",
+"say": "ði ˈɑɹʧ ɪz ˈOpᵊn, dˈɪlən. ˌɪts tˈIm fɔɹ ðə ʧˈæmpiənʃˌɪp!"
+},
+{
+"who": "sparky",
+"key": "The fan is spinning! Tap it to power up the turbo.",
+"words": "The fan is spinning! Tap it to power up the turbo.",
+"mood": "point",
+"say": "ðə fˈæn ɪz spˈɪnɪŋ! tˈæp ɪt tə pˈWəɹ ˌʌp ðə tˈɜɹbO."
+},
+{
+"who": "sparky",
+"key": "The gate is open! Tap it to race!",
+"words": "The gate is open! Tap it to race!",
+"mood": "point",
+"say": "ðə ɡˈAt ɪz ˈOpᵊn! tˈæp ɪt tə ɹˈAs!"
+},
+{
+"who": "sparky",
+"key": "The gate is open! Time to earn your racing badge, {n}!",
+"words": "The gate is open! Time to earn your racing badge!",
+"mood": "cheer",
+"say": "ðə ɡˈAt ɪz ˈOpᵊn! tˈIm tʊ ˈɜɹn jʊɹ ɹˈAsɪŋ bˈæʤ!"
+},
+{
+"who": "sparky",
+"key": "The gate is open! Time to earn your racing badge, Dylan!",
+"words": "The gate is open! Time to earn your racing badge, Dylan!",
+"mood": "cheer",
+"say": "ðə ɡˈAt ɪz ˈOpᵊn! tˈIm tʊ ˈɜɹn jʊɹ ɹˈAsɪŋ bˈæʤ, dˈɪlən!"
+},
+{
+"who": "sparky",
+"key": "The shark has a gold gear in his mouth! Can you get it?",
+"words": "The shark has a gold gear in his mouth! Can you get it?",
+"mood": "point",
+"say": "ðə ʃˈɑɹk hæz ɐ ɡˈOld ɡˈɪɹ ɪn hɪz mˈWθ! kˌæn ju ɡɛt ɪt?"
+},
+{
+"who": "sparky",
+"key": "The turbo needs power. Something is stuck in the big fan!",
+"words": "The turbo needs power. Something is stuck in the big fan!",
+"mood": "point",
+"say": "ðə tˈɜɹbO nˈidz pˈWəɹ. sˈʌmθˌɪŋ ɪz stˈʌk ɪn ðə bˈɪɡ fˈæn!"
+},
+{
+"who": "sparky",
+"key": "There you are, {n}! I'm Chief Sparky. Welcome, rookie!",
+"words": "There you are! I'm Chief Sparky. Welcome, rookie!",
+"mood": "wave",
+"say": "ðˌɛɹ ju ɑɹ! ˌIm ʧˈif spˈɑɹki. wˈɛlkəm, ɹˈʊki!"
+},
+{
+"who": "sparky",
+"key": "There you are, Dylan! I'm Chief Sparky. Welcome, rookie!",
+"words": "There you are, Dylan! I'm Chief Sparky. Welcome, rookie!",
+"mood": "wave",
+"say": "ðˌɛɹ ju ɑɹ, dˈɪlən! ˌIm ʧˈif spˈɑɹki. wˈɛlkəm, ɹˈʊki!"
+},
+{
+"who": "sparky",
+"key": "Three toes? Hmm. Not me. I have ten.",
+"words": "Three toes? Hmm. Not me. I have ten.",
+"mood": "think",
+"say": "θɹˈi tˈOz? hmm. nˌɑt mˌi. ˌI hæv tˈɛn."
+},
+{
+"who": "sparky",
+"key": "Today is the big race. The winner gets the shiny gold Championship Cup!",
+"words": "Today is the big race. The winner gets the shiny gold Championship Cup!",
+"mood": "",
+"say": "tədˈA ɪz ðə bˈɪɡ ɹˈAs. ðə wˈɪnəɹ ɡɛts ðə ʃˈIni ɡˈOld ʧˈæmpiənʃˌɪp kˈʌp!"
+},
+{
+"who": "sparky",
+"key": "Uh oh. It was right here!",
+"words": "Uh oh. It was right here!",
+"mood": "surprise",
+"say": "ˈʌ ˈO. ˌɪt wʌz ɹˈIt hˈɪɹ!"
+},
+{
+"who": "sparky",
+"key": "Viper looks sad. Go see what's wrong.",
+"words": "Viper looks sad. Go see what's wrong.",
+"mood": "point",
+"say": "vˈIpəɹ lˈʊks sˈæd. ɡˌO sˈi wˌʌts ɹˈɔŋ."
+},
+{
+"who": "sparky",
+"key": "Want to see it? It's right here on my workbench. Ta-da!",
+"words": "Want to see it? It's right here on my workbench. Ta-da!",
+"mood": "point",
+"say": "wˈɑnt tə sˈi ɪt? ˌɪts ɹˈIt hˈɪɹ ˌɔn mI wˈɜɹkbˌɛnʧ. tə dˈɑ!"
+},
+{
+"who": "sparky",
+"key": "We need a paint stick. Ask Bolt in the Parts Locker!",
+"words": "We need a paint stick. Ask Bolt in the Parts Locker!",
+"mood": "point",
+"say": "wˌi nˈid ɐ pˈAnt stˈɪk. ˈæsk bˈOlt ɪn ðə pˈɑɹts lˈɑkəɹ!"
+},
+{
+"who": "sparky",
+"key": "Welcome back, {n}!",
+"words": "Welcome back!",
+"mood": "cheer",
+"say": "wˈɛlkəm bˈæk!"
+},
+{
+"who": "sparky",
+"key": "Welcome back, Dylan!",
+"words": "Welcome back, Dylan!",
+"mood": "cheer",
+"say": "wˈɛlkəm bˈæk, dˈɪlən!"
+},
+{
+"who": "sparky",
+"key": "Well, that was strange. Let's get you a faster car, {n}. Meet me in the Paint Bay!",
+"words": "Well, that was strange. Let's get you a faster car. Meet me in the Paint Bay!",
+"mood": "think",
+"say": "wˈɛl, ðæt wʌz stɹˈAnʤ. lˈɛts ɡɛt ju ɐ fˈæstəɹ kˈɑɹ. mˈit mˌi ɪn ðə pˈAnt bˈA!"
+},
+{
+"who": "sparky",
+"key": "Well, that was strange. Let's get you a faster car, Dylan. Meet me in the Paint Bay!",
+"words": "Well, that was strange. Let's get you a faster car, Dylan. Meet me in the Paint Bay!",
+"mood": "think",
+"say": "wˈɛl, ðæt wʌz stɹˈAnʤ. lˈɛts ɡɛt ju ɐ fˈæstəɹ kˈɑɹ, dˈɪlən. mˈit mˌi ɪn ðə pˈAnt bˈA!"
+},
+{
+"who": "sparky",
+"key": "What a drive! Here's your racing badge. You're a real racer now!",
+"words": "What a drive! Here's your racing badge. You're a real racer now!",
+"mood": "cheer",
+"say": "wˌʌt ɐ dɹˈIv! hˈɪɹz jʊɹ ɹˈAsɪŋ bˈæʤ. jˌʊɹ ɐ ɹˈiᵊl ɹˈAsəɹ nˈW!"
+},
+{
+"who": "sparky",
+"key": "What a race!",
+"words": "What a race!",
+"mood": "cheer",
+"say": "wˌʌt ɐ ɹˈAs!"
+},
+{
+"who": "sparky",
+"key": "You caught him again!",
+"words": "You caught him again!",
+"mood": "cheer",
+"say": "jˌu kˈɔt hˌɪm əɡˈɛn!"
+},
+{
+"who": "sparky",
+"key": "You found the Cup, you made new friends, and you won the race. Not bad for a rookie!",
+"words": "You found the Cup, you made new friends, and you won the race. Not bad for a rookie!",
+"mood": "cheer",
+"say": "jˌu fˈWnd ðə kˈʌp, ju mˌAd nˈu fɹˈɛndz, ænd ju wˈʌn ðə ɹˈAs. nˌɑt bˈæd fɔɹ ɐ ɹˈʊki!"
+},
+{
+"who": "sparky",
+"key": "You have a wheel! Put it on your car in the Paint Bay.",
+"words": "You have a wheel! Put it on your car in the Paint Bay.",
+"mood": "point",
+"say": "jˌu hæv ɐ wˈil! pˌʊt ɪt ˌɔn jʊɹ kˈɑɹ ɪn ðə pˈAnt bˈA."
+},
+{
+"who": "sparky",
+"key": "You have the key! Go wind up Rex.",
+"words": "You have the key! Go wind up Rex.",
+"mood": "point",
+"say": "jˌu hæv ðə kˈi! ɡˌO wˈInd ˌʌp ɹˈɛks."
+},
+{
+"who": "sparky",
+"key": "You have the paint stick. Mix some new colors!",
+"words": "You have the paint stick. Mix some new colors!",
+"mood": "point",
+"say": "jˌu hæv ðə pˈAnt stˈɪk. mˈɪks sˌʌm nˈu kˈʌləɹz!"
+},
+{
+"who": "sparky",
+"key": "You have the wrench! Take it to Bolt.",
+"words": "You have the wrench! Take it to Bolt.",
+"mood": "point",
+"say": "jˌu hæv ðə ɹˈɛnʧ! tˈAk ɪt tə bˈOlt."
+},
+{
+"who": "sparky",
+"key": "You need your car first, {n}! It's in the Paint Bay.",
+"words": "You need your car first! It's in the Paint Bay.",
+"mood": "",
+"say": "jˌu nˈid jʊɹ kˈɑɹ fˈɜɹst! ˌɪts ɪn ðə pˈAnt bˈA."
+},
+{
+"who": "sparky",
+"key": "You need your car first, Dylan! It's in the Paint Bay.",
+"words": "You need your car first, Dylan! It's in the Paint Bay.",
+"mood": "",
+"say": "jˌu nˈid jʊɹ kˈɑɹ fˈɜɹst, dˈɪlən! ˌɪts ɪn ðə pˈAnt bˈA."
+},
+{
+"who": "sparky",
+"key": "You're the champion! Tap the gate to race again.",
+"words": "You're the champion! Tap the gate to race again.",
+"mood": "point",
+"say": "jˌʊɹ ðə ʧˈæmpiən! tˈæp ðə ɡˈAt tə ɹˈAs əɡˈɛn."
+},
+{
+"who": "sparky",
+"key": "Your car is on the lift. Tap it and make it yours!",
+"words": "Your car is on the lift. Tap it and make it yours!",
+"mood": "point",
+"say": "jˌʊɹ kˈɑɹ ɪz ˌɔn ðə lˈɪft. tˈæp ɪt ænd mˌAk ɪt jˈɔɹz!"
+},
+{
+"who": "sparky",
+"key": "Your car is ready! But who is sleeping in front of the gate?",
+"words": "Your car is ready! But who is sleeping in front of the gate?",
+"mood": "point",
+"say": "jˌʊɹ kˈɑɹ ɪz ɹˈɛdi! bˌʌt hˌu ɪz slˈipɪŋ ɪn fɹˈʌnt ʌv ðə ɡˈAt?"
+},
+{
+"who": "sparky",
+"key": "Your car is super fast now. Tell Ziggy you're ready to race!",
+"words": "Your car is super fast now. Tell Ziggy you're ready to race!",
+"mood": "point",
+"say": "jˌʊɹ kˈɑɹ ɪz sˈupəɹ fˈæst nˈW. tˈɛl zˈɪɡi jʊɹ ɹˈɛdi tə ɹˈAs!"
+},
+{
+"who": "truck",
+"key": "Don't I look handsome?",
+"words": "Don't I look handsome?",
+"mood": "",
+"say": "dˈOnt ˌI lˈʊk hˈænsəm?"
+},
+{
+"who": "truck",
+"key": "Hey! That's not mine.",
+"words": "Hey! That's not mine.",
+"mood": "giggle",
+"say": "hˈA! ðˌæts nˌɑt mˈIn."
+},
+{
+"who": "truck",
+"key": "Hmph. I'm Big Tiny. And I'm sad.",
+"words": "Hmph. I'm Big Tiny. And I'm sad.",
+"mood": "",
+"say": "hˈʌmf. ˌIm bˈɪɡ tˈIni. ˌænd ˌIm sˈæd."
+},
+{
+"who": "truck",
+"key": "Hmph. I'm Big Tiny. I like naps and mud.",
+"words": "Hmph. I'm Big Tiny. I like naps and mud.",
+"mood": "",
+"say": "hˈʌmf. ˌIm bˈɪɡ tˈIni. ˌI lˈIk nˈæps ænd mˈʌd."
+},
+{
+"who": "truck",
+"key": "Honk honk! I love my new paint!",
+"words": "Honk honk! I love my new paint!",
+"mood": "",
+"say": "hˈɔŋk hˈɔŋk! ˌI lˈʌv mI nˈu pˈAnt!"
+},
+{
+"who": "truck",
+"key": "I'm the biggest Tiny in the world.",
+"words": "I'm the biggest Tiny in the world.",
+"mood": "",
+"say": "ˌIm ðə bˈɪɡᵻst tˈIni ɪn ðə wˈɜɹld."
+},
+{
+"who": "truck",
+"key": "My paint is old. I want orange, and green, and more purple! But we only have red, yellow and blue.",
+"words": "My paint is old. I want orange, and green, and more purple! But we only have red, yellow and blue.",
+"mood": "",
+"say": "mˌI pˈAnt ɪz ˈOld. ˌI wˈɑnt ˈɔɹᵊnʤ, ænd ɡɹˈin, ænd mˈɔɹ pˈɜɹpᵊl! bˌʌt wi ˈOnli hæv ɹˈɛd, jˈɛlO ænd blˈu."
+},
+{
+"who": "truck",
+"key": "Okay, okay. I was sitting on the turbo. You can have it.",
+"words": "Okay, okay. I was sitting on the turbo. You can have it.",
+"mood": "",
+"say": "ˌOkˈA, ˌOkˈA. ˌI wʌz sˈɪɾɪŋ ˌɔn ðə tˈɜɹbO. jˌu kæn hæv ɪt."
+},
+{
+"who": "truck",
+"key": "Orange! Green! Purple! I'm beautiful!",
+"words": "Orange! Green! Purple! I'm beautiful!",
+"mood": "",
+"say": "ˈɔɹənʤ! ɡɹˈin! pˈɜɹpᵊl! ˌIm bjˈuɾəfəl!"
+},
+{
+"who": "truck",
+"key": "Turbo? What turbo? I'm not sitting on a turbo.",
+"words": "Turbo? What turbo? I'm not sitting on a turbo.",
+"mood": "",
+"say": "tˈɜɹbO? wˌʌt tˈɜɹbO? ˌIm nˌɑt sˈɪɾɪŋ ˌɔn ɐ tˈɜɹbO."
+},
+{
+"who": "truck",
+"key": "Vroom. Vroom. That's how I snore.",
+"words": "Vroom. Vroom. That's how I snore.",
+"mood": "",
+"say": "vɹˈum. vɹˈum. ðˌæts hˌW ˌI snˈɔɹ."
+},
+{
+"who": "viper",
+"key": "Aah! Who's there? Oh. It's the rookie.",
+"words": "Aah! Who's there? Oh. It's the rookie.",
+"mood": "surprise",
+"say": "ˈɑː! hˌuz ðˈɛɹ? ˈO. ˌɪts ðə ɹˈʊki."
+},
+{
+"who": "viper",
+"key": "And listen. I saw something big stomp into the arena. It had shiny claws!",
+"words": "And listen. I saw something big stomp into the arena. It had shiny claws!",
+"mood": "surprise",
+"say": "ˌænd lˈɪsᵊn. ˌI sˈɔ sˈʌmθˌɪŋ bˈɪɡ stˈɔmp ˈɪntu ði əɹˈinə. ˌɪt hæd ʃˈIni klˈɔz!"
+},
+{
+"who": "viper",
+"key": "Good race, champ. Mister Snuggles says hi.",
+"words": "Good race, champ. Mister Snuggles says hi.",
+"mood": "giggle",
+"say": "ɡˈʊd ɹˈAs, ʧˈæmp. mˈɪstəɹ snˈʌɡᵊlz sˈɛz hˈI."
+},
+{
+"who": "viper",
+"key": "Ha! That's terrible. Tell me another one!",
+"words": "Ha! That's terrible. Tell me another one!",
+"mood": "giggle",
+"say": "hˈɑ! ðˌæts tˈɛɹəbᵊl. tˈɛl mˌi ənˈʌðəɹ wˈʌn!"
+},
+{
+"who": "viper",
+"key": "Ha! They let rookies in now? I'm Viper Vance, the champ.",
+"words": "Ha! They let rookies in now? I'm Viper Vance, the champ.",
+"mood": "wave",
+"say": "hˈɑ! ðˌA lˈɛt ɹˈʊkiz ɪn nˈW? ˌIm vˈIpəɹ vˈæns, ðə ʧˈæmp."
+},
+{
+"who": "viper",
+"key": "Here. This is my secret map. It has a shortcut!",
+"words": "Here. This is my secret map. It has a shortcut!",
+"mood": "",
+"say": "hˈɪɹ. ðˌɪs ɪz mI sˈikɹət mˈæp. ˌɪt hæz ɐ ʃˈɔɹtkˌʌt!"
+},
+{
+"who": "viper",
+"key": "Hey, kid. Go ahead. Fix the Cup.",
+"words": "Hey, kid. Go ahead. Fix the Cup.",
+"mood": "sad",
+"say": "hˈA, kˈɪd. ɡˌO əhˈɛd. fˈɪks ðə kˈʌp."
+},
+{
+"who": "viper",
+"key": "Hurry, kid! He's going to bump his head!",
+"words": "Hurry, kid! He's going to bump his head!",
+"mood": "think",
+"say": "hˈɜɹi, kˈɪd! hˌiz ɡˈOɪŋ tə bˈʌmp hɪz hˈɛd!"
+},
+{
+"who": "viper",
+"key": "I didn't take the Cup, kid. Somebody took my stuff too! My lucky star glasses are gone.",
+"words": "I didn't take the Cup, kid. Somebody took my stuff too! My lucky star glasses are gone.",
+"mood": "sad",
+"say": "ˌI dˈɪdᵊnt tˈAk ðə kˈʌp, kˈɪd. sˈʌmbədi tˈʊk mI stˈʌf tˈu! mˌI lˈʌki stˈɑɹ ɡlˈæsᵻz ɑɹ ɡˈɔn."
+},
+{
+"who": "viper",
+"key": "I don't want to race today.",
+"words": "I don't want to race today.",
+"mood": "sad",
+"say": "ˌI dˈOnt wˈɑnt tə ɹˈAs tədˈA."
+},
+{
+"who": "viper",
+"key": "My lucky glasses! You're all right, kid.",
+"words": "My lucky glasses! You're all right, kid.",
+"mood": "cheer",
+"say": "mˌI lˈʌki ɡlˈæsᵻz! jˌʊɹ ˈɔl ɹˈIt, kˈɪd."
+},
+{
+"who": "viper",
+"key": "No thanks, kid.",
+"words": "No thanks, kid.",
+"mood": "giggle",
+"say": "nˈO θˈæŋks, kˈɪd."
+},
+{
+"who": "viper",
+"key": "Nothing! It is NOT a teddy bear!",
+"words": "Nothing! It is NOT a teddy bear!",
+"mood": "surprise",
+"say": "nˈʌθɪŋ! ˌɪt ɪz nˌɑt ɐ tˈɛdi bˈɛɹ!"
+},
+{
+"who": "viper",
+"key": "Nothing! No bag! Bye!",
+"words": "Nothing! No bag! Bye!",
+"mood": "surprise",
+"say": "nˈʌθɪŋ! nˈO bˈæɡ! bˈI!"
+},
+{
+"who": "viper",
+"key": "Okay, {n}. Let's have a real race. And may the best racer win!",
+"words": "Okay. Let's have a real race. And may the best racer win!",
+"mood": "cheer",
+"say": "ˌOkˈA. lˈɛts hæv ɐ ɹˈiᵊl ɹˈAs. ˌænd mˈA ðə bˈɛst ɹˈAsəɹ wˈɪn!"
+},
+{
+"who": "viper",
+"key": "Okay, Dylan. Let's have a real race. And may the best racer win!",
+"words": "Okay, Dylan. Let's have a real race. And may the best racer win!",
+"mood": "cheer",
+"say": "ˌOkˈA, dˈɪlən. lˈɛts hæv ɐ ɹˈiᵊl ɹˈAs. ˌænd mˈA ðə bˈɛst ɹˈAsəɹ wˈɪn!"
+},
+{
+"who": "viper",
+"key": "Okay. It's a teddy bear. His name is Mister Snuggles. I can't sleep without him.",
+"words": "Okay. It's a teddy bear. His name is Mister Snuggles. I can't sleep without him.",
+"mood": "sad",
+"say": "ˌOkˈA. ˌɪts ɐ tˈɛdi bˈɛɹ. hˌɪz nˈAm ɪz mˈɪstəɹ snˈʌɡᵊlz. ˌI kˈænt slˈip wɪðˈWt hˌɪm."
+},
+{
+"who": "viper",
+"key": "Please don't tell anybody!",
+"words": "Please don't tell anybody!",
+"mood": "",
+"say": "plˈiz dˈOnt tˈɛl ˈɛnibˌɑdi!"
+},
+{
+"who": "viper",
+"key": "Ready, champ?",
+"words": "Ready, champ?",
+"mood": "cheer",
+"say": "ɹˈɛdi, ʧˈæmp?"
+},
+{
+"who": "viper",
+"key": "Really? Nobody ever told me that before.",
+"words": "Really? Nobody ever told me that before.",
+"mood": "surprise",
+"say": "ɹˈiᵊli? nˈObˌɑdi ˈɛvəɹ tˈOld mˌi ðæt bəfˈɔɹ."
+},
+{
+"who": "viper",
+"key": "See you out there, kid.",
+"words": "See you out there, kid.",
+"mood": "wave",
+"say": "sˈi ju ˈWt ðˈɛɹ, kˈɪd."
+},
+{
+"who": "viper",
+"key": "The lookout is through the shark. But the big machine is broken. It needs a gold gear.",
+"words": "The lookout is through the shark. But the big machine is broken. It needs a gold gear.",
+"mood": "think",
+"say": "ðə lˈʊkˌWt ɪz θɹu ðə ʃˈɑɹk. bˌʌt ðə bˈɪɡ məʃˈin ɪz bɹˈOkən. ˌɪt nˈidz ɐ ɡˈOld ɡˈɪɹ."
+},
+{
+"who": "viper",
+"key": "Want to know my secret? I practice a lot. And I hug my bear.",
+"words": "Want to know my secret? I practice a lot. And I hug my bear.",
+"mood": "giggle",
+"say": "wˈɑnt tə nˈO mI sˈikɹət? ˌI pɹˈæktəs ɐ lˈɑt. ˌænd ˌI hˈʌɡ mI bˈɛɹ."
+},
+{
+"who": "viper",
+"key": "What if I lose? Everybody will laugh at me.",
+"words": "What if I lose? Everybody will laugh at me.",
+"mood": "sad",
+"say": "wˌʌt ɪf ˌI lˈuz? ˈɛvɹibədi wɪl lˈæf æt mˌi."
+},
+{
+"who": "viper",
+"key": "You beat me fair and square. And you know what? That was fun!",
+"words": "You beat me fair and square. And you know what? That was fun!",
+"mood": "cheer",
+"say": "jˌu bˈit mˌi fˈɛɹ ænd skwˈɛɹ. ˌænd ju nˈO wˌʌt? ðˌæt wʌz fˈʌn!"
+},
+{
+"who": "viper",
+"key": "You brought him? I feel braver already.",
+"words": "You brought him? I feel braver already.",
+"mood": "cheer",
+"say": "jˌu bɹˈɔt hˌɪm? ˌI fˈil bɹˈAvəɹ ˌɔlɹˈɛdi."
+},
+{
+"who": "ziggy",
+"key": "After this, let's all get pancakes!",
+"words": "After this, let's all get pancakes!",
+"mood": "cheer",
+"say": "ˈæftəɹ ðˈɪs, lˈɛts ˈɔl ɡɛt pˈænkˌAks!"
+},
+{
+"who": "ziggy",
+"key": "Big feet. Big teeth. Gold glitter. Who do you think took it?",
+"words": "Big feet. Big teeth. Gold glitter. Who do you think took it?",
+"mood": "think",
+"say": "bˈɪɡ fˈit. bˈɪɡ tˈiθ. ɡˈOld ɡlˈɪɾəɹ. hˌu dˈu ju θˈɪŋk tˈʊk ɪt?"
+},
+{
+"who": "ziggy",
+"key": "Bolt? He doesn't even have feet!",
+"words": "Bolt? He doesn't even have feet!",
+"mood": "giggle",
+"say": "bˈOlt? hˌi dˈʌzᵊnt ˈivən hæv fˈit!"
+},
+{
+"who": "ziggy",
+"key": "Good race, champ! Again, again!",
+"words": "Good race, champ! Again, again!",
+"mood": "dance",
+"say": "ɡˈʊd ɹˈAs, ʧˈæmp! əɡˈɛn, əɡˈɛn!"
+},
+{
+"who": "ziggy",
+"key": "Guess what? Something shiny went whoosh, right into the Turbo Tunnel!",
+"words": "Guess what? Something shiny went whoosh, right into the Turbo Tunnel!",
+"mood": "surprise",
+"say": "ɡˈɛs wˌʌt? sˈʌmθˌɪŋ ʃˈIni wˈɛnt wˈuʃ, ɹˈIt ˈɪntu ðə tˈɜɹbO tˈʌnᵊl!"
+},
+{
+"who": "ziggy",
+"key": "Ha ha! What's that for?",
+"words": "Ha ha! What's that for?",
+"mood": "giggle",
+"say": "hˈɑ hˈɑ! wˌʌts ðæt fɔɹ?"
+},
+{
+"who": "ziggy",
+"key": "He does love shiny things. But does he have big teeth?",
+"words": "He does love shiny things. But does he have big teeth?",
+"mood": "think",
+"say": "hˌi dˈʌz lˈʌv ʃˈIni θˈɪŋz. bˌʌt dˈʌz hi hæv bˈɪɡ tˈiθ?"
+},
+{
+"who": "ziggy",
+"key": "Hey! You must be {n}. I'm Ziggy! I'm super fast.",
+"words": "Hey! You must be the new racer. I'm Ziggy! I'm super fast.",
+"mood": "wave",
+"say": "hˈA! jˌu mˈʌst bi ðə nˈu ɹˈAsəɹ. ˌIm zˈɪɡi! ˌIm sˈupəɹ fˈæst."
+},
+{
+"who": "ziggy",
+"key": "Hey! You must be Dylan. I'm Ziggy! I'm super fast.",
+"words": "Hey! You must be Dylan. I'm Ziggy! I'm super fast.",
+"mood": "wave",
+"say": "hˈA! jˌu mˈʌst bi dˈɪlən. ˌIm zˈɪɡi! ˌIm sˈupəɹ fˈæst."
+},
+{
+"who": "ziggy",
+"key": "Hey, where's Viper going? He looks sad.",
+"words": "Hey, where's Viper going? He looks sad.",
+"mood": "think",
+"say": "hˈA, wˌɛɹz vˈIpəɹ ɡˈOɪŋ? hˌi lˈʊks sˈæd."
+},
+{
+"who": "ziggy",
+"key": "I can count to ten in one second. Onetwothreefourten!",
+"words": "I can count to ten in one second. Onetwothreefourten!",
+"mood": "giggle",
+"say": "ˌI kæn kˈWnt tə tˈɛn ɪn wˈʌn sˈɛkənd. wˈʌn tˈu θɹˈi fˈɔɹ tˈɛn!"
+},
+{
+"who": "ziggy",
+"key": "I'll race you there! But the tunnel is really fast. You need a turbo.",
+"words": "I'll race you there! But the tunnel is really fast. You need a turbo.",
+"mood": "",
+"say": "ˌIl ɹˈAs ju ðˈɛɹ! bˌʌt ðə tˈʌnᵊl ɪz ɹˈiᵊli fˈæst. jˌu nˈid ɐ tˈɜɹbO."
+},
+{
+"who": "ziggy",
+"key": "It's getting dark. One more piece to go, {n}. I'm heading to bed.",
+"words": "It's getting dark. One more piece to go. I'm heading to bed.",
+"mood": "yawn",
+"say": "ˌɪts ɡˈɛɾɪŋ dˈɑɹk. wˈʌn mˈɔɹ pˈis tə ɡˌO. ˌIm hˈɛdɪŋ tə bˈɛd."
+},
+{
+"who": "ziggy",
+"key": "It's getting dark. One more piece to go, Dylan. I'm heading to bed.",
+"words": "It's getting dark. One more piece to go, Dylan. I'm heading to bed.",
+"mood": "yawn",
+"say": "ˌɪts ɡˈɛɾɪŋ dˈɑɹk. wˈʌn mˈɔɹ pˈis tə ɡˌO, dˈɪlən. ˌIm hˈɛdɪŋ tə bˈɛd."
+},
+{
+"who": "ziggy",
+"key": "Let's go! Last one to the shiny thing is a rusty bolt!",
+"words": "Let's go! Last one to the shiny thing is a rusty bolt!",
+"mood": "cheer",
+"say": "lˈɛts ɡˌO! lˈæst wˈʌn tə ðə ʃˈIni θˈɪŋ ɪz ɐ ɹˈʌsti bˈOlt!"
+},
+{
+"who": "ziggy",
+"key": "Rex? But he's always asleep! Isn't he?",
+"words": "Rex? But he's always asleep! Isn't he?",
+"mood": "surprise",
+"say": "ɹˈɛks? bˌʌt hiz ˈɔlwˌAz əslˈip! ˈɪzᵊnt hi?"
+},
+{
+"who": "ziggy",
+"key": "The Chief? No way! He can't even find his own glasses. They're on his hat!",
+"words": "The Chief? No way! He can't even find his own glasses. They're on his hat!",
+"mood": "giggle",
+"say": "ðə ʧˈif? nˈO wˈA! hˌi kˈænt ˈivən fˈInd hɪz ˈOn ɡlˈæsᵻz. ðˌɛɹ ˌɔn hɪz hˈæt!"
+},
+{
+"who": "ziggy",
+"key": "The Wind Tunnel can power it up. It's through that door!",
+"words": "The Wind Tunnel can power it up. It's through that door!",
+"mood": "point",
+"say": "ðə wˈɪnd tˈʌnᵊl kæn pˈWəɹ ɪt ˌʌp. ˌɪts θɹu ðæt dˈɔɹ!"
+},
+{
+"who": "ziggy",
+"key": "Whoa! Now that's a race car. Tap me when you're ready!",
+"words": "Whoa! Now that's a race car. Tap me when you're ready!",
+"mood": "cheer",
+"say": "wˈO! nˈW ðæts ɐ ɹˈAs kˈɑɹ. tˈæp mˌi wˌɛn jʊɹ ɹˈɛdi!"
+},
+{
+"who": "ziggy",
+"key": "You drive like a rocket! Good race!",
+"words": "You drive like a rocket! Good race!",
+"mood": "cheer",
+"say": "jˌu dɹˈIv lˈIk ɐ ɹˈɑkət! ɡˈʊd ɹˈAs!"
+},
+{
+"who": "ziggy",
+"key": "You need that turbo, {n}. Go, go, go!",
+"words": "You need that turbo. Go, go, go!",
+"mood": "giggle",
+"say": "jˌu nˈid ðæt tˈɜɹbO. ɡˌO, ɡˌO, ɡˌO!"
+},
+{
+"who": "ziggy",
+"key": "You need that turbo, Dylan. Go, go, go!",
+"words": "You need that turbo, Dylan. Go, go, go!",
+"mood": "giggle",
+"say": "jˌu nˈid ðæt tˈɜɹbO, dˈɪlən. ɡˌO, ɡˌO, ɡˌO!"
+},
+{
+"who": "ziggy",
+"key": "You're going to win, {n}! I just know it.",
+"words": "You're going to win! I just know it.",
+"mood": "cheer",
+"say": "jˌʊɹ ɡˈOɪŋ tə wˈɪn! ˌI ʤˈʌst nˈO ɪt."
+},
+{
+"who": "ziggy",
+"key": "You're going to win, Dylan! I just know it.",
+"words": "You're going to win, Dylan! I just know it.",
+"mood": "cheer",
+"say": "jˌʊɹ ɡˈOɪŋ tə wˈɪn, dˈɪlən! ˌI ʤˈʌst nˈO ɪt."
+},
+{
+"who": "ziggy",
+"key": "Zoom, zoom! I even brush my teeth fast.",
+"words": "Zoom, zoom! I even brush my teeth fast.",
+"mood": "giggle",
+"say": "zˈum, zˈum! ˌI ˈivən bɹˈʌʃ mI tˈiθ fˈæst."
+},
+{
+"who": "ziggy",
+"key": "{n}! {n}! {n}!",
+"words": "Champion! Champion! Champion!",
+"mood": "dance",
+"say": "ʧˈæmpiən! ʧˈæmpiən! ʧˈæmpiən!"
+},
+{
+"who": "ziggy",
+"key": "Dylan! Dylan! Dylan!",
+"words": "Dylan! Dylan! Dylan!",
+"mood": "dance",
+"say": "dˈɪlən! dˈɪlən! dˈɪlən!"
+}
+]

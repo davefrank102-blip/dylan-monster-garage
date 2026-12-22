@@ -3,7 +3,7 @@ import type { GameSave, RacerAppearance } from './types'
 import { DYLAN_PRESET, createNewSave } from './game/defaults'
 import { deleteSlot, listSlots, loadSlot, saveSlot } from './save/storage'
 import { playMusic, playSfx, setMuted as muteAudio, unlockAudio } from './audio/audio'
-import { hush, setSpeechMuted, speak } from './audio/speech'
+import { callRacer, hush, setSpeechMuted, speak } from './audio/speech'
 import { Title } from './components/Title'
 import { Creator } from './components/Creator'
 import { Play } from './components/Play'
@@ -23,7 +23,7 @@ export default function App() {
     <div className="app">
       {save ? <Play key={save.slot} save={save} muted={muted} onMute={() => setMuted(!muted)} onHome={home} />
         : fresh !== null ? <Creator initial={DYLAN_PRESET} editing={false} onSay={(t) => void speak('narrator', t)} onDone={make} onBack={() => setFresh(null)} />
-          : <Title slots={slots} muted={muted} onMute={() => setMuted(!muted)} onNew={(n) => { playSfx('pop'); setFresh(n); void speak('narrator', 'Make your racer!') }} onPlay={(n) => { playSfx('pop'); const s = loadSlot(n); if (s) { setSave(s); void speak('sparky', `Welcome back, ${s.racer.name.split(' ')[0]}!`) } }} onDelete={(n) => { deleteSlot(n); setSlots(listSlots()) }} />}
+          : <Title slots={slots} muted={muted} onMute={() => setMuted(!muted)} onNew={(n) => { playSfx('pop'); setFresh(n); void speak('narrator', 'Make your racer!') }} onPlay={(n) => { playSfx('pop'); const s = loadSlot(n); if (s) { setSave(s); callRacer(s.racer.name); void speak('sparky', 'Welcome back, {n}!') } }} onDelete={(n) => { deleteSlot(n); setSlots(listSlots()) }} />}
     </div>
   )
 }

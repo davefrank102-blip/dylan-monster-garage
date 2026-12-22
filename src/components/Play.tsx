@@ -1,3 +1,4 @@
+import { CARD } from '../story/script'
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from 'react'
 import type { GameSave, SpeakerId } from '../types'
 import { Game } from '../story/game'
@@ -12,7 +13,6 @@ import { Race } from './Race'
 import { Icon } from './Icon'
 
 const FACE: Partial<Record<SpeakerId, string>> = { sparky: 'art/portrait-sparky.webp', bolt: 'art/portrait-bolt.webp', ziggy: 'art/portrait-ziggy.webp', viper: 'art/portrait-viper.webp', announcer: 'art/sprites/item-cup.webp', narrator: 'art/items/glitter.webp' }
-const CARD = [['', ''], ['Act One', 'The Missing Cup'], ['Act Two', 'The Turbo Trail'], ['Act Three', 'The Midnight Dino'], ['Act Four', 'Race Day']]
 const CHOICE: Record<string, string> = { teddy: 'art/items/teddy.webp', duck: 'art/items/duck.webp', thumb: 'art/items/medal.webp', viper: 'art/portrait-viper.webp', bolt: 'art/portrait-bolt.webp', sparky: 'art/portrait-sparky.webp', 1: 'art/items/badge.webp', 2: 'art/sprites/item-turbo.webp', 4: 'art/sprites/item-cup.webp' }
 const CLUE = { footprint: 'art/items/footprint.webp', bite: 'art/items/paddle.webp', glitter: 'art/items/glitter.webp' }
 

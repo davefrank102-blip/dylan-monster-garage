@@ -3,8 +3,8 @@ import type { RigId } from '../stage/rigs'
 import { H, W } from '../stage/stage'
 import type { ClueId, GameId, GameSave, ItemId, RoomId, SpeakerId, TrackId } from '../types'
 import { ROOMS, ITEM_NAME, X, Y, castIn, isNight, propsIn, routeTo, spotsIn, type Spot } from './rooms'
-import { goal, opening, tap, useItem, type Step } from './script'
-import { hush, speak } from '../audio/speech'
+import { CARD, goal, opening, tap, useItem, type Step } from './script'
+import { callRacer, clipFor, hush, preload, speak, withName } from '../audio/speech'
 import { playMusic, playSfx } from '../audio/audio'
 import { saveSlot } from '../save/storage'
 import { carSprite } from '../three/carSprite'
@@ -20,21 +20,20 @@ export class Game {
   ui: Ui; stage: Stage; private subs = new Set<() => void>(); private pending: ((v?: unknown) => void) | null = null; private idle = 0; private nagged = 0; private alive = true; private last: { who: SpeakerId; text: string } | null = null; private seq = 0
   constructor(canvas: HTMLCanvasElement, save: GameSave) {
     this.stage = new Stage(canvas); this.ui = { line: null, ask: null, game: null, race: null, custom: false, card: null, podium: false, busy: true, picked: null, gain: null, clue: null, save }
-    this.stage.onFrame = (dt) => this.tick(dt)
+    this.stage.onFrame = (dt) => this.tick(dt); callRacer(save.racer.name)
   }
   subscribe = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f) } }
   snapshot = () => this.ui
   private set(p: Partial<Ui>) { this.ui = { ...this.ui, ...p }; this.subs.forEach((f) => f()) }
   get save() { return this.ui.save }
   patch(p: Partial<GameSave>) { this.set({ save: saveSlot({ ...this.save, ...p }) }) }
-  get first() { return this.save.racer.name.split(' ')[0] }
 
   async begin() {
     await Promise.all([this.stage.dressHero(this.save.racer), this.stage.loadCast()]); if (!this.alive) return
     const r = ROOMS[this.save.room]; await this.enter(this.save.room, r.start[0], r.start[1]); await this.settle()
   }
   dispose() { this.alive = false; hush(); this.pending?.(); this.stage.dispose() }
-  async redress() { await this.stage.dressHero(this.save.racer) }
+  async redress() { callRacer(this.save.racer.name); await this.stage.dressHero(this.save.racer) }
 
   // ------------------------------------------------ rooms
   private async enter(room: RoomId, x?: number, y?: number) {
@@ -89,7 +88,7 @@ export class Game {
   }
   pick(i: ItemId) { this.idle = 0; if (this.ui.busy) return; playSfx('pop'); const on = this.ui.picked === i; this.set({ picked: on ? null : i }); if (!on) { void this.voice('hero', `I have ${ITEM_NAME[i]}!`) } }
   /** Sparky on the radio: says the goal out loud and lights the way. */
-  async help() { if (this.ui.busy) return; this.idle = 0; playSfx('beep'); this.point(); this.set({ line: { who: 'sparky', text: this.fill(goal(this.save).say) } }); await this.voice('sparky', goal(this.save).say); if (!this.ui.busy) this.set({ line: null }) }
+  async help() { if (this.ui.busy) return; this.idle = 0; playSfx('beep'); this.point(); this.set({ line: { who: 'sparky', text: withName(goal(this.save).say) } }); await this.voice('sparky', goal(this.save).say); if (!this.ui.busy) this.set({ line: null }) }
   repeat() { if (this.last) void this.voice(this.last.who, this.last.text) }
   openCar() { if (!this.ui.busy) void this.run([['custom'], ['refresh']]) }
   skipCard() { this.skip?.() }
@@ -114,10 +113,9 @@ export class Game {
   // ------------------------------------------------ script runner
   private skip: (() => void) | null = null
   private wait(s: number) { return new Promise<void>((ok) => window.setTimeout(ok, s * 1000)) }
-  private fill(t: string) { return t.replaceAll('{n}', this.first).replaceAll('{full}', this.save.racer.name) }
-  private async voice(who: SpeakerId, raw: string) {
-    const text = this.fill(raw), rig = RIG_OF[who]; this.last = { who, text }; const a = rig && this.stage.actors.get(rig); if (a) a.talking = true
-    if (who === 'rex') { playSfx('roar'); await new Promise<void>((ok) => { this.skip = ok; window.setTimeout(ok, 1100) }) } else await speak(who, text)
+  private async voice(who: SpeakerId, text: string) {
+    const rig = RIG_OF[who]; this.last = { who, text }; const a = rig && this.stage.actors.get(rig); if (a) a.talking = true
+    if (who === 'rex' && clipFor(who, text)) { playSfx('growl'); await speak(who, text) } else if (who === 'rex') { playSfx('roar'); await new Promise<void>((ok) => { this.skip = ok; window.setTimeout(ok, 1100) }) } else await speak(who, text)
     this.skip = null; if (a) a.talking = false
   }
   private async settle() { if (!this.alive) return; const o = opening(this.save); if (o.length) await this.run(o); else this.set({ busy: false }) }
@@ -129,11 +127,11 @@ export class Game {
   private ask<K extends keyof Ui>(k: K, v: Ui[K]): Promise<unknown> { return new Promise((ok) => { this.pending = ok; this.set({ line: null, [k]: v } as Partial<Ui>) }) }
 
   private async steps(list: Step[]): Promise<void> {
-    const st = this.stage
+    const st = this.stage, lines = list.flatMap((q) => (q[0] === 'say' ? [[q[1], q[2]] as [SpeakerId, string]] : [])); let said = 0; preload(lines.slice(0, 3))
     for (const q of list) {
       if (!this.alive) return
       switch (q[0]) {
-        case 'say': { const [, who, text, act] = q, rig = RIG_OF[who]; if (rig && act) st.play(rig, act, 1.2 + text.length * 0.055); if (rig && rig !== 'hero' && st.actors.get('hero')?.shown && st.actors.get(rig)?.shown) st.faceTo(rig, st.actor('hero').x); this.set({ line: { who, text: this.fill(text) } }); await this.voice(who, text); await this.wait(0.12); break }
+        case 'say': { said++; preload(lines.slice(said, said + 2)); const [, who, text, act] = q, rig = RIG_OF[who]; if (rig && act) st.play(rig, act, 1.2 + text.length * 0.055); if (rig && rig !== 'hero' && st.actors.get('hero')?.shown && st.actors.get(rig)?.shown) st.faceTo(rig, st.actor('hero').x); this.set({ line: { who, text: withName(text) } }); await this.voice(who, text); await this.wait(0.12); break }
         case 'walk': await st.walk(q[1], X(q[2]), Y(q[3])); break
         case 'put': st.put(q[1], X(q[2]), Y(q[3]), q[4]); break
         case 'leave': await st.walk(q[1], X(q[2]), Y(q[3]), 1.5); st.actor(q[1]).shown = false; break
@@ -152,7 +150,7 @@ export class Game {
         case 'burst': st.burst(X(q[1]), Y(q[2]), q[3], q[4]); break
         case 'boing': st.boing(X(q[1]), Y(q[2]), q[3], q[4]); break
         case 'music': playMusic(q[1]); break
-        case 'card': { this.set({ card: q[1], line: null }); playSfx('fanfare'); await new Promise<void>((ok) => { this.skip = ok; window.setTimeout(ok, 3400) }); this.set({ card: null }); break }
+        case 'card': { this.set({ card: q[1], line: null }); playSfx('fanfare'); let up = true; const [no, name] = CARD[q[1]]; preload([['narrator', `${no}. ${name}!`]]); await new Promise<void>((ok) => { this.skip = ok; window.setTimeout(() => { if (up && this.alive) void speak('narrator', `${no}. ${name}!`).then(() => window.setTimeout(ok, 500)) }, 1300) }); up = false; this.skip = null; hush(); this.set({ card: null }); break }
         case 'act!': this.patch({ act: q[1], upgrades: q[1] === 2 ? { ...this.save.upgrades, gripWheels: true } : q[1] === 3 ? { ...this.save.upgrades, sparkleSpeed: true } : this.save.upgrades }); break
         case 'game': playMusic('locker'); await this.ask('game', q[1]); this.set({ game: null }); playMusic(ROOMS[this.save.room].music); break
         case 'race': { st.pause(true); await this.ask('race', q[1]); this.set({ race: null }); st.pause(false); playMusic(ROOMS[this.save.room].music); if (this.quit) return; break }
