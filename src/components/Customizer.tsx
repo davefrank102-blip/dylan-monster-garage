@@ -1,169 +1,29 @@
-import { useEffect, useRef, useState } from 'react'
-import type { CarCustomization, CarPattern, SpoilerId, WheelId } from '../types'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { CarCustomization, RacerAppearance } from '../types'
 import { BODY_COLORS, PATTERNS, RACE_NUMBERS, SPOILERS, WHEELS, wheelHex } from '../game/defaults'
-import { CarShowroom } from './CarShowroom'
-import { liveryKey } from '../three/livery'
-import { assetUrl } from '../data/rooms'
+import { startShowroom, type ShowroomHandle } from '../three/showroom'
+import { paintLivery } from '../three/car'
+import { bodyColorHex } from '../game/defaults'
+import { assetUrl } from '../data/assets'
+import { playSfx } from '../audio/audio'
 
-interface Props {
-  car: CarCustomization
-  onSpeak: (text: string) => void
-  onChange: (car: CarCustomization) => void
-  onClose: () => void
-}
-
-function PatternIcon({ id }: { id: CarPattern }) {
-  if (id === 'flames') return <span className="mini-icon flame" />
-  if (id === 'stripes') return <span className="mini-icon stripes" />
-  if (id === 'lightning') return <span className="mini-icon bolt">⚡</span>
-  if (id === 'checkered') return <span className="mini-icon checkered" />
-  if (id === 'starburst') return <span className="mini-icon star">★</span>
-  return <span className="mini-icon clean" />
-}
-
-function SpoilerIcon({ id }: { id: SpoilerId }) {
-  return <span className={`mini-icon spoiler spoiler-${id}`} />
-}
-
-function WheelIcon({ id }: { id: WheelId }) {
-  return <span className="mini-icon wheel" style={{ borderColor: wheelHex(id), boxShadow: `inset 0 0 0 4px ${wheelHex(id)}` }} />
-}
-
-export function Customizer({ car, onSpeak, onChange, onClose }: Props) {
-  const [draft, setDraft] = useState(car)
-  const [customNumber, setCustomNumber] = useState(car.number)
-  const panelRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    panelRef.current?.scrollTo({ top: 0 })
-  }, [])
-
-  const update = (partial: Partial<CarCustomization>, spoken: string) => {
-    const next = { ...draft, ...partial }
-    setDraft(next)
-    onChange(next)
-    onSpeak(spoken)
-  }
-
+const thumbs = new Map<string, string>()
+function thumb(pattern: CarCustomization['pattern'], color: string): string { const k = pattern + color; let v = thumbs.get(k); if (!v) { const a = paintLivery({ color, pattern, number: '' }), c = document.createElement('canvas'); c.width = 132; c.height = 76; c.getContext('2d')?.drawImage(a, 0, 150, 1024, 590, 0, 0, 132, 76); v = c.toDataURL(); thumbs.set(k, v) } return v }
+export function Customizer({ car, racer, onSay, onChange, onDone }: { car: CarCustomization; racer: RacerAppearance; onSay: (t: string) => void; onChange: (c: CarCustomization) => void; onDone: () => void }) {
+  const [c, setC] = useState(car), ref = useRef<HTMLCanvasElement>(null), h = useRef<ShowroomHandle>(null)
+  useEffect(() => { try { const s = startShowroom(ref.current!, car, racer); h.current = s; return () => s.stop() } catch { return undefined /* no 3D on this device: the swatches still work */ } }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const put = (p: Partial<CarCustomization>, say: string) => { const n = { ...c, ...p }; setC(n); h.current?.setCar(n); onChange(n); playSfx('spoiler' in p || 'wheels' in p ? 'ratchet' : 'splash'); onSay(say) }
+  const Row = ({ l, children }: { l: string; children: ReactNode }) => <div className="pick" role="group" aria-label={l}><span className="pick-l">{l}</span><div className="dots">{children}</div></div>
   return (
-    <div className="customizer" data-testid="customizer">
-      <div
-        className="customizer-preview"
-        style={{
-          backgroundImage: `linear-gradient(180deg, rgba(255, 214, 120, 0.18), rgba(40, 22, 10, 0.28)), url(${assetUrl('art/bg-paint-turbo-bay.webp')})`,
-        }}
-      >
-        <CarShowroom car={draft} burstKey={liveryKey(draft)} />
-        <p className="showroom-hint">Drag to spin your supercar</p>
-      </div>
-      <div className="customizer-panel" ref={panelRef}>
-        <h2>Supercar Customizer</h2>
-        <div className="swatch-group">
-          <div>Body color</div>
-          <div className="swatches">
-            {BODY_COLORS.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className={`swatch ${draft.bodyColor === c.id ? 'on' : ''}`}
-                style={{ background: c.color }}
-                data-testid={`body-${c.id}`}
-                aria-label={c.label}
-                onClick={() => update({ bodyColor: c.id }, c.label)}
-              />
-            ))}
-          </div>
-        </div>
-        <div className="swatch-group">
-          <div>Flames and patterns</div>
-          <div className="chip-row">
-            {PATTERNS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                className={`chip icon-chip ${draft.pattern === p.id ? 'on' : ''}`}
-                data-testid={`pattern-${p.id}`}
-                aria-label={p.label}
-                onClick={() => update({ pattern: p.id }, p.label)}
-              >
-                <PatternIcon id={p.id} />
-                <span>{p.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="swatch-group">
-          <div>Racing number</div>
-          <div className="chip-row">
-            {RACE_NUMBERS.map((n) => (
-              <button
-                key={n}
-                type="button"
-                className={`chip ${draft.number === n ? 'on' : ''}`}
-                data-testid={`number-${n}`}
-                onClick={() => {
-                  setCustomNumber(n)
-                  update({ number: n }, `Number ${n}`)
-                }}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
-          <label className="name-row">
-            Custom 1-2 digits
-            <input
-              data-testid="custom-number"
-              value={customNumber}
-              maxLength={2}
-              inputMode="numeric"
-              onChange={(e) => {
-                const value = e.target.value.replace(/\D/g, '').slice(0, 2)
-                setCustomNumber(value)
-                if (value) update({ number: value }, `Number ${value}`)
-              }}
-            />
-          </label>
-        </div>
-        <div className="swatch-group">
-          <div>Spoilers</div>
-          <div className="chip-row">
-            {SPOILERS.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                className={`chip icon-chip ${draft.spoiler === s.id ? 'on' : ''}`}
-                data-testid={`spoiler-${s.id}`}
-                aria-label={s.label}
-                onClick={() => update({ spoiler: s.id }, s.label)}
-              >
-                <SpoilerIcon id={s.id} />
-                <span>{s.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="swatch-group">
-          <div>Wheels</div>
-          <div className="chip-row">
-            {WHEELS.map((w) => (
-              <button
-                key={w.id}
-                type="button"
-                className={`chip icon-chip ${draft.wheels === w.id ? 'on' : ''}`}
-                data-testid={`wheels-${w.id}`}
-                aria-label={w.label}
-                onClick={() => update({ wheels: w.id }, w.label)}
-              >
-                <WheelIcon id={w.id} />
-                <span>{w.label}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <button type="button" className="big-btn customizer-done" data-testid="customizer-done" onClick={onClose}>
-          Back to the garage
-        </button>
+    <div className="custom" data-testid="customizer" style={{ backgroundImage: `url(${assetUrl('art/bg-paint-turbo-bay.webp')})` }}>
+      <div className="custom-car"><canvas ref={ref} data-testid="showroom-canvas" /></div>
+      <div className="panel custom-form">
+        <Row l="Paint">{BODY_COLORS.map((b) => <button key={b.id} type="button" data-testid={`body-${b.id}`} className={`dot ${c.bodyColor === b.id ? 'on' : ''}`} style={{ background: b.color }} aria-label={b.label} onClick={() => put({ bodyColor: b.id }, b.label)} />)}</Row>
+        <Row l="Style">{PATTERNS.map((p) => <button key={p.id} type="button" data-testid={`pattern-${p.id}`} className={`tile ${c.pattern === p.id ? 'on' : ''}`} aria-label={p.label} onClick={() => put({ pattern: p.id }, p.label)}><img src={thumb(p.id, bodyColorHex(c.bodyColor))} alt="" /></button>)}</Row>
+        <Row l="Number">{RACE_NUMBERS.map((n) => <button key={n} type="button" className={`tile num ${c.number === n ? 'on' : ''}`} aria-label={`Number ${n}`} onClick={() => put({ number: n }, `Number ${n}!`)}>{n}</button>)}</Row>
+        <Row l="Wheels">{WHEELS.map((w) => <button key={w.id} type="button" data-testid={`wheels-${w.id}`} className={`dot tyre ${c.wheels === w.id ? 'on' : ''}`} style={{ borderColor: '#17120e', background: `radial-gradient(circle,#17120e 16%,${wheelHex(w.id)} 18% 52%,#17120e 54%)` }} aria-label={w.label} onClick={() => put({ wheels: w.id }, w.label)} />)}</Row>
+        <Row l="Wing">{SPOILERS.map((s) => <button key={s.id} type="button" data-testid={`spoiler-${s.id}`} className={`tile wing ${c.spoiler === s.id ? 'on' : ''}`} aria-label={s.label} onClick={() => put({ spoiler: s.id }, s.label)}><svg viewBox="0 0 60 34" aria-hidden="true"><path d="M4 30Q10 20 26 19L52 19Q57 20 57 30Z" fill="#c9b79a" />{s.id === 'lip' && <path d="M43 18l13-4v4z" fill="#ff7a18" />}{s.id === 'gt' && <path d="M38 6h20v4H38zM44 10h3v9h-3zM52 10h3v9h-3z" fill="#ff7a18" />}{s.id === 'rocket' && <path d="M40 19L54 2l4 17z" fill="#ff7a18" />}{s.id === 'hyper' && <path d="M34 2h25v4H34zM38 9h19v3H38zM43 6h3v13h-3zM52 6h3v13h-3z" fill="#39ff14" />}</svg></button>)}</Row>
+        <button type="button" className="btn big go wide" data-testid="customizer-done" onClick={onDone}>Done!</button>
       </div>
     </div>
   )

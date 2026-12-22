@@ -1,86 +1,36 @@
 import type { SpeakerId } from '../types'
-import { playSfx } from './sfx'
+import { duck } from './audio'
 
-export interface SpeakOptions {
-  speaker: SpeakerId
-  text: string
-  muted?: boolean
+let muted = false, current: { done: () => void } | null = null
+const VOICE: Record<SpeakerId, { pitch: number; rate: number; like: string[]; man: boolean }> = {
+  hero: { pitch: 1.5, rate: 1.04, like: ['Ivy', 'Junior', 'Ana', 'Samantha', 'Google US English', 'Karen', 'Aria', 'Zira'], man: false },
+  sparky: { pitch: 0.78, rate: 0.95, like: ['Ralph', 'Roger', 'Guy', 'Daniel', 'Arthur', 'Google UK English Male', 'David', 'Fred'], man: true },
+  bolt: { pitch: 1.8, rate: 1.12, like: ['Zarvox', 'Google US English', 'Trinoids', 'Mark', 'Alex', 'Samantha'], man: true },
+  ziggy: { pitch: 1.35, rate: 1.16, like: ['Junior', 'Eric', 'Google UK English Female', 'Tessa', 'Alex', 'Moira', 'Jenny'], man: true },
+  viper: { pitch: 0.95, rate: 0.98, like: ['Aaron', 'Christopher', 'Rishi', 'Alex', 'Google UK English Male', 'Daniel', 'Mark'], man: true },
+  rex: { pitch: 0.2, rate: 0.7, like: ['Fred', 'Bahh', 'Google UK English Male', 'Daniel', 'David'], man: true },
+  truck: { pitch: 0.4, rate: 0.84, like: ['Fred', 'Ralph', 'Google UK English Male', 'Daniel', 'David'], man: true },
+  announcer: { pitch: 0.85, rate: 1.05, like: ['Google US English', 'Eddy', 'Andrew', 'Alex', 'Daniel', 'Guy', 'David'], man: true },
+  narrator: { pitch: 1.05, rate: 0.98, like: ['Samantha', 'Ava', 'Jenny', 'Google US English', 'Karen', 'Zira'], man: false },
 }
-
-let lastLine: SpeakOptions | null = null
-let muted = false
-
-const TUNING: Record<SpeakerId, { pitch: number; rate: number; prefer: string[] }> = {
-  player: { pitch: 1.45, rate: 1.08, prefer: ['Samantha', 'Google UK English Female', 'Karen'] },
-  sparky: { pitch: 0.7, rate: 0.88, prefer: ['Daniel', 'Google UK English Male', 'Fred'] },
-  bolt: { pitch: 1.75, rate: 1.28, prefer: ['Zarvox', 'Google US English', 'Alex'] },
-  ziggy: { pitch: 1.28, rate: 1.14, prefer: ['Junior', 'Google UK English Male', 'Alex'] },
-  viper: { pitch: 0.95, rate: 0.96, prefer: ['Daniel', 'Alex', 'Google US English'] },
-  announcer: { pitch: 0.58, rate: 0.9, prefer: ['Fred', 'Daniel', 'Google UK English Male'] },
-  narrator: { pitch: 1.05, rate: 1.0, prefer: ['Samantha', 'Google US English', 'Alex'] },
+function voiceFor(who: SpeakerId): SpeechSynthesisVoice | null {
+  const all = window.speechSynthesis?.getVoices?.() ?? [], en = all.filter((v) => /^en/i.test(v.lang)), pool = en.length ? en : all; if (!pool.length) return null
+  for (const n of VOICE[who].like) { const hits = pool.filter((v) => v.name.includes(n)); if (hits.length) return hits.find((v) => /natural|enhanced|premium/i.test(v.name)) ?? hits[0] }
+  return pool.find((v) => v.lang === 'en-US') ?? pool[0]
 }
-
-export function setSpeechMuted(value: boolean): void {
-  muted = value
-  if (muted) window.speechSynthesis?.cancel()
-}
-
-export function isSpeechMuted(): boolean {
-  return muted
-}
-
-export function getLastLine(): SpeakOptions | null {
-  return lastLine
-}
-
-function pickVoice(speaker: SpeakerId): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis?.getVoices?.() ?? []
-  if (!voices.length) return null
-  const english = voices.filter((v) => v.lang.toLowerCase().startsWith('en'))
-  const pool = english.length ? english : voices
-  for (const name of TUNING[speaker].prefer) {
-    const found = pool.find((v) => v.name.includes(name))
-    if (found) return found
-  }
-  if (speaker === 'sparky' || speaker === 'announcer' || speaker === 'viper') {
-    return pool.find((v) => /male|daniel|fred|david/i.test(v.name)) ?? pool[0]
-  }
-  return pool.find((v) => /female|samantha|karen|zira/i.test(v.name)) ?? pool[0]
-}
-
-export function speak(options: SpeakOptions): Promise<void> {
-  lastLine = options
-  if (muted || options.muted) return Promise.resolve()
-  if (typeof window === 'undefined' || !window.speechSynthesis) return Promise.resolve()
-
-  if (options.speaker === 'bolt') playSfx('beep')
-
-  window.speechSynthesis.cancel()
-  return new Promise((resolve) => {
-    const utter = new SpeechSynthesisUtterance(options.text)
-    const tune = TUNING[options.speaker]
-    utter.pitch = tune.pitch
-    utter.rate = tune.rate
-    utter.volume = 1
-    const voice = pickVoice(options.speaker)
-    if (voice) utter.voice = voice
-    utter.onend = () => resolve()
-    utter.onerror = () => resolve()
-    window.speechSynthesis.speak(utter)
+export function setSpeechMuted(v: boolean): void { muted = v; if (v) window.speechSynthesis?.cancel() }
+/** Speaks a line and resolves when it ends. If the device has no voice, waits about as long as the line would take. */
+export function speak(who: SpeakerId, text: string): Promise<void> {
+  hush(); const est = 700 + text.length * 62
+  return new Promise((ok) => {
+    let timer = 0; const me = { done: () => { window.clearTimeout(timer); if (current === me) { current = null; duck(false) } ok() } }; current = me; duck(true)
+    const synth = window.speechSynthesis; if (muted || !synth || typeof SpeechSynthesisUtterance === 'undefined') { timer = window.setTimeout(me.done, est); return }
+    const u = new SpeechSynthesisUtterance(text), c = VOICE[who], v = voiceFor(who); if (v) { u.voice = v; u.lang = v.lang } u.pitch = c.pitch; u.rate = c.rate; let began = false
+    u.onstart = () => { began = true }; u.onend = me.done; u.onerror = () => { window.clearTimeout(timer); timer = window.setTimeout(me.done, began ? 0 : est) }
+    // some phones drop the end event: never let the story hang on it
+    timer = window.setTimeout(me.done, est * 2.2 + 2500); window.setTimeout(() => { if (!began && current === me && !synth.speaking) { window.clearTimeout(timer); timer = window.setTimeout(me.done, est) } }, 900)
+    synth.speak(u)
   })
 }
-
-export async function speakQueue(lines: SpeakOptions[]): Promise<void> {
-  for (const line of lines) {
-    await speak(line)
-  }
-}
-
-export function repeatLast(): Promise<void> {
-  if (!lastLine) return speak({ speaker: 'narrator', text: 'Nothing to repeat yet!' })
-  return speak(lastLine)
-}
-
-export function stopSpeech(): void {
-  window.speechSynthesis?.cancel()
-}
+/** Stop talking right now (used when a player taps to move on). */
+export function hush(): void { const c = current; current = null; try { window.speechSynthesis?.cancel() } catch { /* no voice on this device */ } duck(false); c?.done() }

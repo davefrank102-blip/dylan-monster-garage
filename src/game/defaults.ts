@@ -1,5 +1,4 @@
 import type {
-  AdventureFlags,
   CarCustomization,
   GameSave,
   RacerAppearance,
@@ -21,7 +20,7 @@ export const HAIR_STYLES: { id: RacerAppearance['hairStyle']; label: string }[] 
   { id: 'curly', label: 'Curly hair' },
   { id: 'wavy', label: 'Wavy long hair' },
   { id: 'ponytail', label: 'Ponytail' },
-  { id: 'buzz', label: 'Buzz cut' },
+  { id: 'buzz', label: 'Neat hair' },
 ]
 
 export const HAIR_COLORS: { id: RacerAppearance['hairColor']; label: string; color: string }[] = [
@@ -115,30 +114,6 @@ export const DEFAULT_CAR: CarCustomization = {
   wheels: 'chrome',
 }
 
-export const EMPTY_FLAGS: AdventureFlags = {
-  metSparky: false,
-  metBolt: false,
-  foundWrench: false,
-  returnedWrench: false,
-  foundHorn: false,
-  foundWindup: false,
-  wokeDino: false,
-  gotTrackKey: false,
-  race1Done: false,
-  openedCustomizer: false,
-  matchedBolts: false,
-  foundTurbo: false,
-  installedTurbo: false,
-  race2Done: false,
-  foundGear: false,
-  fixedGear: false,
-  foundMap: false,
-  race3Done: false,
-  assembledCup: false,
-  race4Done: false,
-  champion: false,
-}
-
 export const EMPTY_UPGRADES: Upgrades = {
   turbo: false,
   gripWheels: false,
@@ -148,19 +123,8 @@ export const EMPTY_UPGRADES: Upgrades = {
 
 export function createNewSave(slot: number, racer: RacerAppearance): GameSave {
   return {
-    version: 1,
-    slot,
-    racer: { ...racer, name: racer.name.trim() || 'Racer' },
-    car: { ...DEFAULT_CAR },
-    chapter: 1,
-    room: 'garage',
-    inventory: [],
-    flags: { ...EMPTY_FLAGS },
-    upgrades: { ...EMPTY_UPGRADES },
-    trophyPieces: 0,
-    neverFail: true,
-    muted: false,
-    updatedAt: Date.now(),
+    version: 2, slot, racer: { ...racer, name: racer.name.trim() || 'Racer' }, car: { ...DEFAULT_CAR },
+    act: 1, room: 'garage', inventory: [], clues: [], flags: {}, upgrades: { ...EMPTY_UPGRADES }, neverFail: true, muted: false, updatedAt: Date.now(),
   }
 }
 
